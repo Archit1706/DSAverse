@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-    title: { template: '%s – Neural Networks | DSAverse', default: 'Neural Networks | DSAverse' },
+    title: { template: '%s | DSAverse', default: 'Neural Networks | DSAverse' },
     description: 'Interactive neural networks: a perceptron learning live, activation functions, a forward pass you can trace by hand, networks bending space, computational graphs, backpropagation, optimizers racing on a 3D loss surface, vanishing gradients, normalization, dropout and a full playground — every number computed in your browser.',
     keywords: ['neural network', 'perceptron', 'activation function', 'forward pass', 'backpropagation', 'computational graph', 'optimizer', 'Adam', 'vanishing gradients', 'batch normalization', 'dropout', 'weight decay', 'neural network playground'],
     openGraph: {
