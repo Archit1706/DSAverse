@@ -2,10 +2,13 @@ import Link from 'next/link';
 import { ArrowLeft, Table, Hash, Table2, Columns3, ListTree, Network, Binary, TreePine, RotateCcw, Type, Shuffle, Construction } from 'lucide-react';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the
-    // suffix. Spelling it out here would double it.
-    title: 'Indexing',
+    title: 'Indexing Visualizer – Hash Tables, B-Trees and More',
     description: 'Interactive visualizations for hash tables, B-trees, and the other structures that turn a linear scan into a fast lookup.',
+    openGraph: {
+        title: 'Indexing Visualizer – DSAverse',
+        description: 'Interactive visualizations for hash tables, B-trees, and the other structures that turn a linear scan into a fast lookup.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* Cards come in three flavours:
