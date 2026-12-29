@@ -152,20 +152,20 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'a = (1, 2) and b = (2, 4). What is their span?',
-        options: ['The whole plane', 'A line through the origin', 'Just the two points a and b', 'A parallelogram'],
-        correct: 1,
+        options: ['The whole plane', 'Just the two points a and b', 'A parallelogram', 'A line through the origin'],
+        correct: 3,
         explanation: 'b = 2a, so both lie on the same line through the origin, and every c₁a + c₂b = (c₁ + 2c₂)a stays on it. The span is that line.',
     },
     {
         question: 'Which coefficients write (5, 1) as c₁(1, 1) + c₂(1, −1)?',
-        options: ['(3, 2)', '(2, 3)', '(5, 1)', '(1, 5)'],
-        correct: 0,
+        options: ['(2, 3)', '(3, 2)', '(5, 1)', '(1, 5)'],
+        correct: 1,
         explanation: 'c₁ + c₂ = 5 and c₁ − c₂ = 1, so c₁ = 3 and c₂ = 2. Check: 3(1, 1) + 2(1, −1) = (5, 1). (2, 3) swaps them and gives (5, −1).',
     },
     {
         question: 'Two vectors in 3D point in different directions. What is their span?',
-        options: ['All of 3D space', 'A line', 'A plane through the origin', 'A cube'],
-        correct: 2,
+        options: ['All of three-dimensional space', 'A plane through the origin', 'A line through the origin', 'The parallelogram between them'],
+        correct: 1,
         explanation: 'Two independent directions fill a flat sheet through the origin. Reaching every point of 3D takes a third vector that sticks out of that plane.',
     },
 ];
