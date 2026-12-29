@@ -3,10 +3,14 @@
 // names do not all round-trip to a real directory, so generating the sitemap
 // from it would advertise URLs that 404. Add new pages here as they ship.
 
+import { COMPARISONS } from "@/data/comparisons";
+
 const BASE_URL = "https://dsa-verse.vercel.app";
 
 const SECTIONS = {
     "basics": [
+        "big-o-notation",
+        "lru-cache",
         "linked-list-circular",
         "linked-list-circular-doubly",
         "linked-list-doubly",
@@ -115,6 +119,7 @@ const SECTIONS = {
         "ternary-search-tree",
     ],
     "graph-algorithms": [
+        "a-star-search",
         "breadth-first-search",
         "connected-components",
         "depth-first-search",
@@ -156,6 +161,7 @@ const SECTIONS = {
         "tcp-handshake",
     ],
     "database-systems": [
+        "sql-joins",
         "join-algorithms",
         "lsm-trees",
         "mvcc",
@@ -346,25 +352,20 @@ const STANDALONE = [
 const HIGH_PRIORITY_STANDALONE = new Set(["cheatsheet", "compare", "review"]);
 
 export default function sitemap() {
-    const lastModified = new Date();
-
     const home = {
         url: BASE_URL,
-        lastModified,
         changeFrequency: "weekly",
         priority: 1,
     };
 
     const standalone = STANDALONE.map((slug) => ({
         url: `${BASE_URL}/${slug}`,
-        lastModified,
         changeFrequency: "monthly",
         priority: HIGH_PRIORITY_STANDALONE.has(slug) ? 0.8 : 0.3,
     }));
 
     const sections = Object.keys(SECTIONS).map((section) => ({
         url: `${BASE_URL}/${section}`,
-        lastModified,
         changeFrequency: "weekly",
         priority: 0.8,
     }));
@@ -372,11 +373,16 @@ export default function sitemap() {
     const pages = Object.entries(SECTIONS).flatMap(([section, slugs]) =>
         slugs.map((slug) => ({
             url: `${BASE_URL}/${section}/${slug}`,
-            lastModified,
             changeFrequency: "monthly",
             priority: 0.7,
         }))
     );
 
-    return [home, ...sections, ...standalone, ...pages];
+    const comparisons = COMPARISONS.map(({ slug }) => ({
+        url: `${BASE_URL}/compare/${slug}`,
+        changeFrequency: "monthly",
+        priority: 0.7,
+    }));
+
+    return [home, ...sections, ...standalone, ...comparisons, ...pages];
 }
