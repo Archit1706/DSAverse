@@ -7,14 +7,14 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What is the optimal block/jump size for jump search on an array of size n?",
-        options: ["n / 2", "log n", "√n", "n / 3"],
-        correct: 2,
+        options: ["√n", "n / 2", "log n", "n / 3"],
+        correct: 0,
         explanation: "Block size √n minimises total comparisons. Phase 1 takes at most √n jumps; phase 2 takes at most √n steps. Total: O(√n). Mathematically, minimising n/k + k (block scan + linear scan) gives k = √n as the optimal point."
     },
     {
         question: "After finding the right block in phase 1, what technique does phase 2 use?",
-        options: ["Another jump search", "Binary search", "Linear search", "Interpolation"],
-        correct: 2,
+        options: ["Linear search", "Another jump search", "Binary search", "Interpolation"],
+        correct: 0,
         explanation: "Phase 2 uses linear search within the identified block. Since the block has at most √n elements, the linear scan is O(√n). Combined with O(√n) block scan, total complexity is O(√n)."
     },
     {
