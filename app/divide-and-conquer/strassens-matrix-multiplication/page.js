@@ -158,25 +158,25 @@ function generateSteps(A, B) {
 const quizQuestions = [
     {
         question: "How many scalar multiplications does Strassen's algorithm use to multiply two 2×2 matrices?",
-        options: ['4', '6', '7', '8'],
-        correct: 2,
+        options: ['7', '4', '6', '8'],
+        correct: 0,
         explanation: "Strassen uses exactly 7 multiplications (M₁–M₇) instead of the naive 8, at the cost of more additions/subtractions.",
     },
     {
         question: "What is the time complexity of Strassen's algorithm for n×n matrices?",
-        options: ['O(n²)', 'O(n^2.807)', 'O(n³)', 'O(n log n)'],
-        correct: 1,
+        options: ['O(n²)', 'O(n³)', 'O(n^2.807)', 'O(n log n)'],
+        correct: 2,
         explanation: "By the Master Theorem with a=7, b=2: T(n) = 7T(n/2) + O(n²) → O(n^log₂7) ≈ O(n^2.807).",
     },
     {
         question: "Why isn't Strassen's algorithm always preferred over naive O(n³) multiplication in practice?",
         options: [
-            'It only works on square matrices',
-            'Numerical instability and high constant factors make naive faster for small n',
-            "It requires O(n³) extra space",
-            'It cannot be parallelized',
+            'It works only on square matrices whose size is a power of two',
+            "It needs O(n³) extra space for the intermediate matrices",
+            'It cannot be parallelized, because each product needs the last one',
+            'Its overhead makes the naive method faster for small n',
         ],
-        correct: 1,
+        correct: 3,
         explanation: "Strassen has larger constant factors and accumulates floating-point errors. For small matrices (n < ~100) the naive algorithm is faster; Strassen is preferred for very large n.",
     },
 ];
