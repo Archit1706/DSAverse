@@ -125,14 +125,14 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'What is the integral of sin x from 0 to 2π?',
-        options: ['4', '2', '0', '−2'],
-        correct: 2,
+        options: ['0', '4', '2', '−2'],
+        correct: 0,
         explanation: 'The hump from 0 to π has area 2 above the axis; the trough from π to 2π has area 2 below it, which counts −2. They cancel: 2 + (−2) = 0. The total shaded area, ignoring signs, would be 4.',
     },
     {
         question: '∫₀³ f(x) dx = 5. What is ∫₃⁰ f(x) dx?',
-        options: ['5', '−5', '0', '1/5'],
-        correct: 1,
+        options: ['5', '0', '−5', '1/5'],
+        correct: 2,
         explanation: 'Reversing the limits makes every Δx negative, so the integral changes sign: ∫₃⁰ f = −∫₀³ f = −5.',
     },
     {
