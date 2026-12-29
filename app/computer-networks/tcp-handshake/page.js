@@ -179,30 +179,30 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'A client sends SYN with seq=4200. What acknowledgement number does the server put in its SYN-ACK?',
-        options: ['4200', '4201', '4220', 'None — a SYN-ACK only carries the server\'s own sequence number'],
-        correct: 1,
+        options: ['4201', '4200', '4220', 'None — a SYN-ACK only carries the server\'s own sequence number'],
+        correct: 0,
         explanation: 'The SYN carries no data but occupies one sequence number, so the next number the server expects from the client is 4201. The acknowledgement number always names the next sequence number expected, not the last one received.',
     },
     {
         question: 'Which endpoint ends up in TIME_WAIT?',
         options: [
-            'Always the server',
-            'Always the client',
-            'Whichever side closed first (sent the first FIN)',
+            'Always the server, since it holds more connections',
+            'Whichever side sent the first FIN',
+            'Always the client, since it opened the connection',
             'Whichever side received the first FIN',
         ],
-        correct: 2,
+        correct: 1,
         explanation: 'The active closer — the side that sends the first FIN — goes FIN_WAIT_1 → FIN_WAIT_2 → TIME_WAIT. The passive closer goes CLOSE_WAIT → LAST_ACK → CLOSED and never waits. Busy servers that close connections themselves therefore accumulate TIME_WAIT sockets.',
     },
     {
         question: 'Why does TIME_WAIT last 2 × MSL instead of closing immediately after the final ACK?',
         options: [
-            'To give the application time to read the last bytes',
-            'So a lost final ACK can be re-sent when the peer retransmits its FIN, and so stray old segments expire before the same four-tuple is reused',
-            'Because the FIN must be acknowledged twice',
+            'So the application has time to read the last bytes from the buffer',
+            "Because each side's FIN has to be acknowledged twice before closing",
+            'So a lost final ACK can be re-sent, and stray old segments expire',
             'To keep the congestion window warm for the next connection',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'The final ACK is never itself acknowledged, so if it is lost the peer retransmits its FIN; a side still in TIME_WAIT can answer with another ACK instead of a RST. Waiting two maximum segment lifetimes also guarantees any duplicate of this connection still in the network has died before a new connection with the same addresses and ports could receive it.',
     },
 ];
