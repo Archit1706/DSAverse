@@ -479,10 +479,10 @@ const QUIZ = [
     {
         question: 'Where is a file\'s name actually stored?',
         options: [
-            'In the inode, alongside size and permissions',
-            'In the superblock',
-            'In the directory that contains it, as a name → inode number entry',
-            'In the first bytes of the file\'s data block',
+            'In the inode, alongside its size and permissions',
+            'In the superblock, with the names of all other files',
+            'In the directory that contains it',
+            "In the first bytes of the file's first data block",
         ],
         correct: 2,
         explanation: 'The inode holds everything about a file except its name — permissions, owner, size, timestamps, block pointers. The name lives in a directory, which is itself just a file whose data is a table of name → inode pairs. This separation is why two names can point at one file, why renaming moves no data, and why the syscall to delete a name is called unlink().',
@@ -490,23 +490,23 @@ const QUIZ = [
     {
         question: 'Why can data be lost after write() has already returned successfully?',
         options: [
-            'write() only validates arguments and queues nothing',
-            'The bytes are in a dirty page in RAM; the kernel flushes them later, so a crash before writeback loses them unless you fsync()',
-            'The filesystem journal discards recent writes on reboot',
+            'write() only checks its arguments and queues nothing',
+            'The filesystem journal discards recent writes on every reboot',
+            'The bytes may still be only in RAM when the machine crashes',
             'Because the block was never allocated',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'write() copies your bytes into the page cache, marks the page dirty, and returns — the disk has not been touched yet. Writeback happens in the background on the kernel\'s schedule. Only fsync() blocks until the device confirms durability, which is why databases fsync on commit and why power loss can lose data a program was told it had written.',
     },
     {
         question: 'What does an inode\'s link count track, and when are its blocks freed?',
         options: [
-            'The number of open file descriptors; freed when all are closed',
-            'The number of blocks in the file; freed when it reaches zero',
-            'The number of hard links (directory entries) pointing at it — freed only when the count hits zero AND no process still has it open',
-            'The number of symlinks pointing at it',
+            'Open file descriptors; freed when all of them have been closed',
+            'Blocks in the file; freed when the count reaches zero',
+            'Symlinks pointing at it; freed when the last one is deleted',
+            'Hard links; freed at zero, once no process has it open',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'The link count counts directory entries referring to that inode. unlink() removes one name and decrements it; the inode and its blocks return to the free pool only at zero — and even then the kernel waits until no process holds the file open. That is why deleting a large log file does not reclaim space until the process writing it restarts.',
     },
 ];
