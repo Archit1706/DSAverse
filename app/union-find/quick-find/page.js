@@ -139,9 +139,9 @@ const QS = [
     {
         question: 'Why is union() O(n) in Quick Find?',
         options: [
-            'It must traverse a tree to the root',
-            'It scans the entire array to relabel all elements in one component',
-            'It allocates a new array each time',
+            'It must walk up a tree to find the root of each element',
+            'It scans the whole array to relabel one component',
+            'It allocates a new array and copies the old one into it',
             'It calls find() n times',
         ],
         correct: 1,
@@ -149,8 +149,8 @@ const QS = [
     },
     {
         question: 'How many components are there after n union() calls on n elements (assuming all different pairs)?',
-        options: ['n', '1', 'n/2', 'Depends on which pairs'],
-        correct: 1,
+        options: ['n', 'n/2', '1', 'Depends on which pairs'],
+        correct: 2,
         explanation: 'If the union operations form a spanning tree (connect everything), exactly 1 component remains. The answer depends on which pairs are unioned.',
     },
 ];
