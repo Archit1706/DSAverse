@@ -140,25 +140,25 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'A café offers 4 sandwiches, 3 sides and 2 drinks. A meal is one of each. How many different meals are there?',
-        options: ['9', '24', '12', '14'],
-        correct: 1,
+        options: ['9', '12', '24', '14'],
+        correct: 2,
         explanation: 'Three decisions, one after another, and every option goes with every other: 4 × 3 × 2 = 24. Adding (4 + 3 + 2 = 9) would count choosing just one item.',
     },
     {
         question: 'You can get to work on one of 3 bus routes or one of 4 train lines, but not both. How many ways are there to get to work?',
-        options: ['12', '3', '7', '4'],
-        correct: 2,
+        options: ['12', '7', '3', '4'],
+        correct: 1,
         explanation: 'This is one either-or decision between two groups that do not overlap, so the counts add: 3 + 4 = 7. Multiplying would count a bus ride followed by a train ride.',
     },
     {
         question: 'Choosing the shoes first instead of the shirt changes the shape of the decision tree. What happens to the number of leaves?',
         options: [
-            'Nothing — the product of the stage sizes is the same in any order',
             'It grows, because the first stage counts most',
+            'Nothing — the product of the stage sizes is the same in any order',
             'It shrinks, because the root has fewer branches',
             'It only stays the same when every stage has the same number of options',
         ],
-        correct: 0,
+        correct: 1,
         explanation: 'The leaves are the same outcomes reached in a different order, and multiplication is commutative: 2 × 2 × 3 = 3 × 2 × 2 = 12.',
     },
 ];
