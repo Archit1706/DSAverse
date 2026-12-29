@@ -385,14 +385,14 @@ const quizQuestions = [
     },
     {
         question: 'The perceptron visits a point it already classifies correctly. What does the learning rule do?',
-        options: ['Moves the line a little towards the point', 'Moves the line a little away from the point', 'Nothing — the update is η(y − ŷ)x and y − ŷ = 0', 'Halves the learning rate'],
-        correct: 2,
+        options: ['Moves the line a little towards the point', 'Moves the line a little away from the point', 'Halves the learning rate', 'Nothing — the update is η(y − ŷ)x and y − ŷ = 0'],
+        correct: 3,
         explanation: 'The perceptron only learns from mistakes. When ŷ = y the factor (y − ŷ) is 0, so neither w nor b changes.',
     },
     {
         question: 'Why can a single perceptron never learn XOR?',
-        options: ['Its learning rate is too small', 'XOR needs more training epochs', 'No straight line separates the two XOR classes, and one perceptron can only draw a straight line', 'XOR has too few points'],
-        correct: 2,
+        options: ['Its learning rate is too small to escape the starting point', 'No straight line separates the two classes', 'XOR needs more training epochs than the other gates', 'XOR has only four points, too few to train on'],
+        correct: 1,
         explanation: 'A perceptron’s boundary is the line w·x + b = 0. XOR’s orange corners sit diagonally opposite each other, so every line leaves at least one point on the wrong side, and the updates go round in a loop forever.',
     },
 ];
