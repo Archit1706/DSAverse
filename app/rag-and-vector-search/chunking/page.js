@@ -333,30 +333,30 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'A 1,000-word document is cut into fixed chunks of 200 words with 50 words of overlap. How many chunks does it make?',
-        options: ['5', '6', '7', '8'],
-        correct: 2,
+        options: ['5', '6', '8', '7'],
+        correct: 3,
         explanation: 'The stride is 200 − 50 = 150. The first chunk covers 200 words and each later one 150 new words: 1 + ⌈(1000 − 200) / 150⌉ = 1 + ⌈5.33⌉ = 7.',
     },
     {
         question: 'MiniLM reads at most 256 word pieces. What happens when it embeds this page\'s 554-piece article as one text?',
         options: [
-            'It raises an error',
-            'It embeds the first 254 pieces and ignores the rest, without warning',
-            'It averages the vectors of three 256-piece windows',
+            'It raises an error, because the text is longer than the limit',
+            'It averages the vectors of three windows of 256 pieces',
             'It compresses the article to fit',
+            'It embeds the first 254 pieces and ignores the rest',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'Sentence encoders truncate. Two of the 256 positions go to [CLS] and [SEP], the first 254 pieces are embedded and the rest never touch the vector. Here that drops the last 249 words, and four of the ten answers with them.',
     },
     {
         question: 'On this page one question can never be answered from a single paragraph chunk, whatever the size limit. Why?',
         options: [
             'Its answer is longer than any paragraph',
-            'Its answer starts at the end of one paragraph and finishes in the next',
             'BM25 cannot match its keywords',
+            'Its answer starts at the end of one paragraph and finishes in the next',
             'Paragraph chunks drop the first sentence of each paragraph',
         ],
-        correct: 1,
+        correct: 2,
         explanation: '"How was the cost of the keeper’s house split?" needs the last sentence of paragraph 5 (what was disputed) and the first of paragraph 6 (how it was settled). Paragraph chunks never cross a paragraph break; fixed-size chunks with overlap can.',
     },
 ];
