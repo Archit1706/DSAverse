@@ -345,29 +345,29 @@ const quizQuestions = [
     {
         question: 'What is the first principal component of a data set?',
         options: [
-            'The direction along which the data varies the most',
             'The feature with the largest mean',
             'The direction that best separates the labels',
+            'The direction along which the data varies the most',
             'Always the x₁ axis',
         ],
-        correct: 0,
+        correct: 2,
         explanation: 'It is the unit vector u that maximises uᵀCu — the eigenvector of the covariance matrix with the largest eigenvalue. PCA never sees labels, so it need not separate classes at all.',
     },
     {
         question: 'One feature is re-recorded in centimetres instead of metres (×10), and PCA is run again without standardising. What happens?',
         options: [
             'Nothing — PCA does not depend on units',
-            'v₁ swings towards that feature, because its variance grew 100-fold',
             'v₁ swings away from that feature',
             'Every eigenvalue grows 10-fold and the directions stay put',
+            'v₁ swings towards that feature, because its variance grew 100-fold',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'Multiplying a feature by 10 multiplies its variance by 100, and PCA chases variance. Standardising each feature to variance 1 first removes the dependence on units.',
     },
     {
         question: 'In Cv₁ = λ₁v₁, what does λ₁ measure?',
-        options: ['The variance of the data along v₁', 'The length of v₁', 'The mean of the data', 'The angle of v₁'],
-        correct: 0,
+        options: ['The length of v₁ after normalising', 'The mean of the data along v₁', 'The angle between v₁ and the x-axis', 'The variance of the data along v₁'],
+        correct: 3,
         explanation: 'v₁ has length 1, and v₁ᵀCv₁ = λ₁v₁ᵀv₁ = λ₁: the eigenvalue is the spread along its eigenvector. The eigenvalues add up to the total variance.',
     },
 ];
