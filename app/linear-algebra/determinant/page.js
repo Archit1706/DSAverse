@@ -122,16 +122,16 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'A matrix has determinant 6. A shape of area 5 goes through it. What is the new area?',
-        options: ['11', '5', '30', '6'],
-        correct: 2,
+        options: ['11', '30', '5', '6'],
+        correct: 1,
         explanation: 'The determinant is the factor every area is multiplied by — not just the unit square\'s. 5 × 6 = 30.',
     },
     {
         question: 'A 2×2 matrix has determinant −1. What does that tell you?',
         options: [
-            'Areas are unchanged, but the plane is flipped over',
-            'Areas shrink to nothing',
-            'Every vector points the opposite way',
+            'Areas keep their size, but the plane is flipped',
+            'Areas shrink to nothing, because the sign is negative',
+            'Every vector turns to point the opposite way',
             'The matrix cannot be undone',
         ],
         correct: 0,
@@ -139,8 +139,8 @@ const quizQuestions = [
     },
     {
         question: 'For a 3×3 matrix, det [a b c] = 0. What does the box spanned by a, b and c look like?',
-        options: ['A cube', 'Flat — the three columns lie in one plane (or on one line)', 'Twice as tall as the unit cube', 'Turned inside out'],
-        correct: 1,
+        options: ['Flat: the three columns lie in one plane', 'A cube with sides of length 1', 'Twice as tall as the unit cube', 'Turned inside out, with its volume unchanged'],
+        correct: 0,
         explanation: 'Zero volume means the box has collapsed: one column is a combination of the others, so all three lie in a plane or on a line. Space is squashed and the matrix has no inverse.',
     },
 ];
