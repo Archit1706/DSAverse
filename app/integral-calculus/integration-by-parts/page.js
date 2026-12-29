@@ -142,14 +142,14 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'For ∫ x eˣ dx, which choice of u makes integration by parts work?',
-        options: ['u = eˣ, dv = x dx', 'u = x, dv = eˣ dx', 'u = x eˣ, dv = dx', 'u = 1, dv = x eˣ dx'],
-        correct: 1,
+        options: ['u = x, dv = eˣ dx', 'u = eˣ, dv = x dx', 'u = x eˣ, dv = dx', 'u = 1, dv = x eˣ dx'],
+        correct: 0,
         explanation: 'With u = x, du = dx, and v = eˣ: ∫ x eˣ dx = x eˣ − ∫ eˣ dx = x eˣ − eˣ + C. Choosing u = eˣ would leave ∫ (x²/2) eˣ dx — harder than the start.',
     },
     {
         question: 'Integration by parts comes from which differentiation rule?',
-        options: ['The chain rule', 'The power rule', 'The product rule', 'The quotient rule'],
-        correct: 2,
+        options: ['The product rule', 'The chain rule', 'The power rule', 'The quotient rule'],
+        correct: 0,
         explanation: 'd(uv) = u dv + v du. Integrate both sides: uv = ∫ u dv + ∫ v du, and rearrange. In the picture, the two regions fill the rectangle uv.',
     },
     {
