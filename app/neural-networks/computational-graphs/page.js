@@ -450,18 +450,18 @@ const quizQuestions = [
     {
         question: 'Why is the tape replayed newest record first?',
         options: [
-            'The newest record always has the largest gradient',
-            'Reading a list backwards is faster',
-            'A record may pass its gradient on only after every record that used its output has added to it, and those came later',
+            'The newest record always has the largest gradient, which must go first',
+            "A record's gradient is complete only after all later users have added to it",
+            'Reading the list backwards is faster, as it is stored that way',
             'Gradients have to alternate in sign along the tape',
         ],
-        correct: 2,
+        correct: 1,
         explanation: 'Every use of a value was recorded after the value itself. Replaying in reverse order guarantees each record holds its complete gradient before handing it on. Replay oldest first and every record passes on 0.',
     },
     {
         question: 'w feeds two records. Replaying them sends w −1.1 and then 0.8. What is ∂J/∂w?',
-        options: ['0.8, the last one to arrive', '−0.3', '−1.1, the first one to arrive', '−0.88, their product'],
-        correct: 1,
+        options: ['0.8, the last one to arrive', '−1.1, the first one to arrive', '−0.88, their product', '−0.3'],
+        correct: 3,
         explanation: 'Nudging w changes J through both uses at once, and the two effects add: −1.1 + 0.8 = −0.3. That is why a backward pass adds into a gradient (+=) instead of assigning it.',
     },
 ];
