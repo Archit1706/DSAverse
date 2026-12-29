@@ -34,14 +34,14 @@ const quizQuestions = [
     },
     {
         question: "Is Selection Sort a stable sorting algorithm?",
-        options: ["Yes, always stable", "No, it can change the relative order of equal elements", "Only with additional memory", "It depends on the data type"],
-        correct: 1,
+        options: ["Yes, it never moves an element past an equal one", "Only with additional memory", "No, a swap can reorder equal elements", "Only when every value in the array is different"],
+        correct: 2,
         explanation: "Selection Sort is not stable. When swapping the minimum to its position, equal elements can change their relative order."
     },
     {
         question: "What is the time complexity of Selection Sort in all cases?",
-        options: ["O(n) best, O(n²) worst", "O(n log n) in all cases", "O(n²) in all cases", "O(n) average, O(n²) worst"],
-        correct: 2,
+        options: ["O(n) best, O(n²) worst", "O(n²) in all cases", "O(n log n) in all cases", "O(n) average, O(n²) worst"],
+        correct: 1,
         explanation: "Selection Sort always scans the entire unsorted portion to find the minimum — regardless of input order — so it's O(n²) in best, average, and worst cases."
     }
 ];
