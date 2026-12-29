@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Forward Pass – Trace One Input Through a Trained Neural Network, Multiply by Multiply',
+    title: 'Forward Pass in a Neural Network, Step by Step',
     description: 'Follow two numbers through a trained 2-3-2 network that solves XOR: three weighted sums, three ReLUs, two scores and a softmax, every product shown. Then the same arithmetic as matrix products over a batch and the whole plane.',
     keywords: ['forward pass', 'feedforward neural network', 'softmax', 'logits', 'ReLU', 'matrix multiplication', 'weights and biases', 'XOR', 'batch', 'neural networks'],
     openGraph: {
