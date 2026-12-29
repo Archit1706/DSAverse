@@ -16,23 +16,23 @@ const quizQuestions = [
     {
         question: 'Why does no real kernel use the Optimal policy?',
         options: [
-            'It is too slow to compute on every fault',
-            'It needs to know which pages will be referenced in the future',
-            'It suffers from Belady\'s anomaly',
+            'It is too slow to compute on every page fault that occurs',
+            "It suffers from Belady's anomaly when frames are added",
+            'It needs to know future page references',
             'It needs more frames than LRU to work',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'Optimal evicts the page whose next use is farthest away, which requires the future reference string. It is used offline as the yardstick: no policy can fault less on the same string.',
     },
     {
         question: 'Exact LRU needs a timestamp or list update on every memory access. What do kernels use instead?',
         options: [
-            'FIFO, because Belady\'s anomaly is rare',
-            'Random replacement',
-            'Approximations such as the clock (second-chance) algorithm driven by a hardware reference bit',
+            'The clock algorithm, driven by a hardware reference bit',
+            "FIFO with a larger queue, because Belady's anomaly is rare in practice",
+            'Random replacement, which needs no bookkeeping',
             'Optimal, computed from profiling data',
         ],
-        correct: 2,
+        correct: 0,
         explanation: 'The MMU sets a reference bit when a page is touched; the clock hand sweeps the frames, clearing bits and evicting the first page whose bit is already clear. That approximates "not used recently" at almost no cost per access.',
     },
 ];
