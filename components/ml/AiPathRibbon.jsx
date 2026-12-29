@@ -12,8 +12,8 @@ export const AI_PATH = [
     { slug: 'neural-networks', name: 'Neural Networks', available: true, icon: Network, tone: 'text-orange-300 border-orange-400/50 bg-orange-500/15' },
     { slug: 'deep-learning-architectures', name: 'Deep Learning Architectures', available: true, icon: Layers, tone: 'text-yellow-300 border-yellow-400/50 bg-yellow-500/15' },
     { slug: 'transformers', name: 'Transformers', available: true, icon: Focus, tone: 'text-indigo-300 border-indigo-400/50 bg-indigo-500/15' },
-    { slug: 'language-models', name: 'Language Models', available: false, icon: MessageSquareText, tone: 'text-cyan-300 border-cyan-400/50 bg-cyan-500/15' },
-    { slug: 'rag-and-vector-search', name: 'RAG and Vector Search', available: false, icon: FileSearch, tone: 'text-pink-300 border-pink-400/50 bg-pink-500/15' },
+    { slug: 'language-models', name: 'Language Models', available: true, icon: MessageSquareText, tone: 'text-cyan-300 border-cyan-400/50 bg-cyan-500/15' },
+    { slug: 'rag-and-vector-search', name: 'RAG and Vector Search', available: true, icon: FileSearch, tone: 'text-pink-300 border-pink-400/50 bg-pink-500/15' },
 ];
 
 /**
