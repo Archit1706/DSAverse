@@ -177,19 +177,19 @@ const QS = [
     },
     {
         question: 'After union(p, q), which root becomes the child?',
-        options: ["p's root", "q's root", 'The one with more elements', 'It alternates each call'],
-        correct: 0,
+        options: ["q's root", 'The one with more elements', 'It alternates each call', "p's root"],
+        correct: 3,
         explanation: "Quick Union sets parent[root(p)] = root(q), making p's root a child of q's root.",
     },
     {
         question: 'What makes Quick Union potentially worse than Quick Find in practice?',
         options: [
-            'It uses more memory',
-            'find() can be O(n) on degenerate tall trees, making union() also O(n)',
-            'It cannot handle disconnected components',
+            'find() can be O(n) when a tree grows tall',
+            'It needs a second array to store the size of every component',
+            'It cannot handle components that have not been connected',
             'union() is O(n²)',
         ],
-        correct: 1,
+        correct: 0,
         explanation: "Quick Union's union() calls find() twice. If trees become tall chains (O(n) each), the amortized cost per operation degrades, erasing the advantage over Quick Find.",
     },
 ];
