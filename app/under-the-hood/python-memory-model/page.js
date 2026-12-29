@@ -346,15 +346,15 @@ const STEPS = generateSteps();
 const QUIZ = [
     {
         question: 'a = [1,2,3]; b = a; b.append(4). What does print(a) output?',
-        options: ['[1, 2, 3, 4]', '[1, 2, 3]', 'Error — b is immutable', 'Depends on Python version'],
-        correct: 0,
+        options: ['[1, 2, 3]', 'Error — b is immutable', 'Depends on Python version', '[1, 2, 3, 4]'],
+        correct: 3,
         explanation: 'b = a copies the reference, not the list. Both a and b point to the same list object. b.append(4) mutates that shared object, so a also sees the change. Use a[:] or list(a) for a shallow copy.',
     },
     {
         question: 'Why is `x = 256; y = 256; x is y` True, but `x = 1000; y = 1000; x is y` False?',
         options: [
-            'CPython caches integers -5 to 256; 1000 is outside this range so two objects are created',
-            'Python uses "is" for integers up to 256 and "==" for larger values',
+            'CPython caches the integers from −5 to 256',
+            'Python uses "is" up to 256 and "==" for larger values',
             'Integers over 256 are stored as floats',
             'This only happens in CPython, not in PyPy',
         ],
@@ -364,12 +364,12 @@ const QUIZ = [
     {
         question: 'A closure captures the variable count via nonlocal. What happens to the cell object after make_counter() returns?',
         options: [
-            'It stays alive on the heap because the inner function holds a reference to it',
             'It is garbage collected immediately when make_counter\'s frame is destroyed',
             'It is copied into the inner function\'s locals',
+            'It stays alive on the heap because the inner function holds a reference to it',
             'It raises a NameError if accessed after make_counter returns',
         ],
-        correct: 0,
+        correct: 2,
         explanation: 'The cell object is heap-allocated and its refcount is held by the closure (the returned inner function). When make_counter\'s frame is freed, the cell\'s refcount stays above zero because the closure still references it — so it lives as long as the closure lives.',
     },
 ];
