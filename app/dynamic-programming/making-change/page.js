@@ -14,7 +14,7 @@ const quizQuestions = [
     },
     {
         question: "What does dp[0] = 0 represent in coin change?",
-        options: ["Zero coins with denomination 0", "Zero coins are needed to make amount 0", "The first coin denomination", "An impossible amount"],
+        options: ["There are no coins of denomination 0 in the set", "Making amount 0 takes zero coins", "The first coin in the set has the value 0", "Amount 0 is impossible, so it is marked with 0"],
         correct: 1,
         explanation: "dp[0] = 0 is the base case: you need zero coins to make amount 0. Every other dp[i] builds on this foundation."
     },
