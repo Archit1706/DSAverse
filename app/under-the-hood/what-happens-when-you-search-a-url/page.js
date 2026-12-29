@@ -778,21 +778,21 @@ const QUIZ = [
     {
         question: 'What is the correct order of DNS resolution for a completely uncached domain?',
         options: [
-            'Browser cache → OS cache → TLD nameserver → Root nameserver',
             'Browser cache → OS cache → Recursive resolver → Root → TLD → Authoritative',
+            'Browser cache → OS cache → Recursive resolver → TLD → Root → Authoritative',
             'Root nameserver → TLD nameserver → Authoritative → Browser',
-            'ISP resolver → Root nameserver → Authoritative → OS cache',
+            'ISP resolver → Browser cache → Root nameserver → Authoritative → OS cache',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'DNS resolution always checks local caches first (browser, then OS), then delegates to a recursive resolver which queries Root → TLD → Authoritative in that order.',
     },
     {
         question: 'What does the TCP three-way handshake accomplish before HTTP data is sent?',
         options: [
-            'It establishes the TLS encryption keys for HTTPS',
-            'It determines which HTTP version to use (1.1 vs 2)',
-            'It proves bidirectional connectivity and synchronizes sequence numbers',
-            'It verifies the server\'s SSL certificate',
+            'It exchanges the TLS encryption keys that HTTPS will use later',
+            'It lets both sides agree on which HTTP version to use',
+            'It confirms both directions work and syncs sequence numbers',
+            "It verifies the server's certificate before any data is sent",
         ],
         correct: 2,
         explanation: 'The three-way handshake (SYN → SYN-ACK → ACK) proves both client→server and server→client communication works, and synchronizes sequence numbers for reliable ordered delivery. TLS (encryption) happens afterward.',
@@ -801,11 +801,11 @@ const QUIZ = [
         question: 'Which type of HTML resource blocks the browser\'s HTML parser while it downloads and executes?',
         options: [
             '<link rel="stylesheet"> CSS files',
-            '<img> image tags',
             '<script> tags without async or defer',
+            '<img> image tags',
             '<video> elements',
         ],
-        correct: 2,
+        correct: 1,
         explanation: 'A <script> without async or defer forces the HTML parser to stop completely until the script downloads and executes. This is why scripts are often placed at the bottom of <body> or given the defer attribute. CSS blocks rendering but not parsing; images and video are non-blocking.',
     },
 ];
