@@ -8,29 +8,29 @@ const quizQuestions = [
     {
         question: "Why does this two-pointer approach work on a sorted array but not on an unsorted one?",
         options: [
-            "Because sorting makes elements unique so no duplicates are counted",
-            "Because sorting guarantees that moving the left pointer right increases the sum and moving the right pointer left decreases it",
-            "Because sorting allows us to use binary search to find the answer faster",
-            "Because unsorted arrays have no two elements that sum to the target",
+            "Sorting makes the elements unique, so no pair is counted twice",
+            "Moving a pointer then changes the sum in a known direction",
+            "Sorting puts the two elements of the answer next to each other",
+            "Unsorted arrays may have no two elements that add up to the target",
         ],
         correct: 1,
         explanation: "The two-pointer method relies on sorted order to make a definitive decision at each step. If the current sum is too small, moving left rightward always increases it; if too large, moving right leftward always decreases it. Without sorting there is no such guarantee, so you cannot eliminate half the possibilities at each step."
     },
     {
         question: "What is the space complexity of the two-pointer approach to Two Sum II?",
-        options: ["O(n) — we store a copy of the array", "O(log n) — recursion stack", "O(1) — only two pointer variables are used", "O(n²) — we compare all pairs"],
-        correct: 2,
+        options: ["O(n) — we store a copy of the array", "O(1) — only two pointer variables are used", "O(log n) — recursion stack", "O(n²) — we compare all pairs"],
+        correct: 1,
         explanation: "We use only two integer pointer variables (left and right) regardless of input size. No extra arrays or hash maps are needed because the sorted order gives us all the information we need. Space complexity is O(1)."
     },
     {
         question: "What happens when the current sum is less than the target?",
         options: [
             "Move the right pointer one step to the left",
-            "Move the left pointer one step to the right",
             "Move both pointers inward simultaneously",
             "Return an empty result — no pair exists",
+            "Move the left pointer one step to the right",
         ],
-        correct: 1,
+        correct: 3,
         explanation: "When sum < target we need a larger sum. Because the array is sorted, the smallest way to increase the sum is to move the left pointer rightward to a larger value. Moving the right pointer leftward would decrease the sum, which is the wrong direction."
     },
 ];
