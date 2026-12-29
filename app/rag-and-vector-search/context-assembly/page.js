@@ -165,30 +165,30 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: '60 tokens are left. The next page costs 72 tokens, and the one after it costs 45. What does greedy packing do?',
-        options: ['Stops, because the next page does not fit', 'Skips the 72-token page and adds the 45-token one', 'Cuts the 72-token page to 60 tokens', 'Removes an earlier page to make room'],
-        correct: 1,
+        options: ['Skips the 72-token page and adds the 45-token one', 'Stops, because the next page does not fit', 'Cuts the 72-token page to 60 tokens', 'Removes an earlier page to make room'],
+        correct: 0,
         explanation: 'A page that does not fit is skipped and packing carries on down the ranking, so the 45-token page goes in and 15 tokens remain. Cutting a passage risks losing the sentence that holds the answer.',
     },
     {
         question: 'Why place the second-best passage last rather than second?',
         options: [
-            'Models only read the first and last passages',
-            'It uses fewer tokens',
-            'Citations must be in reverse order',
-            'Models have been found to use the start and the end of a long context better than its middle',
+            'Models read only the first and last passages of a long prompt',
+            'Models tend to use the end of a context better than its middle',
+            'It uses fewer tokens, as no separator is needed',
+            'Citations are easier to number when the sources run in reverse order',
         ],
-        correct: 3,
+        correct: 1,
         explanation: 'Liu et al. (2023) reported that accuracy was highest when the needed passage was at the beginning or the end of the context and dropped in the middle. Alternating inwards puts the two best passages at the two ends.',
     },
     {
         question: 'You triple the token budget for sources. What usually happens?',
         options: [
-            'More of the relevant pages are included, but a smaller share of the context is relevant',
-            'Both recall and the relevant share rise',
-            'Recall falls because the context is longer',
+            'Both recall and the relevant share of the context rise together',
+            'Recall falls, because the relevant pages are pushed out of the context',
+            'More relevant pages fit, but their share of the context falls',
             'Nothing, once the best page is included',
         ],
-        correct: 0,
+        correct: 2,
         explanation: 'Lower-ranked pages are less often relevant. On the 28 questions here, going from 200 to 600 tokens raises recall from 0.667 to 0.880 while the relevant share of the tokens falls from 0.230 to 0.112.',
     },
 ];
