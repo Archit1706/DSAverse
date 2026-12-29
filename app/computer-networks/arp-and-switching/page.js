@@ -194,20 +194,20 @@ const quizQuestions = [
     {
         question: 'What destination MAC address does an ARP request use, and what about the reply?',
         options: [
-            'Both are broadcast to ff:ff:ff:ff:ff:ff',
-            'The request is broadcast to ff:ff:ff:ff:ff:ff; the reply is unicast back to the asker\'s MAC',
-            'The request goes to the default gateway\'s MAC; the reply is broadcast',
-            'Both are unicast to the switch',
+            'Both are broadcast to ff:ff:ff:ff:ff:ff, so every host can learn from them',
+            "The request goes to the default gateway's MAC; the reply is broadcast",
+            "The request is broadcast; the reply is unicast to the asker's MAC",
+            'Both are unicast to the switch, which looks up the MAC in its table',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'The asker does not know the target\'s MAC — that is the question — so the request must reach everyone on the LAN. The target learns the asker\'s MAC from the request itself, so its reply can go straight back as a unicast frame.',
     },
     {
         question: 'A switch receives a frame whose destination MAC is not in its MAC table. What does it do?',
         options: [
-            'Drops it',
-            'Sends an ARP request for that MAC',
-            'Floods it out every port except the one it arrived on',
+            'Drops it and waits for the sender to try again',
+            'Sends an ARP request to find the owner of that MAC',
+            'Floods it out every port except the one it came in on',
             'Sends it back to the sender',
         ],
         correct: 2,
@@ -216,13 +216,13 @@ const quizQuestions = [
     {
         question: 'Two hosts talk, go quiet for ten minutes, then talk again without any ARP traffic. Why might the switch flood their first frame?',
         options: [
-            'The ARP cache expired',
-            'The switch\'s MAC table entries aged out (after 300 s by default) while the hosts\' ARP caches still held each other\'s MAC',
-            'Switches flood the first frame of every conversation',
+            "The switch's MAC entries aged out before the hosts' ARP entries did",
+            "The hosts' ARP caches expired, so the frame has no destination MAC",
+            'Switches flood the first frame of every new conversation',
             'The hosts changed MAC addresses',
         ],
-        correct: 1,
-        explanation: 'The two caches age independently. A host with a live ARP entry sends a unicast frame without broadcasting, so nothing has re-taught the switch where the destination is. It floods until that host sends something. Mismatched ARP and MAC-table timers are a classic cause of unicast flooding.',
+        correct: 0,
+        explanation: 'The two caches age independently, and a switch forgets a MAC after 300 s by default. A host with a live ARP entry sends a unicast frame without broadcasting, so nothing has re-taught the switch where the destination is. It floods until that host sends something. Mismatched ARP and MAC-table timers are a classic cause of unicast flooding.',
     },
 ];
 
