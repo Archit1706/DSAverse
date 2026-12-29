@@ -6,6 +6,7 @@ export const algorithmCategories = [
         borderColor: "border-blue-200",
         textColor: "text-blue-700",
         algorithms: [
+            "Big-O Notation",
             "Stack: Array",
             "Stack: Linked List",
             "Queues: Array",
@@ -14,7 +15,8 @@ export const algorithmCategories = [
             "Lists: Linked List",
             "Linked List: Doubly",
             "Linked List: Circular",
-            "Linked List: Circular Doubly"
+            "Linked List: Circular Doubly",
+            "LRU Cache"
         ]
     },
     {
@@ -200,6 +202,7 @@ export const algorithmCategories = [
             "Depth-First Search",
             "Connected Components",
             "Dijkstra's Shortest Path",
+            "A* Search",
             "Prim's Minimum Spanning Tree",
             "Topological Sort (Indegree)",
             "Topological Sort (DFS)",
@@ -283,6 +286,7 @@ export const algorithmCategories = [
             "MVCC",
             "Write-Ahead Logging",
             "Normalization",
+            "SQL Joins",
             "Join Algorithms",
             "SQL Query Order",
             "Relational Algebra",
