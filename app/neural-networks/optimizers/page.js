@@ -370,35 +370,35 @@ const quizQuestions = [
     {
         question: 'On the ravine f = 0.01x² + 2y², why can\'t plain SGD simply use a bigger learning rate to move faster along the floor?',
         options: [
-            'A bigger learning rate makes the gradient smaller',
-            'The steep direction caps it: once 1 − 4η leaves (−1, 1), at η = 0.5, each jump across the ravine lands further out than the last',
-            'The gradient along the floor is exactly zero',
-            'PyTorch limits the learning rate to 0.5',
+            'A bigger learning rate makes the gradient itself smaller at every step',
+            'The gradient along the floor is exactly zero, so nothing would change',
+            'The optimizer would clip any learning rate above 0.5 back to 0.5',
+            'The steep direction would overshoot further with every jump',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'One learning rate serves both directions. Across y each step multiplies y by 1 − 4η, which diverges past η = 0.5; along x it multiplies x by 1 − 0.02η, which at η = 0.45 is still 0.991. Safe for y means slow for x.',
     },
     {
         question: 'Momentum updates m ← 0.9m + ∇f. If the gradient stays at the same value g for many steps, what does m approach?',
         options: [
+            'g / (1 − 0.9) = 10g',
             'g',
             '0.9g',
             'It grows without limit',
-            'g / (1 − 0.9) = 10g',
         ],
-        correct: 3,
+        correct: 0,
         explanation: 'The fixed point of m = 0.9m + g is m = g / 0.1 = 10g. A direction where the gradient keeps its sign effectively gets ten times the learning rate, which is why momentum crosses the flat floor so much faster than SGD.',
     },
     {
         question: 'Turn the same ravine 45°, start included. What happens to Adam at its default settings?',
         options: [
-            'It slows down a lot (median 61 → 330 steps), because it rescales each coordinate separately and now both coordinates see the same mix of steep and flat',
-            'Nothing changes: Adam adapts to any shape',
+            'It slows down a lot, because it rescales each coordinate separately',
+            'Nothing changes: Adam adapts to a ravine at any angle you like',
             'It speeds up, because both coordinates now have large gradients',
             'It diverges',
         ],
         correct: 0,
-        explanation: 'Adam divides each coordinate by its own √v̂. When the steep direction is a coordinate, that evens the ravine out; when it runs diagonally, both coordinates mix steep and flat and there is nothing for per-coordinate scaling to fix. SGD and momentum take exactly the same number of steps either way.',
+        explanation: 'Adam divides each coordinate by its own √v̂. When the steep direction is a coordinate, that evens the ravine out; when it runs diagonally, both coordinates mix steep and flat and there is nothing for per-coordinate scaling to fix: the median goes from 61 to 330 steps. SGD and momentum take exactly the same number of steps either way.',
     },
 ];
 
