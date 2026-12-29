@@ -39,15 +39,15 @@ DSAverse is an **interactive web platform** that brings computer science to life
 
 ### 🔧 Visualizations
 
-**264 interactive pages across 31 sections, in four subjects.**
+**268 interactive pages across 31 sections, in four subjects.**
 
-#### Data Structures & Algorithms — 95 pages
+#### Data Structures & Algorithms — 98 pages
 
 | Section | Pages | Highlights |
 | --- | --- | --- |
-| **Basics** | 9 | Stacks, queues, lists, singly/doubly/circular linked lists |
+| **Basics** | 11 | Big-O notation, LRU cache, stacks, queues, lists, singly/doubly/circular linked lists |
 | **Recursion** | 9 | Factorial, Tower of Hanoi, N-Queens, Sudoku solver, permutations |
-| **Graph Algorithms** | 9 | BFS, DFS, Dijkstra, Prim, Kruskal, Floyd-Warshall, topological sort |
+| **Graph Algorithms** | 10 | BFS, DFS, Dijkstra, A*, Prim, Kruskal, Floyd-Warshall, topological sort |
 | **Indexing** | 9 | Hash tables, B-trees, B+ trees, red-black, splay, radix, ternary search |
 | **Dynamic Programming** | 9 | LCS, 0/1 Knapsack, Edit Distance, Matrix Chain, Kadane's |
 | **Sorting** | 8 | Bubble, Selection, Insertion, Merge, Quick, Heap, Radix, Bucket |
@@ -61,14 +61,14 @@ DSAverse is an **interactive web platform** that brings computer science to life
 | **Bit Manipulation** | 3 | XOR single number, Brian Kernighan's bit count, power of two |
 | **String Algorithms** | 3 | KMP, Rabin-Karp, Z-Algorithm |
 
-#### CS Core — 56 pages
+#### CS Core — 57 pages
 
 | Section | Pages | Highlights |
 | --- | --- | --- |
 | **Under the Hood** | 26 | CPU caches, virtual memory, TLS, garbage collection, how Git works |
 | **Operating Systems** | 10 | CPU scheduling, page replacement and Belady's anomaly, Banker's algorithm, deadlock detection, disk scheduling, race conditions, producer-consumer, dining philosophers |
 | **Computer Networks** | 10 | OSI and TCP/IP layers, TCP handshake, sliding window protocols, congestion control, DNS, subnetting, distance-vector and link-state routing, ARP, HTTP/1.1 vs 2 vs 3 |
-| **Database Systems** | 10 | Isolation levels, serializability, two-phase locking, MVCC, write-ahead logging, normalization, join algorithms, SQL query order, relational algebra, LSM trees |
+| **Database Systems** | 11 | SQL joins, isolation levels, serializability, two-phase locking, MVCC, write-ahead logging, normalization, join algorithms, SQL query order, relational algebra, LSM trees |
 
 #### Math — 51 pages
 
@@ -122,9 +122,10 @@ The Operating Systems, Computer Networks and Database Systems sections link to t
 
 -   📝 **Step Explanations** - A written explanation for every single step, not just the end result
 -   🔮 **Predict the Next Step** - Turn on **Predict** on 148 pages and the animation pauses at each decision so you can guess what happens before it does
--   🧠 **Active Recall Quizzes** - A 3-question quiz on every page — 792 questions in all
+-   🧠 **Active Recall Quizzes** - A 3-question quiz on every page — 804 questions in all
 -   🔁 **[Review](https://dsa-verse.vercel.app/review)** - Spaced-repetition practice over every quiz on the site, by subject or by section. Questions come back just before you would forget them. Progress stays in your browser — no account, nothing sent anywhere
--   ⚖️ **[Compare](https://dsa-verse.vercel.app/compare)** - Put any two or three pages side by side: complexity, difficulty, pattern and approach
+-   ⚖️ **[Compare](https://dsa-verse.vercel.app/compare)** - Put any two or three pages side by side: complexity, difficulty, pattern and approach. Eight written guides, such as [BFS vs DFS](https://dsa-verse.vercel.app/compare/bfs-vs-dfs), add measured results
+-   🤖 **Readable by AI tools** - [`/llms.txt`](https://dsa-verse.vercel.app/llms.txt) maps the site, and adding `.md` to any page's address returns it as Markdown
 -   🔍 **Search** - Press **⌘K** / **Ctrl+K** anywhere to jump to any page
 -   🧭 **See Also** - Every page ends with related pages, including links across subjects — Dijkstra and link-state routing point to each other, and serializability points to topological sort
 -   ⏱️ **Complexity Analysis** - Time and space complexity on every page and in the cheatsheet
@@ -210,7 +211,6 @@ DSAverse/
 │   ├── under-the-hood/            # CS-internals explainers
 │   └── [section]/                 # One directory per section (sorting, operating-systems, ...)
 │       ├── layout.js              # Navbar + Footer + section metadata
-│       ├── loading.js             # Section loading animation
 │       ├── page.js                # Section index (server component)
 │       └── [algorithm]/
 │           ├── layout.js          # Per-page metadata, canonical and See also links
