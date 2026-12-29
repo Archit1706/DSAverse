@@ -10,8 +10,8 @@ const quizQuestions = [
     {
         question: 'The system is in an unsafe state. What does that tell you?',
         options: [
-            'The processes are deadlocked right now',
-            'Deadlock is possible: no order is guaranteed to let everyone finish',
+            'The processes are deadlocked now and must be stopped',
+            'Deadlock is possible, but not certain',
             'At least one process has exceeded its maximum claim',
             'Available is zero for every resource type',
         ],
@@ -20,19 +20,19 @@ const quizQuestions = [
     },
     {
         question: 'How is the Need matrix computed?',
-        options: ['Max + Allocation', 'Available − Allocation', 'Max − Allocation', 'Total − Max'],
-        correct: 2,
+        options: ['Max + Allocation', 'Available − Allocation', 'Total − Max', 'Max − Allocation'],
+        correct: 3,
         explanation: 'Need[i][j] = Max[i][j] − Allocation[i][j]: how many more instances of resource j process i may still ask for before it is done. That is why every process must declare its Max up front.',
     },
     {
         question: 'P1 requests resources. Request ≤ Need and Request ≤ Available both hold. What happens next?',
         options: [
-            'The request is granted immediately',
-            'The OS pretends to grant it and runs the safety check; it is granted only if the resulting state is safe',
-            'P1 must wait until another process finishes',
+            'The request is granted immediately, since the resources are available',
+            'P1 must wait until another process finishes and releases more',
+            'It is granted only if the state it leads to is safe',
             'The OS kills a process to free resources',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'Passing both checks only means the request is possible. The algorithm tentatively allocates, runs the safety algorithm on the new state, and rolls back (making P1 wait) if that state would be unsafe.',
     },
 ];
