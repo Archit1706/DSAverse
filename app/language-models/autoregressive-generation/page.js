@@ -226,18 +226,18 @@ const quizQuestions = [
     {
         question: 'How does the generation loop know when to stop?',
         options: [
-            'The model counts the words it planned to write',
-            'It stops when it samples the stop token (here the newline), or when a length limit is reached',
-            'It stops when the probabilities sum to 1',
-            'It never stops on its own',
+            'It samples a stop token or reaches a length limit',
+            'The model decides on a length first and counts down to zero',
+            'It stops once the probabilities of the next token sum to 1',
+            'It never stops on its own; the user has to interrupt it',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'The stop token is an ordinary token with a probability at every step. Training on one story per line taught the tiny GPT to give the newline a real share only after a story is complete.',
     },
     {
         question: 'Without any caching, generating 60 tokens from an empty start processes how many positions in total?',
-        options: ['60', '120', '1,830', '3,600'],
-        correct: 2,
+        options: ['60', '1,830', '120', '3,600'],
+        correct: 1,
         explanation: 'Step t reads t tokens, so the total is 1 + 2 + … + 60 = 60 × 61 / 2 = 1,830. A KV cache keeps each position\'s keys and values so that only the new token is processed.',
     },
 ];
