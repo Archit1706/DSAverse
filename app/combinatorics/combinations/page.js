@@ -147,16 +147,16 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'A pizza place offers 8 toppings. How many different 3-topping pizzas can you order? (The order the toppings go on does not matter.)',
-        options: ['336', '56', '24', '512'],
-        correct: 1,
+        options: ['336', '24', '56', '512'],
+        correct: 2,
         explanation: 'P(8, 3) = 336 ordered picks, and each pizza is 3! = 6 of them: 336 / 6 = 56 = C(8, 3).',
     },
     {
         question: 'Why is C(n, k) equal to P(n, k) divided by k!?',
         options: [
-            'Each set of k items appears k! times among the ordered picks — once per ordering',
-            'Because a set of k items has k! subsets',
-            'Dividing by k! removes picks that repeat an item',
+            'Each set of k items appears k! times among the ordered picks',
+            'A set of k items has k! subsets, and only one of them is wanted',
+            'Dividing by k! removes the picks that repeat the same item',
             'Because order matters in a combination',
         ],
         correct: 0,
@@ -164,8 +164,8 @@ const quizQuestions = [
     },
     {
         question: 'Which of these equals C(10, 7)?',
-        options: ['P(10, 3)', 'C(7, 3)', 'C(10, 3)', '10! / 7!'],
-        correct: 2,
+        options: ['P(10, 3)', 'C(7, 3)', '10! / 7!', 'C(10, 3)'],
+        correct: 3,
         explanation: 'Choosing the 7 who are in is the same as choosing the 3 who are out, so C(10, 7) = C(10, 3) = 120. In general C(n, k) = C(n, n − k).',
     },
 ];
