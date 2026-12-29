@@ -635,16 +635,16 @@ function VisualizationPanel({ step }) {
 const QUIZ = [
     {
         question: 'You get "undefined reference to area(double)". Which stage failed?',
-        options: ['Preprocessor', 'Compiler', 'Linker', 'Loader'],
-        correct: 2,
+        options: ['Linker', 'Preprocessor', 'Compiler', 'Loader'],
+        correct: 0,
         explanation: 'The compiler is happy as long as area is declared — it leaves the call as a placeholder. The error appears at link time, when the linker cannot find a definition for the symbol in any object file or library.',
     },
     {
         question: 'What does the C++ preprocessor actually do with #include and #define?',
         options: [
-            'Type-checks the included code',
-            'Pure text substitution — paste files in, replace macros',
-            'Compiles headers to machine code',
+            'Checks the types used in the included code',
+            'Replaces text: pastes files in, expands macros',
+            'Compiles each header to machine code just once',
             'Allocates memory for globals',
         ],
         correct: 1,
@@ -653,12 +653,12 @@ const QUIZ = [
     {
         question: 'Why does compiled C++ typically run much faster than CPython?',
         options: [
-            'C++ has shorter variable names',
-            'Translation and optimization happen once ahead of time; the CPU runs native code directly, with no per-op interpreter',
-            'Python cannot use the CPU cache',
+            'C++ programs load their whole data set into registers before they start',
+            'Python cannot use the CPU cache, because its objects move around',
             'C++ skips the operating system',
+            'It is translated once, then the CPU runs it directly',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'C++ does all parsing, optimization, and codegen at build time, producing native machine code the CPU executes directly. CPython interprets bytecode op-by-op at runtime, paying dispatch and dynamic-typing overhead on every operation.',
     },
 ];
