@@ -4,7 +4,7 @@ import Footer from '@/components/Footer'
 export const metadata = {
     title: {
         default: "Backtracking Visualizer",
-        template: "%s – Backtracking | DSAverse",
+        template: "%s | DSAverse",
     },
     description: "Interactive visualizations for backtracking algorithms: N-Queens, Word Search, and Rat in a Maze. Watch the algorithm explore and prune the search space in real time.",
     keywords: ["backtracking", "N-Queens", "word search", "rat in a maze", "constraint satisfaction", "pruning", "algorithm visualization"],
