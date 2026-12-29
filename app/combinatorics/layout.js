@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-    title: { template: '%s – Combinatorics | DSAverse', default: 'Combinatorics | DSAverse' },
+    title: { template: '%s | DSAverse', default: 'Combinatorics | DSAverse' },
     description: 'Interactive combinatorics: grow decision trees for the counting principle, fill slots for permutations, group orderings into combinations, build Pascal\'s triangle, expand (a + b)ⁿ as a cube, and see stars and bars, inclusion-exclusion and the pigeonhole principle at work.',
     keywords: ['combinatorics', 'counting principle', 'permutations', 'combinations', 'nCr', 'pascals triangle', 'binomial theorem', 'stars and bars', 'inclusion exclusion', 'pigeonhole principle', 'combinatorics visualization'],
     openGraph: {
