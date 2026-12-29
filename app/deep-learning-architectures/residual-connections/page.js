@@ -451,8 +451,8 @@ const quizQuestions = [
     {
         question: 'A 20-block network without skips ends with training loss 0.693 on a two-class task. What does that tell you?',
         options: [
-            'It has overfitted the training data',
-            'It answers about 50% for every point, no better than a coin flip',
+            'It has overfitted the training data and fails on new points',
+            'It does no better than a coin flip',
             'It is converging and needs more steps to finish',
             'It has memorised the points but not the spiral',
         ],
@@ -462,23 +462,23 @@ const quizQuestions = [
     {
         question: 'With a skip, hₗ = hₗ₋₁ + f(hₗ₋₁). Which gradient reaches hₗ₋₁?',
         options: [
+            '∂ℓ/∂hₗ plus the branch\'s share (∂f/∂hₗ₋₁)ᵀ ∂ℓ/∂hₗ',
             '∂ℓ/∂hₗ alone',
             'The branch\'s share (∂f/∂hₗ₋₁)ᵀ ∂ℓ/∂hₗ alone',
-            '∂ℓ/∂hₗ plus the branch\'s share (∂f/∂hₗ₋₁)ᵀ ∂ℓ/∂hₗ',
             '∂ℓ/∂hₗ times the branch\'s share',
         ],
-        correct: 2,
+        correct: 0,
         explanation: 'The derivative of hₗ₋₁ + f(hₗ₋₁) is I + ∂f/∂hₗ₋₁, so the gradient from above passes down unchanged and the branch adds its share. Without the skip only the share gets through.',
     },
     {
         question: 'What does it take for a residual block hₗ = hₗ₋₁ + tanh(Wₗhₗ₋₁ + bₗ) to leave its input unchanged?',
         options: [
-            'Nothing: it always copies its input',
+            'Nothing: adding the skip means it always copies its input',
+            'Wₗ = 0 and bₗ = 0, so the branch outputs 0',
             'Weights chosen so that tanh(Wₗh + bₗ) = h',
-            'Wₗ = 0 and bₗ = 0, so the branch outputs tanh(0) = 0',
-            'A learning rate of zero',
+            'A learning rate of zero, so the block never leaves its start',
         ],
-        correct: 2,
+        correct: 1,
         explanation: 'With W = 0 and b = 0 the branch outputs tanh(0) = 0 and h + 0 = h exactly. A plain tanh layer has no setting that copies its input, which is why deep plain stacks lose information on the way up.',
     },
 ];
