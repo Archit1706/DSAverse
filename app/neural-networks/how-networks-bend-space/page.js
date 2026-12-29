@@ -501,22 +501,22 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'A layer computes tanh(Wx + b). Which of its three parts can turn a straight grid line into a curve?',
-        options: ['Multiplying by W', 'Adding b', 'Applying tanh', 'None of them: only stacking layers bends lines'],
-        correct: 2,
+        options: ['Applying tanh', 'Multiplying by W', 'Adding b', 'None of them: only stacking layers bends lines'],
+        correct: 0,
         explanation: 'Multiplying by a matrix and adding a vector keep straight lines straight and parallel lines parallel, however many times you do them. tanh acts on each coordinate separately and flattens big values more than small ones, so a straight line comes out curved.',
     },
     {
         question: 'The last layer separates the classes with a straight line in its own 2D space. What does that line look like back in the input plane?',
-        options: ['The same straight line', 'A curve: the line carried back through every layer', 'Always a circle', 'Nothing: it only exists in the last space'],
-        correct: 1,
+        options: ['The same straight line', 'Always a circle', 'A curve: the line carried back through every layer', 'Nothing: it only exists in the last space'],
+        correct: 2,
         explanation: 'The boundary in the input plane is every input point that lands exactly on the line. Carried back through each tanh, those points trace a curve, the green boundary on this page. Only a network with no squashing at all would keep it straight.',
     },
     {
         question: 'Why can no network whose hidden layers all have 2 tanh units cut a circle of points off the ring around it?',
         options: [
-            'It needs more layers',
-            'It needs more training steps',
-            'Each layer stretches and squashes the plane without tearing it, so the ring stays a loop around the circle',
+            'It needs more layers: each one can bend the plane only once',
+            'It needs more training steps to pull the ring far enough away',
+            'Its layers never tear the plane, so the ring stays around the circle',
             'tanh saturates, so the gradients vanish',
         ],
         correct: 2,
