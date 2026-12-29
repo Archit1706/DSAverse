@@ -462,10 +462,10 @@ const QUIZ = [
     {
         question: 'Why can a double not store 0.1 exactly?',
         options: [
-            'Because 64 bits is not enough storage for that many digits',
-            'Because a fraction terminates in binary only when its denominator is a power of 2 — and 1/10 is not, so its expansion repeats forever',
+            '64 bits is not enough storage for that many decimal digits',
+            'In binary, 1/10 is a fraction that repeats forever',
             'Because the exponent field is too small',
-            'Because rounding is applied to every literal on principle',
+            'Every literal is rounded to 15 digits as it is parsed',
         ],
         correct: 1,
         explanation: 'It is not a capacity problem — no number of bits would help. In base 2 a fraction has a finite representation only if its denominator divides a power of 2. Ten does not, so 0.1 is 0.0(0011) repeating in binary, exactly as 1/3 is 0.333… in decimal. The 52-bit mantissa must cut that infinite pattern off and round.',
@@ -473,23 +473,23 @@ const QUIZ = [
     {
         question: 'Why does 2**53 === 2**53 + 1 evaluate to true?',
         options: [
-            'Because JavaScript treats large numbers as strings',
-            'Because the addition overflows to infinity',
-            'Because past 2⁵³ the gap between consecutive doubles exceeds 1, so 2⁵³ + 1 is not representable and rounds back down',
+            'Past 2⁵³ the gap between doubles is larger than 1',
+            'JavaScript treats large numbers as strings and compares their lengths',
+            'The addition overflows to infinity on both sides of the comparison',
             'Because === ignores the last mantissa bit',
         ],
-        correct: 2,
+        correct: 0,
         explanation: 'Doubles are not evenly spaced. One ULP is 2⁻⁵² near 1, but the gap doubles with each doubling of magnitude, reaching exactly 1.0 at 2⁵² and exceeding 1 beyond 2⁵³. So 2⁵³ + 1 has no encoding and rounds to 2⁵³. This is why Number.MAX_SAFE_INTEGER is 2⁵³ − 1, why 64-bit database IDs corrupt when parsed as JSON numbers, and why BigInt exists.',
     },
     {
         question: 'What is the correct way to compare two computed floating-point values?',
         options: [
-            'Use === and it will be fine after rounding both',
-            'Compare with a fixed tolerance such as 1e-9',
-            'Compare the absolute difference against Number.EPSILON scaled by the magnitude of the values',
+            'Check that their difference is below a tolerance scaled to their size',
+            'Use === after rounding both of them to the same number of digits',
+            'Check that their difference is below a fixed tolerance such as 1e-9',
             'Convert both to strings and compare those',
         ],
-        correct: 2,
+        correct: 0,
         explanation: 'Because the gap between neighbouring doubles grows with magnitude, tolerance must scale too. Math.abs(a-b) <= Number.EPSILON * Math.max(Math.abs(a), Math.abs(b)) adapts automatically. A fixed 1e-9 is far too strict near 1e16 and needlessly loose near zero. For money, do not use floats at all — use integer minor units or a decimal type.',
     },
 ];
