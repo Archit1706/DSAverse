@@ -11,12 +11,6 @@ export const metadata = {
         description: 'Send feedback, report bugs, or collaborate with us on DSAverse.',
         images: [{ url: '/og-image.png' }],
     },
-    twitter: {
-        card: 'summary_large_image',
-        title: 'Contact DSAverse',
-        description: 'Send feedback, report bugs, or collaborate with us on DSAverse.',
-        images: ['/og-image.png'],
-    },
     authors: [{ name: 'Archit Rathod', url: 'https://archit-rathod.vercel.app/' }],
     creator: 'Archit Rathod',
     alternates: { canonical: '/contact' },
