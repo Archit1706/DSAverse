@@ -7,20 +7,20 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What type of data gives interpolation search its best-case O(log log n) performance?",
-        options: ["Any sorted array", "Uniformly distributed sorted data", "Arrays with all distinct elements", "Arrays sorted in reverse order"],
-        correct: 1,
+        options: ["Uniformly distributed sorted data", "Any sorted array", "Arrays with all distinct elements", "Arrays sorted in reverse order"],
+        correct: 0,
         explanation: "When values are uniformly distributed (evenly spaced), the probe formula accurately estimates the target's position. The estimated position is close to actual, so the range shrinks doubly logarithmically — O(log log n). Non-uniform data degrades performance to O(n) in the worst case."
     },
     {
         question: "What is the worst-case time complexity of interpolation search?",
-        options: ["O(log n)", "O(log log n)", "O(√n)", "O(n)"],
-        correct: 3,
+        options: ["O(log n)", "O(log log n)", "O(n)", "O(√n)"],
+        correct: 2,
         explanation: "If data is highly non-uniform (e.g., exponentially distributed), the probe formula gives terrible estimates and the search degrades to O(n) — similar to linear search. This is why interpolation search is only preferred when data is known to be uniformly distributed."
     },
     {
         question: "The probe position formula pos = low + (target - arr[low]) × (high - low) / (arr[high] - arr[low]) works like:",
-        options: ["The mid formula in binary search", "Telephone directory lookup — guess position by value proportion", "A random hash function", "The jump size formula in jump search"],
-        correct: 1,
+        options: ["Opening a book in the exact middle each time", "A random hash function", "Checking every tenth page until you pass the right one", "Guessing where a name is in a phone directory"],
+        correct: 3,
         explanation: "The formula is linear interpolation: it estimates where the target lies between arr[low] and arr[high] proportionally by value. If target is 70% of the way from arr[low] to arr[high] by value, the probe is at 70% of the index range. This is exactly how you'd search a phone book by last name."
     }
 ];
