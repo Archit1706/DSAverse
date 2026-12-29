@@ -142,25 +142,25 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'For f(x, y) = x²y, what is ∂f/∂x?',
-        options: ['2x', '2xy', 'x²', '2x + y'],
-        correct: 1,
+        options: ['2xy', '2x', 'x²', '2x + y'],
+        correct: 0,
         explanation: 'Treat y as a constant and differentiate in x: x²y has derivative 2x·y. (∂f/∂y, holding x fixed, would be x².)',
     },
     {
         question: 'At a point on a contour map, how is the gradient ∇f oriented?',
         options: [
             'Along the contour line',
-            'Perpendicular to the contour, pointing uphill',
             'Perpendicular to the contour, pointing downhill',
+            'Perpendicular to the contour, pointing uphill',
             'Always towards the origin',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'Along a contour the height is constant, so the slope in that direction is 0. The steepest climb is at right angles to it, and ∇f points that way — uphill.',
     },
     {
         question: '∇f = (3, 4) at a point. What is the steepest rate of increase of f there?',
-        options: ['3', '4', '5', '7'],
-        correct: 2,
+        options: ['5', '3', '4', '7'],
+        correct: 0,
         explanation: 'The steepest slope is the length of the gradient: √(3² + 4²) = 5, in the direction (3, 4)/5. Walking straight along x would only give a slope of 3.',
     },
 ];
