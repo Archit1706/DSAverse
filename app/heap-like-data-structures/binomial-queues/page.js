@@ -8,20 +8,20 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "Merging two binomial queues is analogous to which mathematical operation?",
-        options: ["Decimal addition", "Binary number addition", "Matrix multiplication", "Polynomial division"],
-        correct: 1,
+        options: ["Decimal addition", "Matrix multiplication", "Binary number addition", "Polynomial division"],
+        correct: 2,
         explanation: "Binomial queue merging mirrors binary addition: each rank is a 'bit position', at most one tree per rank exists, and two trees of the same rank merge to form a tree of the next rank — exactly like carrying in binary addition."
     },
     {
         question: "A binomial tree B_k contains exactly how many nodes?",
-        options: ["k nodes", "k² nodes", "2^k nodes", "k × log k nodes"],
-        correct: 2,
+        options: ["k nodes", "2^k nodes", "k² nodes", "k × log k nodes"],
+        correct: 1,
         explanation: "Binomial tree B_k has exactly 2^k nodes. B_0 is a single node; B_k is formed by making one B_(k-1) the leftmost child of another, doubling the size each time."
     },
     {
         question: "What is the amortized time complexity of inserting a single element into a binomial queue?",
-        options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
-        correct: 0,
+        options: ["O(log n)", "O(1)", "O(n)", "O(n log n)"],
+        correct: 1,
         explanation: "Insert is O(1) amortized (O(log n) worst case). Like incrementing a binary counter, most inserts only touch a small number of trees; the average over many operations is O(1)."
     }
 ];
