@@ -180,8 +180,8 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'a × b = (0, 0, 6). What is b × a?',
-        options: ['(0, 0, 6)', '(0, 0, −6)', '(6, 0, 0)', '(0, 0, 0)'],
-        correct: 1,
+        options: ['(0, 0, −6)', '(0, 0, 6)', '(6, 0, 0)', '(0, 0, 0)'],
+        correct: 0,
         explanation: 'Swapping the order reverses the curl of your fingers, so the thumb points the other way: b × a = −(a × b) = (0, 0, −6). Same length, opposite direction.',
     },
     {
@@ -193,12 +193,12 @@ const quizQuestions = [
     {
         question: 'Which statement about a × b is always true?',
         options: [
-            'It points along a',
-            'Its length is |a||b|',
-            'It equals b × a',
+            'It points in the direction halfway between a and b',
             'It is perpendicular to both a and b',
+            'Its length is |a||b|, whatever the angle',
+            'It equals b × a',
         ],
-        correct: 3,
+        correct: 1,
         explanation: 'a · (a × b) = 0 and b · (a × b) = 0 for every a and b. Its length is |a||b| only when a and b are perpendicular, and swapping the order flips its sign.',
     },
 ];
