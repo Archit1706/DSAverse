@@ -19,14 +19,14 @@ const quizQuestions = [
     },
     {
         question: "What is the time complexity of Push in an array-based stack?",
-        options: ["O(n)", "O(log n)", "O(n²)", "O(1)"],
-        correct: 3,
+        options: ["O(n)", "O(1)", "O(log n)", "O(n²)"],
+        correct: 1,
         explanation: "Push is O(1) — we just increment the top pointer and assign the value. No shifting needed."
     },
     {
         question: "What error occurs when pushing to a full array stack?",
-        options: ["Stack Underflow", "Null Pointer Exception", "Stack Overflow", "Index Out of Bounds"],
-        correct: 2,
+        options: ["Stack Underflow", "Null Pointer Exception", "Index Out of Bounds", "Stack Overflow"],
+        correct: 3,
         explanation: "Stack Overflow happens when you push to a full stack. Stack Underflow is the reverse — popping from empty."
     }
 ];
