@@ -8,20 +8,20 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "When does Bucket Sort achieve its best O(n + k) performance?",
-        options: ["When the array is already sorted", "When data is uniformly distributed across the value range", "When all elements are the same", "When there are many duplicate values"],
-        correct: 1,
+        options: ["When the array is already sorted in ascending order", "When all elements are the same", "When the data is spread evenly over the range", "When most of the elements fall into the same bucket"],
+        correct: 2,
         explanation: "Bucket Sort performs best when input is uniformly distributed — each bucket receives roughly the same number of elements, making the per-bucket sorting trivially fast."
     },
     {
         question: "What sorting algorithm is typically used to sort elements within individual buckets?",
-        options: ["Merge Sort", "Quick Sort", "Insertion Sort", "Heap Sort"],
-        correct: 2,
+        options: ["Merge Sort", "Quick Sort", "Heap Sort", "Insertion Sort"],
+        correct: 3,
         explanation: "Insertion Sort is commonly used for individual buckets because buckets typically contain few elements, and Insertion Sort is efficient for small arrays."
     },
     {
         question: "What is Bucket Sort's worst case time complexity?",
-        options: ["O(n log n)", "O(n + k)", "O(n²)", "O(k²)"],
-        correct: 2,
+        options: ["O(n log n)", "O(n + k)", "O(k²)", "O(n²)"],
+        correct: 3,
         explanation: "In the worst case, all elements fall into the same bucket. Sorting that single bucket with Insertion Sort takes O(n²), making the overall worst case O(n²)."
     }
 ];
