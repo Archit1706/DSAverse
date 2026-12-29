@@ -333,20 +333,20 @@ function meanSlope(net, X) {
 const quizQuestions = [
     {
         question: 'A network has two layers and no activation function: h = W₁x + b₁, then y = W₂h + b₂. What can it compute?',
-        options: ['Any curve, if the layers are wide enough', 'Only a straight line (an affine function of x)', 'A curve with one bend per hidden unit', 'Only a horizontal line'],
-        correct: 1,
+        options: ['Any curve, if the layers are wide enough', 'A curve with one bend per hidden unit', 'Only a straight line (an affine function of x)', 'Only a horizontal line'],
+        correct: 2,
         explanation: 'W₂(W₁x + b₁) + b₂ = (W₂W₁)x + (W₂b₁ + b₂): one matrix and one offset, whatever the widths. Without a bend, layers collapse into one.',
     },
     {
         question: 'What is the sigmoid’s largest slope σ′(z), reached at z = 0?',
-        options: ['1', '0.5', '0.25', '0'],
-        correct: 2,
+        options: ['1', '0.5', '0', '0.25'],
+        correct: 3,
         explanation: 'σ′(z) = σ(z)(1 − σ(z)), and at z = 0, σ = 0.5, so σ′ = 0.5 × 0.5 = 0.25. Ten sigmoid layers multiply at most 0.25¹⁰ ≈ 10⁻⁶ into the gradient.',
     },
     {
         question: 'A ReLU unit’s weighted sum z is −3 on every training example. What happens to its incoming weights during training?',
-        options: ['They grow until z is positive', 'They get zero gradient and stop changing — the unit is dead', 'They shrink towards zero', 'They flip sign'],
-        correct: 1,
+        options: ['They grow until z becomes positive again', 'They shrink towards zero, a little at each step', 'They flip sign, so that z becomes +3', 'They get no gradient and stop changing'],
+        correct: 3,
         explanation: 'ReLU′(z) = 0 for z < 0, so every gradient through the unit is multiplied by 0. Leaky ReLU keeps a small slope (0.01) there so the unit can recover.',
     },
 ];
