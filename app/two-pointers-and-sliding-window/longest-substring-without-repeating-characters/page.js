@@ -8,29 +8,29 @@ const quizQuestions = [
     {
         question: "Why do we check `char_map[s[right]] >= left` instead of just checking `s[right] in char_map`?",
         options: [
-            "To avoid an index out of bounds error",
-            "Because characters can appear multiple times; we only care if the previous occurrence is INSIDE the current window (>= left), not somewhere we already shrunk past",
+            "To avoid reading an index that is outside the bounds of the string",
             "To make the algorithm work on Unicode strings",
-            "Because the hash map stores indices starting from 1, not 0",
+            "The map stores indices starting from 1, so 0 would look like missing",
+            "The last occurrence may lie before the current window",
         ],
-        correct: 1,
+        correct: 3,
         explanation: "The character map remembers the last-seen index of every character, even those the left pointer has already passed. If the previous occurrence is to the LEFT of our current left pointer, it is outside the window and harmless — we can safely extend. Only when the previous occurrence is still inside the window (index >= left) must we advance the left pointer."
     },
     {
         question: "What data structure tracks character positions in this algorithm?",
         options: [
-            "A sorted array of (char, index) pairs",
-            "A stack",
-            "A hash map (dictionary) mapping each character to its most recent index",
-            "A linked list",
+            "A hash map from each character to its last index",
+            "A sorted array of (character, index) pairs",
+            "A stack of the characters in the window",
+            "A linked list of the characters in order of their last use",
         ],
-        correct: 2,
+        correct: 0,
         explanation: "A hash map (Python dict / JavaScript object) provides O(1) average-case lookup and update. We store each character as a key and its most recent position as the value. This lets us instantly find whether a character is in the window and where to move the left pointer."
     },
     {
         question: "What is the time complexity of the longest substring without repeating characters algorithm?",
-        options: ["O(n²) — nested loops over characters", "O(n log n) — sorting involved", "O(n) — each character is processed at most twice", "O(n * |alphabet|) — depends on character set size"],
-        correct: 2,
+        options: ["O(n) — each character is processed at most twice", "O(n²) — nested loops over characters", "O(n log n) — sorting involved", "O(n * |alphabet|) — depends on character set size"],
+        correct: 0,
         explanation: "The right pointer visits each character exactly once as it moves left to right. The left pointer only moves right, so it also visits each position at most once. Total operations are O(2n) = O(n). Hash map lookups are O(1) average, so overall time complexity is O(n)."
     },
 ];
