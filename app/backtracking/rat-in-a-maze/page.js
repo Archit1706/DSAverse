@@ -145,29 +145,29 @@ const quizQuestions = [
         options: [
             "Left, Right, Up, Down",
             "Random order each step",
-            "Down, Right, Up, Left (or similar fixed order)",
-            "It tries the direction closest to the goal first"
+            "It tries the direction closest to the goal first",
+            "Down, Right, Up, Left (or similar fixed order)"
         ],
-        correct: 2,
+        correct: 3,
         explanation: "The standard recursive implementation uses a fixed direction order — commonly Down and Right first. This is a depth-first search: it fully explores one direction before trying alternatives, which is why you see the rat move in straight lines before backtracking."
     },
     {
         question: "What is the base case that signals a solution is found?",
         options: [
             "When the rat has visited all cells",
-            "When the rat reaches cell (n-1, n-1)",
             "When no backtracking steps remain",
-            "When all walls have been checked"
+            "When all walls have been checked",
+            "When the rat reaches cell (n-1, n-1)"
         ],
-        correct: 1,
+        correct: 3,
         explanation: "The recursion terminates with success when r == n-1 && c == n-1. At that point the current path from (0,0) to (n-1,n-1) is a valid solution."
     },
     {
         question: "What distinguishes Rat in a Maze from BFS shortest-path finding?",
         options: [
-            "Backtracking finds all solutions; BFS finds only one",
-            "BFS explores level by level and guarantees the shortest path; backtracking uses DFS and finds a path but not necessarily the shortest",
-            "Backtracking is faster for large mazes",
+            "Backtracking guarantees a shortest path; BFS returns any path that works",
+            "BFS guarantees a shortest path; backtracking may return a longer one",
+            "Backtracking explores level by level, so it needs a queue",
             "They are identical algorithms with different names"
         ],
         correct: 1,
