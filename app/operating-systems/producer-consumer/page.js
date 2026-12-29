@@ -16,9 +16,9 @@ const quizQuestions = [
     {
         question: 'A consumer calls wait(full) while full = 0. What happens?',
         options: [
-            'full becomes −1 and the consumer reads garbage',
+            'full becomes −1, and the consumer reads whatever is in the slot',
             'The consumer spins in a loop, checking full over and over',
-            'The consumer sleeps on full\'s wait queue until a producer calls signal(full)',
+            'The consumer sleeps until a producer signals full',
             'The call fails and the consumer must retry later',
         ],
         correct: 2,
@@ -27,12 +27,12 @@ const quizQuestions = [
     {
         question: 'A producer calls wait(mutex) before wait(empty), and the buffer is full. What goes wrong?',
         options: [
-            'Nothing — the order of the two waits does not matter',
-            'An item is overwritten',
-            'Deadlock: the producer sleeps holding the mutex, so no consumer can get in to free a slot',
+            'Deadlock: the producer sleeps while it holds the mutex',
+            'Nothing: the order of the two waits does not matter, as both must succeed',
+            'The producer overwrites an item nobody has read yet',
             'The consumer takes the same item twice',
         ],
-        correct: 2,
+        correct: 0,
         explanation: 'The producer sleeps on empty while still holding the mutex. Every consumer then blocks on wait(mutex), so nobody ever signals empty. Always wait on the counting semaphore first and take the mutex last.',
     },
 ];
