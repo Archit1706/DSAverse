@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Stars and Bars Visualizer – Distributing Identical Items, C(n + k − 1, k − 1)',
+    title: 'Stars and Bars Visualizer – C(n + k − 1, k − 1)',
     description: 'Share n identical items among k bins by dragging k − 1 bars through a row of stars. Every arrangement is one distribution, so there are C(n + k − 1, k − 1) of them — or C(n − 1, k − 1) when every bin must get at least one. Count solutions of x₁ + x₂ + … + xₖ = n.',
     keywords: ['stars and bars', 'distributing identical objects', 'balls into boxes', 'nonnegative integer solutions', 'multiset coefficient', 'combinations with repetition', 'combinatorics'],
     openGraph: {
