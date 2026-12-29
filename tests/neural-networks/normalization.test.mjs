@@ -454,10 +454,10 @@ for (const line of [String.raw`\hat{x} = \frac{x - \mu}{\sqrt{\sigma^2 + \vareps
 // ── 10. quiz ───────────────────────────────────────────────────────────
 {
     const quiz = src.slice(src.indexOf('const quizQuestions'), src.indexOf('const codeExample'));
-    t.ok(!/\\[a-zA-Z{]/.test(quiz.replace(/\\'/g, '')) && (quiz.match(/question:/g) || []).length === 3 && (quiz.match(/correct: (\d)/g) || []).join() === 'correct: 1,correct: 2,correct: 0', 'quiz shape, no LaTeX');
+    t.ok(!/\\[a-zA-Z{]/.test(quiz.replace(/\\'/g, '')) && (quiz.match(/question:/g) || []).length === 3 && new Function(quiz.replace('const quizQuestions =', 'return'))().map(q => q.options[q.correct]).join('|') === "Each unit's 32 values, one per example|So training can choose the mean and spread that suit the next layer|+1 for the larger value and −1 for the smaller, up to ε", 'quiz shape, no LaTeX');
     const opts = [...quiz.matchAll(/options: \[([\s\S]*?)\],/g)].map(mm => [...mm[1].matchAll(/'((?:[^'\\]|\\.)*)'/g)].map(x => x[1]));
     t.ok(opts.length === 3 && opts.every(o => o.length === 4 && new Set(o).size === 4), 'quiz options unique');
-    t.ok(32 * 64 === 2048 && quiz.includes('All 2,048 numbers at once'), 'quiz arithmetic');
+    t.ok(32 * 64 === 2048 && quiz.includes('All 2,048 numbers'), 'quiz arithmetic');
     t.ok(quiz.includes('+1 for the larger value and −1 for the smaller, up to ε'), 'quiz batch of 2 says up to ε');
 }
 
