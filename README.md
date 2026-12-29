@@ -181,6 +181,15 @@ npm start
 npm run lint
 ```
 
+### Test
+
+```bash
+npm test                    # every suite, about 4 minutes
+npm test -- transformers    # only the suites whose path matches
+```
+
+The suites check the numbers on the pages against independent calculations. Some compare against Python (numpy, scikit-learn, PyTorch) and are skipped if those are not installed.
+
 ---
 
 ## 🏗️ Project Structure
