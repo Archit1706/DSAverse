@@ -486,25 +486,25 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'Which anomaly can still happen at Read Committed?',
-        options: ['Dirty reads', 'Non-repeatable reads', 'Dirty writes', 'None — Read Committed is fully isolated'],
-        correct: 1,
+        options: ['Non-repeatable reads', 'Dirty reads', 'Dirty writes', 'None — Read Committed is fully isolated'],
+        correct: 0,
         explanation: 'Read Committed only guarantees that each read sees committed data. Another transaction can commit a change between two reads of the same row, so the second read returns a different value.',
     },
     {
         question: 'With lock-based Repeatable Read, why can a phantom still appear?',
         options: [
-            'Shared locks are dropped after each read',
-            'Row locks cover only rows that already exist, so a newly inserted matching row is not locked',
-            'Repeatable Read allows dirty reads',
-            'COUNT(*) is answered from a cached value',
+            'Shared locks are dropped as soon as each read finishes',
+            'Repeatable Read allows a transaction to read uncommitted rows',
+            'COUNT(*) is answered from a value cached by the first query',
+            'Row locks cannot cover a row that does not exist yet',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'Repeatable Read locks every row it has read, but an INSERT creates a row nobody could have locked. Serializable closes the gap with predicate (or index-range) locks that cover the WHERE clause itself.',
     },
     {
         question: 'Two transactions each read a balance and write back "value read + delta" at Read Committed. What can go wrong?',
-        options: ['A deadlock is guaranteed', 'One update is silently lost', 'The second write is always rejected', 'Nothing — both deltas always apply'],
-        correct: 1,
+        options: ['A deadlock is guaranteed', 'The second write is always rejected', 'One update is silently lost', 'Nothing — both deltas always apply'],
+        correct: 2,
         explanation: 'Both read the same starting value, so the second write overwrites the first with a total that ignores it. Fix it with an atomic UPDATE ... SET balance = balance + 50, SELECT ... FOR UPDATE, or a stronger isolation level.',
     },
 ];
