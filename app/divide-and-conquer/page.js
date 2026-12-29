@@ -2,8 +2,13 @@ import Link from 'next/link';
 import { ArrowLeft, GitMerge, Search, Grid, MapPin } from 'lucide-react';
 
 export const metadata = {
-    title: 'Divide & Conquer',
+    title: 'Divide and Conquer Algorithms Visualizer',
     description: 'Interactive visualizations for Divide & Conquer algorithms — merge sort recursion tree, binary search decision tree, Strassen\'s matrix multiplication, and closest pair of points.',
+    openGraph: {
+        title: 'Divide and Conquer Algorithms Visualizer – DSAverse',
+        description: 'Interactive visualizations for Divide & Conquer algorithms — merge sort recursion tree, binary search decision tree, Strassen\'s matrix multiplication, and closest pair of points.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 const algorithms = [
