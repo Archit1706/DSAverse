@@ -224,23 +224,23 @@ const quizQuestions = [
     {
         question: 'Why do we only need to check at most 7 other points for each point in the strip?',
         options: [
-            'The strip is always width 7',
-            'Each δ×2δ rectangle can hold at most 8 points (δ packing argument)',
-            'We sort by y and stop after 7 steps',
-            'Hashing limits collisions to 7',
+            'The strip is always 7 units wide, whatever δ happens to be',
+            'The points are sorted by y, and later ones repeat earlier pairs',
+            'Only 8 points can fit in a δ×2δ rectangle',
+            'Hashing the strip limits each bucket to 7 points',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'In each δ×2δ block of the strip, any two points are at least δ apart (otherwise we\'d have a closer pair), which limits the block to ≤8 points — bounding comparisons.',
     },
     {
         question: 'What must be true about points in the strip for them to be candidates for the closest cross-half pair?',
         options: [
-            'Their distance to each other must be < δ',
-            'Their x-coordinate must be within δ of the dividing line',
-            'They must be in sorted order',
-            'They must have distinct y-coordinates',
+            'Their x-coordinate is within δ of the dividing line',
+            'They must be less than δ away from every other point in the strip',
+            'They must appear in sorted order in both of the two halves',
+            'Their y-coordinates must be different from each other',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'Only points within δ of the midline x-coordinate can possibly form a pair closer than δ. Points farther away have x-distance ≥ δ already.',
     },
 ];
