@@ -325,10 +325,10 @@ const quizQuestions = [
     {
         question: 'What does the "two phases" of two-phase locking refer to?',
         options: [
-            'Locking reads first, then writes',
-            'A growing phase that only acquires locks, then a shrinking phase that only releases them',
-            'Preparing and then committing on two servers',
-            'Shared locks first, then exclusive locks',
+            'Locking everything it will read first, then everything it will write',
+            'First only acquiring locks, then only releasing them',
+            'Preparing the transaction, then committing it on two servers',
+            'Taking all the shared locks first, then all the exclusive locks',
         ],
         correct: 1,
         explanation: 'Once a transaction releases any lock it may never acquire another. The moment of its last acquisition is its lock point, and ordering transactions by lock point gives an equivalent serial schedule.',
@@ -336,18 +336,18 @@ const quizQuestions = [
     {
         question: 'Why does basic 2PL allow cascading aborts?',
         options: [
-            'Because shared locks are compatible',
-            'Because a transaction can release an exclusive lock before it commits, letting others read an uncommitted write',
+            'An exclusive lock can be released before its transaction commits',
+            "Shared locks are compatible, so two readers can block each other's commit",
             'Because deadlocks are never detected',
-            'Because locks are taken in the wrong order',
+            'Locks may be taken in a different order by each transaction',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'Releasing an exclusive lock early exposes an uncommitted value. If the writer then aborts, everyone who read it must abort as well. Strict 2PL holds exclusive locks until commit, which makes schedules cascadeless.',
     },
     {
         question: 'T1 holds X(A) and waits for B; T2 holds X(B) and requests A. What happens?',
-        options: ['T2 is granted A', 'T2 waits and both eventually proceed', 'A deadlock: one transaction must be aborted', 'T1 is granted B immediately'],
-        correct: 2,
+        options: ['T2 is granted A', 'T2 waits and both eventually proceed', 'T1 is granted B immediately', 'A deadlock: one transaction must be aborted'],
+        correct: 3,
         explanation: 'T2 waits for T1 and T1 waits for T2 — a cycle in the waits-for graph. 2PL does not prevent deadlocks; the database detects the cycle (or times out) and aborts a victim.',
     },
 ];
