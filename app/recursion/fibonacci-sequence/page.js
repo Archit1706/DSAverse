@@ -12,29 +12,29 @@ const quizQuestions = [
     {
         question: "Why is naive Fibonacci O(2^n) time complexity?",
         options: [
-            "It uses nested loops internally",
-            "Each call spawns two more calls, creating an exponential tree of redundant computations",
+            "It runs two nested loops, each doubling as n grows by one",
             "It allocates a new array for each call",
-            "The Fibonacci numbers grow exponentially"
+            "Each call makes two more calls, repeating the same work",
+            "The Fibonacci numbers grow exponentially, so adding them takes that long"
         ],
-        correct: 1,
+        correct: 2,
         explanation: "fib(n) calls fib(n-1) and fib(n-2). Each of those spawns two more calls. The call tree doubles at each level, making total calls roughly 2^n."
     },
     {
         question: "What does memoization cache in the Fibonacci algorithm?",
         options: [
-            "The entire call stack at each step",
-            "Previously computed fib(k) values so they never get recomputed",
+            "The entire call stack, saved again at each step",
             "Only the final answer",
-            "The path taken through the call tree"
+            "The path taken through the call tree to reach each value",
+            "The fib(k) values it has already computed"
         ],
-        correct: 1,
+        correct: 3,
         explanation: "Memoization stores fib(0), fib(1), fib(2)... as they're computed. Any future call for a cached value returns instantly — turning O(2^n) into O(n)."
     },
     {
         question: "How many unique calls does memoized fib(n) make?",
-        options: ["2^n calls — same as naive", "n+1 calls — one per unique value 0 through n", "log(n) calls", "n² calls"],
-        correct: 1,
+        options: ["n+1 calls, one per value from 0 to n", "2^n calls, the same as the naive version", "log(n) calls, as each one halves the problem", "n² calls, one for each pair of values"],
+        correct: 0,
         explanation: "Memoized fib computes each value fib(0) through fib(n) exactly once — n+1 unique calls — regardless of how many times each would be needed naively."
     }
 ];
