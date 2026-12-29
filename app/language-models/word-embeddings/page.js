@@ -281,18 +281,18 @@ const quizQuestions = [
     {
         question: 'In GloVe, “buy” and “sell” have a cosine of 0.94 — higher than “big” and “large” (0.71). Why?',
         options: [
-            'GloVe has a bug with verbs',
-            'Buy and sell mean the same thing',
-            'Vectors are learned from context, and opposites fill the same slots in sentences',
+            'GloVe treats all short verbs as if they were the same word',
+            'Buy and sell describe the same event, so they mean the same thing',
             'Shorter words always get similar vectors',
+            'Opposites appear in the same contexts, and context is all it learns',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'Embeddings capture which words appear near which. “Buy” and “sell” share almost all their contexts (shares, stocks, price), so their vectors point the same way even though they mean opposite things.',
     },
     {
         question: 'A 2D map of word vectors puts two words right next to each other. What can you conclude?',
         options: [
-            'Very little: the map keeps only part of the variation, so its neighbours often differ from the true ones',
+            'Very little: the map keeps only part of the variation',
             'They are each other’s nearest neighbours in the full space',
             'They are synonyms',
             'Their cosine similarity is exactly 1',
