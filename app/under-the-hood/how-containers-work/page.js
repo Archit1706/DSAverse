@@ -445,21 +445,21 @@ const QUIZ = [
     {
         question: 'You run an Alpine-based image on an Ubuntu host. What does `uname -r` report inside the container?',
         options: [
-            'Alpine\'s kernel version — the image ships its own kernel',
-            'The Ubuntu host\'s kernel version, because an image contains only userland and there is one shared kernel',
-            'An error, since containers have no kernel',
+            "The Ubuntu host's kernel version",
+            "Alpine's kernel version, because the image ships with its own kernel",
+            'An error, since containers have no kernel to report',
             'A virtualized kernel version chosen by the runtime',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'A container image is userland only — libraries, binaries, config. It never contains a kernel. /etc/os-release genuinely says Alpine because those are Alpine\'s files, but uname reports the host kernel because that is the only kernel running. This is also why you cannot run a Windows container on a Linux host: Docker Desktop on macOS/Windows quietly runs a Linux VM.',
     },
     {
         question: 'What is the difference between what namespaces do and what cgroups do?',
         options: [
-            'Namespaces are for networking, cgroups are for storage',
+            'Namespaces isolate the network; cgroups isolate the file system',
             'They are two names for the same kernel feature',
-            'Namespaces restrict what a process can see (PIDs, mounts, network, hostname, UIDs); cgroups cap what it can consume (memory, CPU, PIDs, I/O)',
-            'Namespaces are enforced by Docker, cgroups by the kernel',
+            'Namespaces limit what a process sees; cgroups what it uses',
+            'Namespaces are enforced by Docker; cgroups are enforced by the kernel',
         ],
         correct: 2,
         explanation: 'They are complementary and both kernel features. Namespaces partition visibility — a PID namespace gives a fresh process-ID number line, a mount namespace a private filesystem tree. cgroups enforce resource budgets. A container with namespaces but no cgroups is isolated but can still exhaust the host\'s RAM.',
@@ -467,12 +467,12 @@ const QUIZ = [
     {
         question: 'Why does putting `COPY . .` before `RUN npm install` in a Dockerfile make builds slow?',
         options: [
-            'COPY is inherently a slow instruction',
-            'npm requires the source to be present before installing',
-            'A layer is cached only if its instruction and all layers beneath it are unchanged — so any source edit invalidates the COPY layer and forces the install below it to rerun',
-            'Docker rebuilds every layer on every build regardless of order',
+            'COPY is a slow instruction, because it reads every file twice',
+            'npm must compare every source file with the package list first',
+            'Docker rebuilds every layer on every build, whatever the order',
+            'Any source edit then invalidates the cached install layer',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'Layers are content-addressed and cached in order. COPY . . changes whenever any source file changes, which invalidates it and every layer above it — including the dependency install. Copying package.json first, running install, then copying the source means dependencies are reinstalled only when the manifest actually changes.',
     },
 ];
