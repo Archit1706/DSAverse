@@ -319,24 +319,24 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'With k = 1 and no duplicate points, what is k-NN\'s accuracy on its own training points?',
-        options: ['About 50%', '100%, because each point\'s nearest neighbour is itself', 'The same as on new data', 'It cannot be measured'],
-        correct: 1,
+        options: ['About 50%, the same as guessing', 'The same as its accuracy on new data', '100%: each point is its own neighbour', 'It cannot be measured'],
+        correct: 2,
         explanation: 'Each training point finds itself at distance 0 and copies its own label. Perfect training accuracy says nothing about new points — the same lesson as degree 11 on the overfitting page.',
     },
     {
         question: 'Feature x is in millimetres and feature y in metres. What goes wrong with k-NN?',
         options: [
-            'Nothing — distances do not depend on units',
-            'Distance is dominated by x, so y is almost ignored when choosing neighbours',
-            'Distance is dominated by y',
-            'The vote becomes a tie',
+            'Distance is dominated by x, so y is almost ignored',
+            'Nothing: distances between points do not depend on the units used',
+            'Distance is dominated by y, because a metre is the larger unit',
+            'The vote becomes a tie, because both features count equally',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'A difference of 1 m in y counts the same as 1 mm in x, so x differences swamp y. Standardising each feature (divide by its spread) puts them on equal footing.',
     },
     {
         question: 'As k grows towards the number of training points, k-NN predicts…',
-        options: ['the class of the single nearest point', 'almost the same vote everywhere, close to the class balance of the whole training set', 'random classes', 'the same as k = 1'],
+        options: ['the class of the single nearest point, as with k = 1', 'almost the same vote everywhere', 'random classes, since the distances all become equal', 'the same as k = 1'],
         correct: 1,
         explanation: 'When the vote includes nearly every point, every query sees almost the same crowd, so location stops mattering and the boundary flattens — the model underfits.',
     },
