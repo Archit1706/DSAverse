@@ -132,9 +132,9 @@ const PRESETS = [
 ];
 
 const QUIZ = [
-    { question: 'What balance factor makes an AVL node "unbalanced"?', options: ['> 0', '> 1 or < -1', '= 1', '≠ 0'], correct: 1, explanation: 'AVL allows balance factors of -1, 0, or +1. If |bf| > 1, a rotation is needed.' },
+    { question: 'What balance factor makes an AVL node "unbalanced"?', options: ['> 0', '= 1', '≠ 0', '> 1 or < -1'], correct: 3, explanation: 'AVL allows balance factors of -1, 0, or +1. If |bf| > 1, a rotation is needed.' },
     { question: 'How many rotations does an LR (Left-Right) case require?', options: ['1', '2', '3', '0'], correct: 1, explanation: 'LR requires a left rotation on the left child, then a right rotation on the unbalanced node — two single rotations.' },
-    { question: 'What is the guaranteed height of an AVL tree with n nodes?', options: ['O(n)', 'O(n²)', 'O(log n)', 'O(n log n)'], correct: 2, explanation: 'AVL rotations keep the tree balanced, guaranteeing height O(log n) and thus O(log n) search/insert/delete.' },
+    { question: 'What is the guaranteed height of an AVL tree with n nodes?', options: ['O(log n)', 'O(n)', 'O(n²)', 'O(n log n)'], correct: 0, explanation: 'AVL rotations keep the tree balanced, guaranteeing height O(log n) and thus O(log n) search/insert/delete.' },
 ];
 
 function QuizPanel({ qs, setQs }) {
