@@ -14,11 +14,14 @@ import { sequential, inkOn } from './colors';
  * With `weights` (0–1 per token) each chip is tinted on the sequential
  * scale — attention from the selected token, say. Masked positions (weight
  * null) are drawn faded.
+ *
+ * With `onSelect` the chips are toggle buttons in a group; without it they
+ * are a plain list.
  */
 export default function TokenStrip({ tokens, selected = null, onSelect, weights, showIds = true, size = 'md', ariaLabel = 'Tokens' }) {
     const pad = size === 'sm' ? 'px-1.5 py-0.5 text-xs' : 'px-2 py-1 text-sm';
     return (
-        <div role="list" aria-label={ariaLabel} className="flex flex-wrap gap-1.5">
+        <div role={onSelect ? 'group' : 'list'} aria-label={ariaLabel} className="flex flex-wrap gap-1.5">
             {tokens.map((t, i) => {
                 const w = weights ? weights[i] : undefined;
                 const masked = weights && (w === null || w === undefined);
@@ -30,7 +33,7 @@ export default function TokenStrip({ tokens, selected = null, onSelect, weights,
                 const style = tinted ? { background: sequential(w), color: inkOn(w) } : undefined;
                 const Tag = onSelect ? 'button' : 'span';
                 return (
-                    <Tag key={i} role="listitem" style={style}
+                    <Tag key={i} role={onSelect ? undefined : 'listitem'} style={style}
                         onClick={onSelect ? () => onSelect(i) : undefined}
                         aria-pressed={onSelect ? isSel : undefined}
                         title={`token ${i}: id ${t.id}${tinted ? `, weight ${w.toFixed(3)}` : ''}`}
