@@ -5,10 +5,13 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the
-    // suffix. Spelling it out here would double it.
-    title: 'Computer Networks',
+    title: 'Computer Networks Visualizer – TCP, DNS and Routing',
     description: 'Interactive visualizations of the protocols that move data between machines — encapsulation, TCP, sliding windows, congestion control, DNS, subnetting, routing, ARP and HTTP.',
+    openGraph: {
+        title: 'Computer Networks Visualizer – DSAverse',
+        description: 'Interactive visualizations of the protocols that move data between machines — encapsulation, TCP, sliding windows, congestion control, DNS, subnetting, routing, ARP and HTTP.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* Cards come in three flavours:
