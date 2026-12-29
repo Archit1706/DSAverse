@@ -167,25 +167,25 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'The least-squares line minimises…',
-        options: ['the sum of the residuals', 'the sum of the squared vertical distances to the points', 'the largest distance to any point', 'the number of points off the line'],
-        correct: 1,
+        options: ['the sum of the residuals, with signs kept', 'the largest vertical distance to any point', 'the number of points off the line', 'the sum of the squared vertical distances'],
+        correct: 3,
         explanation: 'It minimises Σ rᵢ², the total area of the squares. The plain sum of residuals is always 0 for the best line, so it cannot tell good lines from bad.',
     },
     {
         question: 'Why is the residual vector perpendicular to the column space of A?',
         options: [
-            'The best fit Ax̂ is the projection of b onto the column space, and what a projection leaves over is perpendicular',
-            'Because the residuals are all zero',
-            'Because A is a square matrix',
-            'Because the points lie on a line',
+            'The residuals of the best fit always add up to zero',
+            'A is a square matrix, so its columns are perpendicular',
+            'The data points all lie on a line, so nothing is left over',
+            'Ax̂ is the projection of b onto the column space',
         ],
-        correct: 0,
+        correct: 3,
         explanation: 'The closest point of a plane to b is found by dropping a perpendicular. So b − Ax̂ is perpendicular to every column: Aᵀ(b − Ax̂) = 0, which is exactly the normal equations.',
     },
     {
         question: 'When do the normal equations AᵀA x̂ = Aᵀb have exactly one solution for a line fit?',
-        options: ['Always', 'Only with exactly two points', 'When the points all lie on one line', 'When at least two points have different x-values'],
-        correct: 3,
+        options: ['When at least two x-values differ', 'Always, however the points are placed', 'Only when there are exactly two different points', 'Only when the points all lie on a single line'],
+        correct: 0,
         explanation: 'If every x is the same, the x-column is a multiple of the ones column, AᵀA is singular, and the best line is vertical — not of the form y = mx + c. Two different x-values make the columns independent.',
     },
 ];
