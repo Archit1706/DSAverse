@@ -94,7 +94,7 @@ export const SUBJECTS = [
     { id: 'dsa', name: 'Data Structures & Algorithms', shortName: 'DSA', tagline: '…', sections: ['basics', 'recursion', …, 'indexing'] },
     { id: 'cs-core', name: 'CS Core', shortName: 'CS Core', tagline: '…', sections: ['operating-systems', 'computer-networks', 'database-systems', 'under-the-hood'] },
     { id: 'math', name: 'Mathematics', shortName: 'Math', tagline: '…', sections: ['combinatorics', 'probability-and-statistics', 'vectors', 'linear-algebra', 'differential-calculus', 'integral-calculus'] },
-    { id: 'ai-ml', name: 'AI & Machine Learning', shortName: 'AI & ML', tagline: '…', sections: ['machine-learning', 'neural-networks', 'deep-learning-architectures', 'transformers'] },
+    { id: 'ai-ml', name: 'AI & Machine Learning', shortName: 'AI & ML', tagline: '…', sections: ['machine-learning', 'neural-networks', 'deep-learning-architectures', 'transformers', 'language-models', 'rag-and-vector-search'] },
 ];
 export function subjectOfSection(sectionSlug) { … }   // 'sorting' → 'dsa'
 export function subjectOfPath(pathname) { … }         // '/sorting/bubble-sort' → 'dsa'
@@ -184,8 +184,8 @@ Section index pages (`app/[section]/page.js`) are **server components** (no `"us
 | Neural Networks | `from-orange-500 to-red-600` | `orange-400` / `orange-500` |
 | Deep Learning Architectures | `from-yellow-500 to-amber-600` | `yellow-400` / `yellow-500` |
 | Transformers | `from-indigo-500 to-violet-600` | `indigo-400` / `indigo-500` |
-| Language Models *(in progress)* | `from-cyan-500 to-sky-600` | `cyan-400` / `cyan-500` |
-| RAG and Vector Search *(in progress)* | `from-pink-500 to-fuchsia-600` | `pink-400` / `pink-500` |
+| Language Models | `from-cyan-500 to-sky-600` | `cyan-400` / `cyan-500` |
+| RAG and Vector Search | `from-pink-500 to-fuchsia-600` | `pink-400` / `pink-500` |
 
 > **Note:** `Indexing` covers all 13 topics of the original curriculum, in two states: **9 built in the section**, and **4 cross-linked** to where they already live (Binary and Linear Search → `/searching/…`, Binary Search Trees / AVL Trees / Trie → `/trees/…`). Cross-linked cards carry an `href` that overrides the default `/indexing/${slug}` plus a `coveredIn` label; the card footer reads "Open in Trees →" rather than "Start Visualization →".
 >
@@ -468,7 +468,7 @@ The **Math** subject (`math` in `data/subjects.js`) has six sections, 51 pages i
 
 ### AI Pattern (real models, live training, honest numbers)
 
-The **AI & Machine Learning** subject (`ai-ml`) has six sections in this learning order — Machine Learning, Neural Networks, Deep Learning Architectures, Transformers, Language Models, RAG and Vector Search — 62 pages when complete. The first four are live (40 pages: 11, 11, 8 and 10) and registered everywhere a section is. Language Models and RAG and Vector Search are still being built: they are not in `data/subjects.js`, the Navbar or the sitemap yet, and `AI_PATH` in `components/ml/AiPathRibbon.jsx` marks them `available: false`, so the ribbon shows them as "soon" labels rather than links that 404. Flip that flag when a section ships. The bar every page holds is that **every number on screen is computed** — by a network that really trains in the browser, a transformer with real trained weights, or real word vectors — at sizes small enough to read all of it. Boxes-and-arrows diagrams with invented numbers are what these pages exist to replace.
+The **AI & Machine Learning** subject (`ai-ml`) has six sections in this learning order — Machine Learning, Neural Networks, Deep Learning Architectures, Transformers, Language Models, RAG and Vector Search — 62 pages: 11, 11, 8, 10, 11 and 11. All six are live. `AI_PATH` in `components/ml/AiPathRibbon.jsx` carries an `available` flag per section, so a planned one can show as a "soon" label rather than a link that 404s. The bar every page holds is that **every number on screen is computed** — by a network that really trains in the browser, a transformer with real trained weights, or real word vectors — at sizes small enough to read all of it. Boxes-and-arrows diagrams with invented numbers are what these pages exist to replace.
 
 **Reference implementations** — read both before building an AI page:
 
@@ -508,6 +508,8 @@ The **AI & Machine Learning** subject (`ai-ml`) has six sections in this learnin
 | `seq2seq.js` | GRU encoder–decoder with optional dot-product attention: `createSeq2Seq`, `encode`, `forward`, `translate`, `unpackSeq2Seq`, `loadTranslateModels` |
 | `sequenceTasks.js` | the hold-a-number task (`holdExample`, `holdAccuracy`) and the toy translation task (`translateExample`, `SRC_WORDS`, `TGT_WORDS`), plus `loadRecurrentFile` for `public/models/recurrent/` |
 | `gptVariants.js` | the tiny GPT's forward pass with switches for deliberate breaks — `forwardWith(model, ids, { mask, positions, scaled, residual, headsOff, layers })`, defaults identical to `tinyGpt.forward` — plus `nextTokenScore`, `attend`, `sinusoidal` and `rope` |
+| `retrieval.js` | text search and its metrics: `terms`/`stem`, `buildBM25` and `bm25Search`, `rrf`, `precisionAt`/`recallAt`/`reciprocalRank`/`dcgAt`/`ndcgAt` (linear gain), chunkers (`chunkFixed`, `chunkArticle`, …), `packPassages` (greedy token budget with near-duplicate removal) and `searchRuns(rag)`, which ranks all 28 graded questions by keyword, semantic, hybrid and reranked search |
+| `ragTokens.js` | WordPiece token counts of the 202 corpus pages and 28 questions, measured offline: `DOC_TOKENS`, `QUERY_TOKENS`, `LABEL_TOKENS` |
 | `digitSamples.js` | `loadDigitCnnWithSamples()` (the CNN and its 40 MNIST samples, memoised together) and `channels()` |
 | `predictChoices.js` | numeric predict-prompt options: `rankedChoices` (four ascending options with the answer at a chosen rank), `sortedChoices`, and `slotOf`, a hash that picks that rank per preset so no fixed button wins |
 
@@ -532,6 +534,8 @@ The loaders memoise their promise (two components share one download) and drop i
 | `TourKit` | the guided-tour chrome Deep Learning Architectures and Transformers share: `useStepPlayback`, `TourPlayer` (act chips, progress bar, standard controls), `ExplanationBox`, `ModeTabs`, `Segmented`, `Misconception`, `BreakNote`, `LoadingCard`, `LoadError`, `FormulaPanel`, `Card`; `toneOf` picks the section colour |
 | `TrainingCurve` | the same component as `LossChart`, under the name the Machine Learning and Neural Networks pages import. It used to pad near-flat ranges before `LossChart`'s tick loop could hang on them; `LossChart` now handles them itself, so either name works |
 | `FeatureMap` | square-cell feature map with overlays, values and `onCell`, scaled to its container (the CNN pages) |
+| `GuidedPlayer` | the guided-tour chrome Language Models and RAG and Vector Search share: `useStepPlayback`, `ExplanationBox`, `ModeTabs`, `Misconception`, `BreakNote`, `LoadingCard`, `LoadError`, `QuizCard`, `PageHeader`. Same API as `TourKit` |
+| `RagKit` | the page shell the later RAG pages use. `RagPage` owns the tour, Explore tab, predict toggle, quiz and "In code" panel; pages pass `steps`, `renderStep`, `formulaFor` and an `explore` node. Also `RankedList`, `NumberTable`, `StatTiles`, `QuestionSelect`, `BreakButton` |
 | `colors.js` | `AI_COLORS`, plus `sequential`, `diverging` and `inkOn`: the colour-blind-safe scales `Heatmap` and `TokenStrip` share |
 
 Reused unchanged: `Tex`, `Plane2D`, `Scene3D`, `MatrixInput` and `ParamSlider` from `components/math/` (`ParamSlider` gained `lime`, `orange`, `yellow`, `cyan` and `pink` accents), `createRng` from `lib/random.js`, `PredictStep` (it already has an accent for every AI section colour) and `CodeBlock`.
@@ -569,11 +573,11 @@ node scripts/ml/train_recurrent.mjs translate   # seq2seq without and with atten
 
 **Predict prompts on model pages — the label leak.** A real model's behaviour is often predictable without reading the step, so check value and label strategies as well as fixed buttons. Self-Attention first asked "which token gets the most weight?": the button rotated perfectly, yet "always pick the name" scored 84% on generated stories, because Head 4 is a name-finding head. It now asks how much weight the top score takes, in four fixed buckets. That is decided only by the score gaps on screen (e^gap), is skipped within 0.04 of a bucket edge, and lands within ten points of chance on the shipped presets (best fixed answer 35.7%). Backprop's prompt picks among four candidate products, with distractors ordered so that every value strategy ("most negative", "largest magnitude", …) stays within ten points of chance.
 
-**Testing.** Suites live in `%TEMP%\dsaverse-ai-tests\<section>\` and run as `node <test> "$(pwd)"` from the repo root. Page suites slice the pure code from `page.js`, inject `lib/ml` imports and stub the Lucide icons the slice references. Ground truth is always independent of the page's helpers: autograd and the MLP against finite differences; the tiny GPT and digit CNN against the PyTorch fixtures; attention recomputed in float64 from the layer's Q/K/V; PCA against reconstruction `Σλvvᵀ`, `Sv = λv`, trace and a closed-form 2×2; IVF with `nprobe = nlist` equal to brute force; HNSW recall@10 ≥ 0.95. Every page in the four live sections has its own suite, plus engine suites for `recurrent.js`, `seq2seq.js` and `gptVariants.js`, and `engine\loss-chart.test.mjs` for `LossChart` (ticks end on any range, labels are distinct and match their values, the legend keeps 3 significant figures; 306,383 checks), and all pass. They range from about 170 checks (the shape prompts) to over a million (The Perceptron). Foundation counts: engine 30,161, tiny GPT parity 30,177, digit CNN 7,953, PCA 54,077.
+**Testing.** Suites live in `%TEMP%\dsaverse-ai-tests\<section>\` and run as `node <test> "$(pwd)"` from the repo root. Page suites slice the pure code from `page.js`, inject `lib/ml` imports and stub the Lucide icons the slice references. Ground truth is always independent of the page's helpers: autograd and the MLP against finite differences; the tiny GPT and digit CNN against the PyTorch fixtures; attention recomputed in float64 from the layer's Q/K/V; PCA against reconstruction `Σλvvᵀ`, `Sv = λv`, trace and a closed-form 2×2; IVF with `nprobe = nlist` equal to brute force; HNSW recall@10 ≥ 0.95. Every page in the six sections was shipped with its own suite, plus engine suites for `recurrent.js`, `seq2seq.js` and `gptVariants.js`, and `engine\loss-chart.test.mjs` for `LossChart` (ticks end on any range, labels are distinct and match their values, the legend keeps 3 significant figures; 306,383 checks), and all passed. `%TEMP%` is not durable: it was wiped in December 2026, and only the Language Models (105,496 checks) and RAG and Vector Search (476,291 checks) suites have been rebuilt. Keep a copy elsewhere. They range from about 170 checks (the shape prompts) to over a million (The Perceptron). Foundation counts: engine 30,161, tiny GPT parity 30,177, digit CNN 7,953, PCA 54,077.
 
-**Known shared-file follow-ups.** `TourKit` and the Language Models session's `GuidedPlayer` share an API, so they can be merged by joining their tone tables.
+**Known shared-file follow-ups.** `TourKit` and `GuidedPlayer` share an API, so they can be merged by joining their tone tables.
 
-**Parallel sessions.** Each section pair is built in its own session in this checkout, previewing on its own port and `NEXT_DIST_DIR` (`ai-learning-dev` :3031 `.next-ai-a`, `ai-transformers-dev` :3032 `.next-ai-b`, `ai-language-dev` :3033 `.next-ai-c`; foundations :3034 `.next-ai0`), defined in the local-only `.claude/launch.json`. Sessions do not commit; pages land at integration, three commits each. Machine Learning, Neural Networks, Deep Learning Architectures and Transformers have landed; Language Models and RAG and Vector Search are still in their session.
+**Parallel sessions.** Each section pair is built in its own session in this checkout, previewing on its own port and `NEXT_DIST_DIR` (`ai-learning-dev` :3031 `.next-ai-a`, `ai-transformers-dev` :3032 `.next-ai-b`, `ai-language-dev` :3033 `.next-ai-c`; foundations :3034 `.next-ai0`), defined in the local-only `.claude/launch.json`. Sessions do not commit; pages land at integration, three commits each. All six sections have landed.
 
 ### Navbar — Adding a New Section
 
@@ -589,7 +593,7 @@ const PAGES_EXIST = new Set([
     'Combinatorics', 'Probability and Statistics', 'Vectors',
     'Linear Algebra', 'Differential Calculus', 'Integral Calculus',
     'Machine Learning', 'Neural Networks', 'Deep Learning Architectures',
-    'Transformers',
+    'Transformers', 'Language Models', 'RAG and Vector Search',
 ]);
 ```
 Add the new category name here when its section page is ready. The `toSlug()` helper converts algorithm names to URL slugs: lowercased, apostrophes stripped, spaces/colons → hyphens, parentheses removed — so `Dijkstra's Shortest Path` → `dijkstras-shortest-path` and `Subsets (Power Set)` → `subsets-power-set`. `CAT_META` in the same file maps each category name to a Lucide icon and a Tailwind gradient for the mega-menu chip — add an entry there too. Then add the section's directory name to its subject in `data/subjects.js`, which decides which mega-menu tab it appears under.
@@ -644,9 +648,9 @@ It emits four files into `data/`, each headed with a do-not-edit warning:
 
 | File | Size | Contents |
 |---|---|---|
-| `quizBank.js` | ~475 KB | All 726 quiz questions, tagged with route, section and subject |
-| `pageIndex.js` | ~117 KB | Every page's name, description, difficulty, pattern, time and space (or formula and prereq) |
-| `related.js` | ~32 KB | Up to 4 sibling pages per route |
+| `quizBank.js` | ~510 KB | All 792 quiz questions, tagged with route, section and subject |
+| `pageIndex.js` | ~126 KB | Every page's name, description, difficulty, pattern, time and space (or formula and prereq) |
+| `related.js` | ~34 KB | Up to 4 sibling pages per route |
 | `learningStats.js` | <1 KB | `totalQuestions`, `totalPages`, `pagesBySection`, `pagesBySubject` |
 
 **Never edit these by hand** — regenerate with `node scripts/build-learning-data.mjs`.
@@ -671,7 +675,7 @@ Four pieces sit on top of the generated data.
 
 **`app/compare/`** — any two or three pages side by side, from `pageIndex`. Preset comparisons are included so the page is useful before anything is picked. The "lowest" badge on time and space uses the `COMPLEXITY_RANK` table and deliberately shows nothing when the entries tie or are unrecognised.
 
-**`components/RelatedPages.jsx`** — the "See also" block, mounted from each algorithm `layout.js` rather than from the 202 pages:
+**`components/RelatedPages.jsx`** — the "See also" block, mounted from each algorithm `layout.js` rather than from the pages themselves:
 
 ```jsx
 import RelatedPages from '@/components/RelatedPages';
@@ -683,9 +687,9 @@ export default function Layout({ children }) {
 
 The `route` prop is always the layout's own `alternates.canonical`. It also calls `markVisited(route)`, which is what the review dashboard reads.
 
-**`components/CommandPalette.jsx`** — ⌘K / Ctrl+K search over every page, mounted in the Navbar. It imports `pageIndex` dynamically on first open, because the Navbar is on every route and the index is ~117 KB.
+**`components/CommandPalette.jsx`** — ⌘K / Ctrl+K search over every page, mounted in the Navbar. It imports `pageIndex` dynamically on first open, because the Navbar is on every route and the index is ~126 KB.
 
-**`components/PredictStep.jsx`** — optional "what happens next?" prompts, on 127 pages: the eight below, all ten in Operating Systems and Database Systems, nine of the ten in Computer Networks (OSI and TCP/IP Layers has none — every step there is forced), all 51 Math pages, and 39 of the 40 live AI pages. Sequence-to-Sequence has none, because every prompt design tried there leaked its answer, as its `page.js` explains. The original eight:
+**`components/PredictStep.jsx`** — optional "what happens next?" prompts, on 148 pages: the eight below, all ten in Operating Systems and Database Systems, nine of the ten in Computer Networks (OSI and TCP/IP Layers has none — every step there is forced), all 51 Math pages, and 60 of the 62 AI pages. Sequence-to-Sequence has none, because every prompt design tried there leaked its answer, as its `page.js` explains; Embedding Arithmetic has none by design. The original eight:
 
 | Page | The question | Decided by |
 |---|---|---|
@@ -728,14 +732,14 @@ Pages deliberately left without prompts, because the next step is not determined
 
 ### Build Status
 
-276 routes in total: 242 visualizer and explainer pages, 29 section indexes, the homepage, and `/cheatsheet`, `/contact`, `/review` and `/compare`. Four subjects:
+300 routes in total: 264 visualizer and explainer pages, 31 section indexes, the homepage, and `/cheatsheet`, `/contact`, `/review` and `/compare`. Four subjects:
 
 - DSA: 95 pages in 15 sections.
 - CS Core: 56 pages in 4 sections — Operating Systems, Computer Networks and Database Systems with 10 each, Under the Hood with 26.
 - Math: 51 pages in 6 sections — Combinatorics 8, Probability and Statistics 9, Vectors 7, Linear Algebra 10, Differential Calculus 9, Integral Calculus 8.
-- AI & ML: 40 pages in 4 sections so far — Machine Learning 11, Neural Networks 11, Deep Learning Architectures 8, Transformers 10. Language Models and RAG and Vector Search are in progress.
+- AI & ML: 62 pages in 6 sections — Machine Learning 11, Neural Networks 11, Deep Learning Architectures 8, Transformers 10, Language Models 11, RAG and Vector Search 11.
 
-Every one of the 242 pages carries a 3-question active-recall quiz, 726 questions in all.
+Every one of the 264 pages carries a 3-question active-recall quiz, 792 questions in all.
 
 **There are no `available: false` entries left anywhere** — every section index advertises only pages that exist. The flag and its Coming Soon rendering are still supported, so a newly planned topic can use them.
 
