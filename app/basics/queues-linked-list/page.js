@@ -14,14 +14,14 @@ const quizQuestions = [
     },
     {
         question: "What is the time complexity of Dequeue in a linked list queue?",
-        options: ["O(n) — must traverse the list", "O(log n) — binary search", "O(1) — just move the front pointer", "O(n²) — double traversal"],
-        correct: 2,
+        options: ["O(1) — just move the front pointer", "O(n) — must traverse the list", "O(log n) — binary search", "O(n²) — double traversal"],
+        correct: 0,
         explanation: "Dequeue is O(1): just read front.value, move front to front.next. No shifting required — a major advantage over array queues."
     },
     {
         question: "When does a linked list queue become empty?",
-        options: ["When front equals rear", "When both front and rear are NULL", "When size reaches zero and we reset front/rear", "B and C are both correct"],
-        correct: 3,
+        options: ["When front and rear point to the same node", "When front's next pointer is NULL", "When front and rear are both NULL", "When the last node is marked as deleted"],
+        correct: 2,
         explanation: "After dequeueing the last node, front becomes NULL. We also set rear to NULL to fully reset. Both conditions indicate an empty queue."
     }
 ];
