@@ -2,8 +2,13 @@ import Link from 'next/link';
 import { ArrowLeft, GitMerge, Layers, Zap, GitBranch } from 'lucide-react';
 
 export const metadata = {
-    title: 'Union-Find',
+    title: 'Union-Find (Disjoint Set) Visualizer',
     description: 'Interactive Union-Find visualizations — Quick Find flat array, Quick Union tree pointers, path compression before/after, and union by rank.',
+    openGraph: {
+        title: 'Union-Find (Disjoint Set) Visualizer – DSAverse',
+        description: 'Interactive Union-Find visualizations — Quick Find flat array, Quick Union tree pointers, path compression before/after, and union by rank.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 const algorithms = [
