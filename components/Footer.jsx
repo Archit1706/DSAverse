@@ -11,7 +11,10 @@ const COLUMNS = [
         links: [
             { href: '/review', label: 'Review' },
             { href: '/compare', label: 'Compare' },
+            { href: '/compare/bfs-vs-dfs', label: 'BFS vs DFS' },
+            { href: '/compare/quick-sort-vs-merge-sort', label: 'Quick Sort vs Merge Sort' },
             { href: '/cheatsheet', label: 'Complexity Cheatsheet' },
+            { href: '/basics/big-o-notation', label: 'Big-O Notation' },
             { href: '/', label: 'Home' },
             { href: '/contact', label: 'Contact' },
         ],
