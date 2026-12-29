@@ -12,24 +12,24 @@ const quizQuestions = [
     {
         question: "Why does XOR-ing all elements find the single non-repeated number?",
         options: [
-            "XOR counts the frequency of each bit position",
-            "XOR is commutative and associative, and a ^ a = 0, so all pairs cancel out leaving only the unique element",
-            "XOR adds all numbers and divides by 2",
-            "XOR flips all bits so duplicates become zero",
+            "XOR counts how often each bit position is set and keeps the odd one",
+            "XOR adds all the numbers together and then halves the result to drop the pairs",
+            "a ^ a = 0, so every pair cancels and only the single value is left",
+            "XOR flips every bit of a duplicate, so the second copy becomes zero",
         ],
-        correct: 1,
+        correct: 2,
         explanation: "a ^ a = 0 means any value XOR'd with itself produces 0. Since XOR is commutative and associative, all duplicate pairs cancel to 0 regardless of order, leaving only the element with no pair.",
     },
     {
         question: "What is the time and space complexity of the XOR approach?",
-        options: ["O(n) time, O(n) space", "O(n log n) time, O(1) space", "O(n) time, O(1) space", "O(1) time, O(1) space"],
-        correct: 2,
+        options: ["O(n) time, O(1) space", "O(n) time, O(n) space", "O(n log n) time, O(1) space", "O(1) time, O(1) space"],
+        correct: 0,
         explanation: "We make a single linear pass through the array (O(n) time) and use only one accumulator variable (O(1) space). No hash map or sorting is needed.",
     },
     {
         question: "If the array is [3, 5, 3, 7, 5], what does XOR-ing all elements return?",
-        options: ["3", "5", "7", "0"],
-        correct: 2,
+        options: ["3", "5", "0", "7"],
+        correct: 3,
         explanation: "3 ^ 3 = 0 and 5 ^ 5 = 0. The accumulator becomes 0 ^ 7 = 7. The unique number is 7.",
     },
 ];
