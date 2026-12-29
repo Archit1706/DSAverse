@@ -10,10 +10,10 @@ const quizQuestions = [
     {
         question: "What does a topological sort produce, and when does it exist?",
         options: [
-            "A shortest path; for any graph",
-            "A linear ordering where every edge goes from earlier to later; only for a DAG (no cycles)",
-            "A minimum spanning tree; for weighted graphs",
-            "The connected components; for undirected graphs",
+            "The shortest path through every node; it exists for any connected graph",
+            "An order in which every edge points forward; only for a DAG",
+            "A minimum spanning tree; it exists for any connected weighted graph",
+            "The nodes grouped by component; it exists for undirected graphs",
         ],
         correct: 1,
         explanation: "A topological order lists the nodes so that every directed edge u→v has u before v. It exists only for a Directed Acyclic Graph — a cycle would require a node to come before itself.",
@@ -21,23 +21,23 @@ const quizQuestions = [
     {
         question: "What does Kahn's algorithm repeatedly do?",
         options: [
-            "Remove the node with the highest out-degree",
-            "Remove any node whose in-degree is currently zero, then decrement its neighbours' in-degrees",
+            "Remove the node with the highest out-degree, then update its neighbours",
             "Pick the smallest-weight edge",
-            "Run DFS and reverse the finish order",
+            "Run DFS from an unvisited node, then reverse the finish order",
+            "Remove a node whose in-degree is zero, then update its neighbours",
         ],
-        correct: 1,
+        correct: 3,
         explanation: "Kahn's keeps a queue of in-degree-zero nodes (nothing left pointing at them). It removes one, appends it to the order, and decrements each neighbour's in-degree — enqueueing any that hit zero.",
     },
     {
         question: "During Kahn's algorithm, how do you detect that the graph has a cycle?",
         options: [
-            "The queue grows without bound",
-            "A node's in-degree goes negative",
-            "The output order contains fewer than all the nodes when the queue empties",
-            "Two nodes share the same in-degree",
+            "The queue empties before every node has been output",
+            "The queue keeps growing and the algorithm never comes to an end",
+            "Some node's in-degree drops below zero while edges are removed",
+            "Two nodes in the queue have the same in-degree at once",
         ],
-        correct: 2,
+        correct: 0,
         explanation: "If a cycle exists, its nodes never reach in-degree zero, so the queue empties before all nodes are output. Comparing the count of sorted nodes to the total detects the cycle.",
     },
 ];
