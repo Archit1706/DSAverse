@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>DSAverse share image, 1200 x 630. Rendered by build.mjs.</title>
+<style>
+@font-face { font-family: Outfit; src: url(../../app/fonts/Outfit-Variable.woff2); font-weight: 100 900; }
+@font-face { font-family: Mono; src: url(../../app/fonts/JetBrainsMono-Variable.woff2); font-weight: 100 800; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; background: #020617; color: #f8fafc; font-family: Outfit; }
+.card { position: relative; width: 1200px; height: 630px; padding: 54px 60px; background:
+  radial-gradient(620px 420px at 6% 0%, #6366f14d, transparent 70%),
+  radial-gradient(640px 420px at 100% 100%, #ec48992e, transparent 70%),
+  linear-gradient(#6366f112 1px, transparent 1px) 0 0/60px 60px,
+  linear-gradient(90deg, #6366f112 1px, transparent 1px) 0 0/60px 60px, #020617; }
+.top { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 18px; font-size: 42px; font-weight: 700; }
+.brand img { width: 68px; height: 68px; }
+.url { font: 500 23px Mono; color: #a5b4fc; }
+h1 { margin-top: 34px; font-size: 76px; line-height: 1.04; font-weight: 700; letter-spacing: -1.5px; }
+h1 em { font-style: normal; background: linear-gradient(100deg, #60a5fa, #a78bfa 50%, #f472b6); -webkit-background-clip: text; color: transparent; }
+.grid { position: absolute; left: 60px; right: 60px; bottom: 54px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.s { height: 226px; padding: 20px 22px; border-radius: 22px; background: #0f172ae6; border: 2px solid var(--c); }
+.s svg { display: block; width: 100%; height: 92px; }
+.s b { display: block; margin-top: 14px; font-size: 27px; line-height: 1.1; font-weight: 600; }
+.s span { display: block; margin-top: 7px; font-size: 19px; line-height: 1.25; color: #cbd5e1; }
+</style>
+<div class="card">
+  <div class="top"><div class="brand"><img src="../../public/icon.svg" alt="">DSAverse</div><div class="url">dsa-verse.vercel.app</div></div>
+  <h1>See how it works,<br><em>one step at a time.</em></h1>
+  <div class="grid">
+    <div class="s" style="--c:#f59e0b"><svg viewBox="0 0 220 92"><g fill="#f59e0b"><rect x="4" y="62" width="26" height="30" rx="5"/><rect x="40" y="46" width="26" height="46" rx="5"/><rect x="76" y="30" width="26" height="62" rx="5"/><rect x="112" y="4" width="26" height="88" rx="5" fill="#fde68a"/><rect x="148" y="18" width="26" height="74" rx="5" fill="#fde68a"/><rect x="184" y="54" width="26" height="38" rx="5"/></g></svg><b>DSA</b><span>Sorting, trees, graphs, dynamic programming</span></div>
+    <div class="s" style="--c:#38bdf8"><svg viewBox="0 0 220 92" fill="none" stroke="#38bdf8" stroke-width="4"><rect x="80" y="16" width="60" height="60" rx="9" fill="#38bdf8"/><path d="M80 30H46V12M80 46H12M80 62H46V82M140 30h34V12M140 46h68M140 62h34v20"/><g fill="#0f172a"><circle cx="46" cy="10" r="7"/><circle cx="10" cy="46" r="7"/><circle cx="46" cy="82" r="7"/><circle cx="174" cy="10" r="7"/><circle cx="210" cy="46" r="7"/><circle cx="174" cy="82" r="7"/></g></svg><b>CS Core</b><span>Operating systems, networks, databases</span></div>
+    <div class="s" style="--c:#34d399"><svg viewBox="0 0 220 92"><path d="M46 80C70 80 78 14 108 14s38 66 62 66z" fill="#34d39955"/><path d="M6 86C74 84 74 14 108 14s34 70 104 72" fill="none" stroke="#34d399" stroke-width="5"/><path d="M4 89h212" stroke="#94a3b8" stroke-width="3"/></svg><b>Mathematics</b><span>Probability, linear algebra, calculus</span></div>
+    <div class="s" style="--c:#f472b6"><svg viewBox="0 0 220 92"><g stroke="#f472b6" stroke-width="2.5" opacity=".65"><path d="M20 20 110 12M20 20 110 46M20 20 110 80M20 72 110 12M20 72 110 46M20 72 110 80M110 12 200 46M110 46 200 46M110 80 200 46"/></g><g fill="#f472b6"><circle cx="20" cy="20" r="11"/><circle cx="20" cy="72" r="11"/><circle cx="110" cy="12" r="11"/><circle cx="110" cy="46" r="11"/><circle cx="110" cy="80" r="11"/><circle cx="200" cy="46" r="13" fill="#fbcfe8"/></g></svg><b>AI &amp; ML</b><span>Neural networks, transformers, LLMs</span></div>
+  </div>
+</div>
