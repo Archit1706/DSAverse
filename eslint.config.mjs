@@ -24,6 +24,9 @@ const eslintConfig = [
       "next-env.d.ts",
     ],
   },
+  // ESLint only picks up .js, .mjs and .cjs by itself. Without this entry
+  // nothing under components/ is linted.
+  { files: ["**/*.jsx"] },
   ...compat.extends("next/core-web-vitals"),
 ];
 
