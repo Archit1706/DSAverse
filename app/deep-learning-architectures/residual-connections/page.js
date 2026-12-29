@@ -18,9 +18,9 @@ import InCode from '@/components/ml/InCode';
 import Tex from '@/components/math/Tex';
 import ParamSlider from '@/components/math/ParamSlider';
 import { usePredict, PredictPrompt } from '@/components/PredictStep';
-import TourPlayer, {
+import GuidedPlayer, {
     useStepPlayback, ExplanationBox, ModeTabs, Misconception, BreakNote, LoadingCard, FormulaPanel, Card,
-} from '@/components/ml/TourKit';
+} from '@/components/ml/GuidedPlayer';
 
 /* ── the task and the network ──────────────────────────────
    Two interleaved spirals, 200 points. The network turns a point's two
@@ -991,9 +991,9 @@ export default function ResidualConnectionsPage() {
                                         className={`text-xs px-2.5 py-1 rounded-lg border ${presetIndex === k ? 'border-yellow-400 bg-yellow-500/15 text-yellow-100' : 'border-slate-700 text-slate-400 hover:border-yellow-500'}`}>{pr.label}</button>
                                 ))}
                             </div>
-                            <TourPlayer acts={ACTS} steps={stepHistory} play={play} predict={predict} accent="yellow" minHeight="min-h-[380px]">
+                            <GuidedPlayer acts={ACTS} steps={stepHistory} play={play} predict={predict} accent="yellow" minHeight="min-h-[380px]">
                                 <VisualizationPanel step={step} info={info} />
-                            </TourPlayer>
+                            </GuidedPlayer>
                             {predict.prompt && <PredictPrompt predict={predict} accent="yellow" />}
                             <ExplanationBox text={step?.explanation} predict={predict} accent="yellow" />
                             {tex && <FormulaPanel><div className="overflow-x-auto"><Tex block>{tex}</Tex></div></FormulaPanel>}
