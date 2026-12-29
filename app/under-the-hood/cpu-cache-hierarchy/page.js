@@ -314,9 +314,9 @@ const QUIZ = [
     {
         question: 'When the CPU reads one uncached byte, how much does the hardware actually fetch?',
         options: [
-            'Exactly that one byte',
-            'The entire 64-byte cache line containing it',
-            'The whole 4 KB memory page',
+            'Only that one byte, to save bandwidth',
+            'The 64-byte cache line that contains it',
+            'The whole 4 KB memory page around it',
             'All of L1 is refilled',
         ],
         correct: 1,
@@ -325,10 +325,10 @@ const QUIZ = [
     {
         question: 'Why does iterating a 2D array column-major (in a row-major language) often run far slower than row-major, despite identical Big-O?',
         options: [
-            'Column-major does more arithmetic',
-            'It uses more registers',
-            'Each step strides a full row ahead, landing in a new cache line every time → a miss on nearly every access',
-            'The compiler refuses to optimize it',
+            'Column-major order does more arithmetic for every element',
+            'It uses more registers, so values spill to memory',
+            'Nearly every access lands in a new cache line',
+            'The compiler refuses to optimise loops written in that order',
         ],
         correct: 2,
         explanation: 'Row-major storage makes a row contiguous. Walking down a column jumps by a full row (a large stride) each step, so almost every access falls in a different cache line and misses. Row-major traversal reuses each loaded line across the whole row. Same operations, very different cache behavior.',
