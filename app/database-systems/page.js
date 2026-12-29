@@ -2,10 +2,13 @@ import Link from 'next/link';
 import { ArrowLeft, Database, Layers, GitBranch, Lock, History, ScrollText, Table2, Merge, ListOrdered, Sigma, Cpu, ListTree, Table, Construction } from 'lucide-react';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the
-    // suffix. Spelling it out here would double it.
-    title: 'Database Systems',
+    title: 'Database Systems Visualizer – SQL, Transactions, Joins',
     description: 'Interactive visualizations of transactions, concurrency control, crash recovery, schema design and query processing — the machinery inside every relational database.',
+    openGraph: {
+        title: 'Database Systems Visualizer – DSAverse',
+        description: 'Interactive visualizations of transactions, concurrency control, crash recovery, schema design and query processing — the machinery inside every relational database.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* Cards come in three flavours:
@@ -93,6 +96,17 @@ const algorithms = [
         space: 'Buffer pool',
         pattern: 'Query Pipeline',
         difficulty: 'Intermediate',
+        available: true,
+    },
+    {
+        name: 'SQL Joins',
+        slug: 'sql-joins',
+        icon: Merge,
+        description: 'INNER, LEFT, RIGHT, FULL OUTER and CROSS JOIN on the same two tables, row by row, including the NULLs and duplicate matches that Venn diagrams hide.',
+        time: '5 join types',
+        space: 'Up to n × m rows',
+        pattern: 'Join Semantics',
+        difficulty: 'Beginner',
         available: true,
     },
     {
