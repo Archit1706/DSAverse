@@ -164,18 +164,18 @@ const quizQuestions = [
     {
         question: 'Why does merge sort need O(n) extra space?',
         options: [
-            'For the recursion call stack',
-            'To store the sorted output before copying back',
-            'To hold temporary arrays during merging',
-            'Both B and C — the merge step requires an auxiliary buffer',
+            'The recursion keeps a full copy of the array at every level',
+            'The two halves are sorted at the same time on separate stacks',
+            'Merging needs a buffer to hold the elements being merged',
+            'It allocates a second array to hold the pivot elements',
         ],
-        correct: 3,
+        correct: 2,
         explanation: 'The merge step cannot be done in-place efficiently; it needs an auxiliary buffer of size O(n) to hold elements being merged.',
     },
     {
         question: 'How many levels does the recursion tree have for an array of size n?',
-        options: ['n', 'n/2', 'log₂(n)', 'n²'],
-        correct: 2,
+        options: ['n', 'log₂(n)', 'n/2', 'n²'],
+        correct: 1,
         explanation: 'Each level halves the subarray size, so after log₂(n) splits every subarray has exactly 1 element — giving log₂(n) + 1 levels.',
     },
 ];
