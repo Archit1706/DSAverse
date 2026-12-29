@@ -119,30 +119,30 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'a = (2, 5) and b = (−1, 3). What is a − b?',
-        options: ['(1, 8)', '(3, 2)', '(−3, −2)', '(1, 2)'],
-        correct: 1,
+        options: ['(1, 8)', '(−3, −2)', '(1, 2)', '(3, 2)'],
+        correct: 3,
         explanation: 'Subtract matching components: (2 − (−1), 5 − 3) = (3, 2). (−3, −2) is b − a, the same arrow pointing the other way.',
     },
     {
         question: 'What does multiplying a vector by −2 do to it?',
         options: [
             'Halves its length and keeps its direction',
+            'Doubles its length and reverses its direction',
             'Keeps its length and turns it by 90°',
             'Halves its length and reverses it',
-            'Doubles its length and reverses its direction',
         ],
-        correct: 3,
+        correct: 1,
         explanation: 'The size of the scalar, 2, stretches the arrow to twice its length; the minus sign points it the opposite way. It stays on the same line through the origin.',
     },
     {
         question: 'a and b are drawn from the origin as two sides of a parallelogram. Which diagonal is a + b?',
         options: [
-            'The one from the origin to the far corner',
             'The one joining the tips of a and b',
-            'Neither — a + b is one of the sides',
             'It depends on whether you add a or b first',
+            'The one from the origin to the far corner',
+            'Neither — a + b is one of the sides',
         ],
-        correct: 0,
+        correct: 2,
         explanation: 'Going a then b, or b then a, both end at the far corner, so a + b is the diagonal from the origin. The other diagonal, from b\'s tip to a\'s, is a − b.',
     },
 ];
