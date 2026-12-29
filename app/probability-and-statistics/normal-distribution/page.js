@@ -97,28 +97,28 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'Heights are normal with mean 170 cm and standard deviation 10 cm. Roughly what share of people are between 150 cm and 190 cm?',
-        options: ['68%', '99.7%', '50%', '95%'],
-        correct: 3,
+        options: ['68%', '99.7%', '95%', '50%'],
+        correct: 2,
         explanation: '150 and 190 are two standard deviations either side of the mean (z = −2 and +2), and about 95% of a normal distribution lies within two standard deviations.',
     },
     {
         question: 'A score has z-score −1.2. What does that mean?',
         options: [
+            'It is 1.2 points below the mean of all scores',
+            'It is in the bottom 1.2% of all the scores',
             'It is 1.2 standard deviations below the mean',
-            'It is 1.2 points below the mean',
-            'It is in the bottom 1.2%',
             'It is impossible',
         ],
-        correct: 0,
+        correct: 2,
         explanation: 'z counts standard deviations from the mean: z = (x − μ) / σ = −1.2 means x = μ − 1.2σ. About 11.5% of values lie below it.',
     },
     {
         question: 'If σ is halved, what happens to the normal curve?',
         options: [
-            'It moves left',
-            'It gets narrower and its peak twice as high, keeping total area 1',
+            'It moves to the left, by half of the old value of σ',
+            'It gets narrower, and its peak twice as high',
             'It gets narrower but keeps the same peak height',
-            'Nothing changes',
+            'Nothing changes, since the total area must stay 1',
         ],
         correct: 1,
         explanation: 'The peak height is 1 / (σ√(2π)). Halving σ squeezes the curve to half the width, so to keep an area of 1 it must be twice as tall.',
