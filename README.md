@@ -22,7 +22,7 @@
 
 ## 🎯 About DSAverse
 
-DSAverse is an **interactive web platform** that brings computer science to life through step-by-step visualizations. It started with Data Structures and Algorithms and now also covers the **CS core** every software engineer needs — operating systems, computer networks and databases — the **mathematics** underneath it: counting, probability, vectors, linear algebra and calculus, and **AI and machine learning**, from a fitted line to neural networks and transformers, with real models running in your browser. Whether you're a student learning your first sorting algorithm or a developer preparing for technical interviews, DSAverse makes complex concepts intuitive and engaging.
+DSAverse is an **interactive web platform** that brings computer science to life through step-by-step visualizations. It started with Data Structures and Algorithms and now also covers the **CS core** every software engineer needs — operating systems, computer networks and databases — the **mathematics** underneath it: counting, probability, vectors, linear algebra and calculus, and **AI and machine learning**, from a fitted line to neural networks, transformers, language models and retrieval, with real models running in your browser. Whether you're a student learning your first sorting algorithm or a developer preparing for technical interviews, DSAverse makes complex concepts intuitive and engaging.
 
 ### 🌟 Why DSAverse?
 
@@ -39,7 +39,7 @@ DSAverse is an **interactive web platform** that brings computer science to life
 
 ### 🔧 Visualizations
 
-**242 interactive pages across 29 sections, in four subjects.**
+**264 interactive pages across 31 sections, in four subjects.**
 
 #### Data Structures & Algorithms — 95 pages
 
@@ -83,16 +83,18 @@ DSAverse is an **interactive web platform** that brings computer science to life
 
 Math pages are built to be manipulated, not just watched: drag a vector or slide a parameter and the numbers and formulas update with it, and 3D ideas get an orbitable scene.
 
-#### AI & Machine Learning — 40 pages
+#### AI & Machine Learning — 62 pages
 
 | Section | Pages | Highlights |
 | --- | --- | --- |
 | **Machine Learning** | 11 | Linear and logistic regression, loss functions, overfitting, cross-validation, k-NN, decision trees, k-means, PCA, ROC curves |
 | **Neural Networks** | 11 | The perceptron, activation functions, forward pass, backpropagation, optimizers, vanishing gradients, normalization, a full playground |
+| **Language Models** | 11 | Tokenization, word embeddings, next-token prediction, temperature, decoding strategies, the context window, KV cache, how LLMs are trained, why they hallucinate |
+| **RAG and Vector Search** | 11 | Sentence embeddings, chunking, IVF, HNSW, product quantization, BM25 and hybrid search, reranking, a whole RAG pipeline, recall@k and nDCG |
 | **Transformers** | 10 | Query, key and value, self-attention, causal masking, multi-head attention, positional encoding and RoPE, a whole tiny GPT |
 | **Deep Learning Architectures** | 8 | Convolution, a CNN reading your handwriting, RNNs, LSTM and GRU, sequence-to-sequence, residual connections, autoencoders |
 
-Every number on an AI page is computed: networks train live in your browser, and the transformer pages run a small GPT with real trained weights (195,136 parameters, trained for this site) one matrix at a time. Each page has a "break it" control, such as dropping the causal mask or the ÷√d, so you can watch what fails and undo it. Language Models and RAG and Vector Search are coming next.
+Every number on an AI page is computed: networks train live in your browser, and the transformer pages run a small GPT with real trained weights (195,136 parameters, trained for this site) one matrix at a time. Each page has a "break it" control, such as dropping the causal mask or the ÷√d, so you can watch what fails and undo it. The retrieval pages search this site's own page descriptions with real sentence embeddings.
 
 Plus a searchable [**complexity cheatsheet**](https://dsa-verse.vercel.app/cheatsheet) covering time and space bounds for every major data structure and algorithm.
 
@@ -119,8 +121,8 @@ The Operating Systems, Computer Networks and Database Systems sections link to t
 ### 📈 Learning Tools
 
 -   📝 **Step Explanations** - A written explanation for every single step, not just the end result
--   🔮 **Predict the Next Step** - Turn on **Predict** on 127 pages and the animation pauses at each decision so you can guess what happens before it does
--   🧠 **Active Recall Quizzes** - A 3-question quiz on every page — 726 questions in all
+-   🔮 **Predict the Next Step** - Turn on **Predict** on 148 pages and the animation pauses at each decision so you can guess what happens before it does
+-   🧠 **Active Recall Quizzes** - A 3-question quiz on every page — 792 questions in all
 -   🔁 **[Review](https://dsa-verse.vercel.app/review)** - Spaced-repetition practice over every quiz on the site, by subject or by section. Questions come back just before you would forget them. Progress stays in your browser — no account, nothing sent anywhere
 -   ⚖️ **[Compare](https://dsa-verse.vercel.app/compare)** - Put any two or three pages side by side: complexity, difficulty, pattern and approach
 -   🔍 **Search** - Press **⌘K** / **Ctrl+K** anywhere to jump to any page
