@@ -168,25 +168,25 @@ function VisualizationPanel({ step }) {
 const QUIZ = [
     {
         question: 'For class D(B, C) where B(A) and C(A), what is D\'s MRO?',
-        options: ['[D, A, B, C, object]', '[D, B, A, C, A, object]', '[D, B, C, A, object]', '[D, C, B, A, object]'],
-        correct: 2,
+        options: ['[D, A, B, C, object]', '[D, B, C, A, object]', '[D, B, A, C, A, object]', '[D, C, B, A, object]'],
+        correct: 1,
         explanation: 'C3 linearization gives [D, B, C, A, object]: the class first, then its parents in declaration order (B before C), then their shared ancestor A once, then object. A appears a single time — so its __init__ runs once.',
     },
     {
         question: 'Both C and A define greet(). With MRO [D, B, C, A, object], which runs for d.greet()?',
-        options: ['A.greet — it is the original', 'C.greet — C precedes A in the MRO', 'Both run, A then C', 'It raises an ambiguity error'],
-        correct: 1,
+        options: ['C.greet — C precedes A in the MRO', 'A.greet — it is the original', 'Both run, A then C', 'It raises an ambiguity error'],
+        correct: 0,
         explanation: 'Lookup scans the MRO front to back and stops at the first match. C comes before A, so C.greet() runs and the search stops. Order in the MRO, not depth in the tree, decides the winner.',
     },
     {
         question: 'What does super() actually refer to inside a method?',
         options: [
-            'The class\'s directly declared base class, always',
             'The next class after the current one in the object\'s MRO',
+            'The class\'s directly declared base class, always',
             'The root of the hierarchy (object)',
             'A copy of the parent instance',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'super() delegates to the next class in the current instance\'s MRO — not a fixed parent. This is what makes cooperative multiple inheritance work: each class\'s super() call chains to the next entry, visiting the whole diamond once in MRO order.',
     },
 ];
