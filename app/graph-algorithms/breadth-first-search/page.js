@@ -41,20 +41,20 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: "What data structure does BFS use to track nodes to visit?",
-        options: ["Stack (LIFO)", "Queue (FIFO)", "Priority Queue", "Deque"],
-        correct: 1,
+        options: ["Stack (LIFO)", "Priority Queue", "Queue (FIFO)", "Deque"],
+        correct: 2,
         explanation: "BFS uses a Queue (First-In, First-Out). This ensures nodes are explored level by level — all nodes at distance 1 before distance 2, and so on."
     },
     {
         question: "What is BFS's time complexity for a graph with V vertices and E edges?",
-        options: ["O(V²)", "O(V log V)", "O(V + E)", "O(E log V)"],
-        correct: 2,
+        options: ["O(V²)", "O(V + E)", "O(V log V)", "O(E log V)"],
+        correct: 1,
         explanation: "BFS visits every vertex once and explores every edge once, giving O(V + E). For dense graphs this approaches O(V²), for sparse graphs it's closer to O(V)."
     },
     {
         question: "BFS guarantees the shortest path between two nodes in which type of graph?",
-        options: ["Weighted directed graphs", "Unweighted graphs only", "Any graph with positive weights", "Graphs without cycles"],
-        correct: 1,
+        options: ["Unweighted graphs only", "Weighted directed graphs", "Any graph with positive weights", "Graphs without cycles"],
+        correct: 0,
         explanation: "BFS guarantees the shortest path (minimum edges) only in unweighted graphs. For weighted graphs, Dijkstra's or Bellman-Ford must be used."
     }
 ];
