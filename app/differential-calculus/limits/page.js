@@ -230,8 +230,8 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'f(x) = (x² − 4)/(x − 2) is undefined at x = 2. What is lim x→2 f(x)?',
-        options: ['It does not exist, because f(2) is undefined', '0', '4', '2'],
-        correct: 2,
+        options: ['It does not exist, because f(2) is undefined', '0', '2', '4'],
+        correct: 3,
         explanation: 'For x ≠ 2, (x² − 4)/(x − 2) = x + 2, which heads to 4 from both sides. The missing point at x = 2 is a removable hole; it does not stop the limit from existing.',
     },
     {
@@ -243,9 +243,9 @@ const quizQuestions = [
     {
         question: 'In the ε–δ definition of lim x→a f(x) = L, what has to happen?',
         options: [
-            'You choose δ first, then show some ε works',
-            'For every ε > 0 the challenger picks, you can answer with a δ > 0 that keeps f(x) within ε of L',
-            'ε and δ must always be equal',
+            'You choose δ first, and then show that some ε > 0 works for that δ',
+            'For every ε > 0 there is a δ > 0 that keeps f(x) within ε of L',
+            'ε and δ shrink to 0 together, and stay equal all the way down',
             'f(a) must equal L',
         ],
         correct: 1,
