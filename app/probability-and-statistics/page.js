@@ -5,9 +5,13 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the suffix.
-    title: 'Probability and Statistics',
+    title: 'Probability and Statistics Visualizer',
     description: 'Interactive probability and statistics: sample spaces and events, conditional probability, Bayes\' theorem, expectation and variance, the binomial and normal distributions, the law of large numbers, the central limit theorem and the birthday paradox.',
+    openGraph: {
+        title: 'Probability and Statistics Visualizer – DSAverse',
+        description: 'Interactive probability and statistics: sample spaces and events, conditional probability, Bayes\' theorem, expectation and variance, the binomial and normal distributions, the law of large numbers, the central limit theorem and the birthday paradox.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* Math cards describe a page by its key formula and the page it builds on,
