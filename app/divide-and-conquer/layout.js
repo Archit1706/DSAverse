@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-    title: { template: '%s – Divide & Conquer | DSAverse', default: 'Divide & Conquer | DSAverse' },
+    title: { template: '%s | DSAverse', default: 'Divide & Conquer | DSAverse' },
     description: 'Interactive Divide & Conquer visualizations — merge sort recursion tree, binary search decision tree, Strassen\'s matrix multiplication, and closest pair of points.',
     openGraph: {
         title: 'Divide & Conquer Visualizer – DSAverse',
