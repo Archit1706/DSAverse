@@ -49,8 +49,8 @@ const quizQuestions = [
     },
     {
         question: "Which application is DFS best suited for?",
-        options: ["Finding shortest path in unweighted graphs", "Topological sorting of a DAG", "Finding all nodes within distance k", "Computing minimum spanning tree"],
-        correct: 1,
+        options: ["Topological sorting of a DAG", "Finding shortest path in unweighted graphs", "Finding all nodes within distance k", "Computing minimum spanning tree"],
+        correct: 0,
         explanation: "DFS is the foundation for topological sorting, cycle detection, and finding strongly connected components. Its depth-first nature makes it ideal for these structural problems."
     },
     {
