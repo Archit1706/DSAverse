@@ -171,8 +171,8 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'Which pair of operations does NOT conflict?',
-        options: ['R1(X) then W2(X)', 'W1(X) then R2(X)', 'R1(X) then R2(X)', 'W1(X) then W2(X)'],
-        correct: 2,
+        options: ['R1(X) then R2(X)', 'R1(X) then W2(X)', 'W1(X) then R2(X)', 'W1(X) then W2(X)'],
+        correct: 0,
         explanation: 'Two reads of the same item give the same values whichever runs first, so they can be swapped freely. Every pair involving at least one write on the same item, from different transactions, conflicts.',
     },
     {
@@ -191,10 +191,10 @@ const quizQuestions = [
         options: [
             'Order transactions by their first operation',
             'Order transactions by their commit time — always',
-            'Topologically sort the precedence graph',
             'Any order works',
+            'Topologically sort the precedence graph',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'Any topological order of the acyclic precedence graph puts every transaction before the ones its conflicts point to, which is exactly what an equivalent serial schedule needs.',
     },
 ];
