@@ -10,21 +10,21 @@ const quizQuestions = [
     {
         question: "What does Floyd-Warshall compute?",
         options: [
-            "Shortest path from one source to all nodes",
             "Shortest paths between every pair of nodes",
+            "Shortest path from one source to all nodes",
             "A minimum spanning tree",
             "A topological ordering",
         ],
-        correct: 1,
+        correct: 0,
         explanation: "Floyd-Warshall is an all-pairs shortest path algorithm: after it runs, dist[i][j] holds the shortest distance from i to j for every pair — a full V×V table.",
     },
     {
         question: "What does the outer loop variable k represent?",
         options: [
-            "The source node",
-            "The current shortest distance",
-            "An intermediate node that paths are now allowed to pass through",
-            "The number of edges used",
+            "The source node that the paths of this round start from",
+            "The current shortest distance between the two nodes being compared",
+            "An intermediate node that paths may now pass through",
+            "The number of edges that a path may use in this round",
         ],
         correct: 2,
         explanation: "After iteration k, dist[i][j] is the shortest path using only nodes {0..k} as intermediates. Adding one more allowed intermediate each round is the dynamic-programming insight: dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]).",
@@ -32,12 +32,12 @@ const quizQuestions = [
     {
         question: "What is Floyd-Warshall's time and space complexity?",
         options: [
+            "O(V³) time, O(V²) space",
             "O(V + E) time, O(V) space",
             "O(E log V) time, O(V) space",
-            "O(V³) time, O(V²) space",
             "O(2^V) time, O(V²) space",
         ],
-        correct: 2,
+        correct: 0,
         explanation: "Three nested loops over V nodes give O(V³) time; the distance matrix takes O(V²) space. It handles negative edges (but not negative cycles) — a plus over Dijkstra's.",
     },
 ];
