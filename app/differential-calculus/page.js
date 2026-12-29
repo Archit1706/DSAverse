@@ -5,9 +5,13 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the suffix.
-    title: 'Differential Calculus',
+    title: 'Differential Calculus Visualizer – Limits, Derivatives',
     description: 'Interactive differential calculus: limits from both sides, the derivative as a shrinking secant, the product and chain rules as pictures, curve sketching with f′ and f″, optimisation, Newton\'s method, Taylor series, gradients and gradient descent.',
+    openGraph: {
+        title: 'Differential Calculus Visualizer – DSAverse',
+        description: 'Interactive differential calculus: limits from both sides, the derivative as a shrinking secant, the product and chain rules as pictures, curve sketching with f′ and f″, optimisation, Newton\'s method, Taylor series, gradients and gradient descent.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* Math cards describe a page by its key formula and the page it builds on,
