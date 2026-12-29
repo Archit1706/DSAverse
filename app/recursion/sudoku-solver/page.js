@@ -12,20 +12,20 @@ const quizQuestions = [
     {
         question: "In Sudoku backtracking, what three regions must a placed digit NOT repeat in?",
         options: [
-            "Its row, its column, and its 3×3 box",
             "Its row, its diagonal, and its 3×3 box",
             "Its column, its diagonal, and its row",
+            "Its row, its column, and its 3×3 box",
             "Its 3×3 box, the center row, and the center column"
         ],
-        correct: 0,
+        correct: 2,
         explanation: "A valid Sudoku digit must be unique within its row (9 cells), its column (9 cells), and its 3×3 sub-grid (9 cells). The diagonal has no special constraint in standard Sudoku."
     },
     {
         question: "When the backtracking solver tries digit 1–9 for a cell and none are valid, what happens?",
         options: [
-            "It marks the cell as unsolvable and moves on",
-            "It picks the digit that conflicts the least",
-            "It returns false, causing the caller to undo its last placement",
+            "It leaves the cell empty, moves on and comes back to it at the end",
+            "It picks the digit that conflicts with the fewest other cells",
+            "It returns false, so the caller undoes its last placement",
             "It restarts the entire solve from scratch"
         ],
         correct: 2,
@@ -35,11 +35,11 @@ const quizQuestions = [
         question: "Why does the recursive solver skip cells where grid[row][col] ≠ 0?",
         options: [
             "Those cells were already solved in a previous run",
-            "Skipping pre-filled cells makes the algorithm faster by luck",
             "Those are the given (clue) cells that cannot be changed",
+            "Skipping pre-filled cells makes the algorithm faster by luck",
             "Zero means the cell is invalid and must be avoided"
         ],
-        correct: 2,
+        correct: 1,
         explanation: "Non-zero cells are the puzzle's given clues — they are fixed constants provided by the puzzle. The solver only needs to fill empty cells (value 0). Skipping non-zero cells prevents overwriting the clues."
     }
 ];
