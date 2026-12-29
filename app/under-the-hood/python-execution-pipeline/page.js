@@ -848,10 +848,10 @@ const QUIZ = [
     {
         question: 'What is Python\'s intermediate representation between source code and the interpreter?',
         options: [
-            'Machine code (x86-64 assembly)',
-            'LLVM IR (like Clang/Swift use)',
-            'Bytecode — stored in .pyc files in __pycache__',
-            'An interpreted S-expression tree',
+            'x86-64 machine code, stored in .pyc files',
+            'LLVM IR, like the one Clang and Swift use',
+            'Bytecode, stored in .pyc files',
+            'An S-expression tree, kept only in memory',
         ],
         correct: 2,
         explanation: 'Python compiles source to bytecode (.pyc), which the CPython virtual machine then interprets. This is why Python starts faster than a fully compiled language (no linker) but runs slower (still interpreted). Use `import dis; dis.dis(fn)` to see the bytecode.',
@@ -860,22 +860,22 @@ const QUIZ = [
         question: 'Why does `a = 3; b = 3; a is b` return True in CPython, but `a = 300; b = 300; a is b` returns False?',
         options: [
             'Python optimizes repeated literals at compile time',
-            'CPython pre-allocates ("interns") integers from -5 to 256 as singletons',
             'The `is` operator compares values, not identity, for small numbers',
             '3 is a one-digit number; 300 requires two digits internally',
+            'CPython pre-allocates ("interns") integers from -5 to 256 as singletons',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'CPython keeps a global array of 262 pre-allocated PyLongObject singletons for integers -5 to 256. Every `x = 3` just returns a pointer to the same cached object — no allocation. 300 > 256, so each assignment creates a new PyLongObject on the heap. Never use `is` to compare numbers; always use `==`.',
     },
     {
         question: 'What does the GIL prevent, and what does it NOT prevent?',
         options: [
             'Prevents all concurrency; Python has no threading whatsoever',
-            'Prevents true CPU parallelism in threads; does NOT prevent I/O concurrency',
             'Prevents race conditions; does NOT prevent deadlocks',
             'Prevents circular reference memory leaks; does NOT affect thread speed',
+            'Prevents true CPU parallelism in threads; does NOT prevent I/O concurrency',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'The GIL ensures only one thread executes bytecode at a time, preventing true CPU parallelism for CPU-bound tasks. However, threads DO release the GIL during I/O operations (network, disk, sleep), so I/O-bound programs benefit from threading. For CPU-bound parallel work, use `multiprocessing` or C extensions that release the GIL (like NumPy).',
     },
 ];
