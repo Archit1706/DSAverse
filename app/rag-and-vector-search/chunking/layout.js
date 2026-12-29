@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Chunking for RAG – Fixed-Size, Sentence and Paragraph Splits with Overlap',
+    title: 'Chunking for RAG – Fixed, Sentence and Paragraph Splits',
     description: 'Cut an article into fixed-size, sentence and paragraph chunks with adjustable size and overlap, and count which of ten questions each split can still answer. See MiniLM truncate a long text at 256 word pieces, overlap rescue answers at the cut points, and a size sweep measure the trade-off.',
     keywords: ['chunking', 'text splitting', 'chunk size', 'chunk overlap', 'RAG', 'retrieval-augmented generation', 'sentence splitting', 'BM25', 'embedding truncation', 'vector search'],
     openGraph: {
