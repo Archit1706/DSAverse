@@ -381,20 +381,20 @@ const SAME_STUDY = {
 const quizQuestions = [
     {
         question: 'A unit in the first hidden layer computes h = tanh(a·x + b·y + c). What does its picture over the plane look like?',
-        options: ['A ring around one region of the plane', 'A soft step across one straight line: positive on one side, negative on the other', 'Whatever shape the data needs, once it is trained', 'A blend of several straight edges'],
-        correct: 1,
+        options: ['A ring around one region of the plane, brightest in the middle', 'Whatever shape the data needs, once it is trained', 'A soft step across one straight line', 'A blend of several straight edges'],
+        correct: 2,
         explanation: 'a·x + b·y + c is the same all along any line parallel to a·x + b·y + c = 0, so the unit\'s value depends only on which side of that line a point is and how far from it. tanh turns that into a soft step. Bends and rings appear one layer later, where several edges are added up.',
     },
     {
         question: 'Every weight of a 2 → 8 → 8 → 1 tanh network starts at 0.5 (biases at 0), and it trains for 300 steps of Adam on the spiral. What do the eight first-layer units look like afterwards?',
-        options: ['Eight copies of one edge: same start, same gradient, same step', 'Eight different edges, because training pushes them apart', 'All exactly zero, because equal weights cancel out', 'Random, because Adam adds noise to every step'],
-        correct: 0,
+        options: ['Eight different edges, because training pushes them apart', 'All exactly zero, because equal weights cancel out', 'Random, because Adam adds noise to every step', 'Eight copies of one edge: same start, same gradient, same step'],
+        correct: 3,
         explanation: 'Units of one layer that start equal compute the same value and receive the same gradient, so every update keeps them equal. On this page, over 100 seeds, every layer is still one unit copied in all 100 runs, and the median training accuracy is 57% against 100% from a random start.',
     },
     {
         question: 'How many weights and biases does a 2 → 8 → 8 → 1 network have?',
-        options: ['96', '88', '105', '81'],
-        correct: 2,
+        options: ['96', '88', '81', '105'],
+        correct: 3,
         explanation: 'Each layer has inputs × units weights plus one bias per unit: 2·8 + 8 = 24, 8·8 + 8 = 72 and 8·1 + 1 = 9, so 105. 88 forgets the biases; 96 forgets the output layer.',
     },
 ];
