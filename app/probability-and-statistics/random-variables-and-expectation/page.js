@@ -114,19 +114,19 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'A game pays 5 with probability 0.2 and 0 otherwise. What is the expected payout?',
-        options: ['2.5', '0.2', '1', '5'],
-        correct: 2,
+        options: ['2.5', '0.2', '5', '1'],
+        correct: 3,
         explanation: 'E[X] = 5 × 0.2 + 0 × 0.8 = 1. On average, over many plays, the game pays 1 per play.',
     },
     {
         question: 'Two distributions both have mean 10. One has variance 1, the other variance 25. What does that tell you?',
         options: [
-            'The second is centred further right',
-            'The second is spread out much more widely around 10',
+            'The second is spread more widely around 10',
+            'The second is centred further to the right',
             'They are the same distribution',
-            'The second is more likely to equal 10',
+            'The second is more likely to give a value of exactly 10',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'Variance measures spread around the mean, not location. σ = 1 versus σ = 5: values of the second typically land five times as far from 10.',
     },
     {
