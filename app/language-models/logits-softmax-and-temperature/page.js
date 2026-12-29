@@ -236,9 +236,9 @@ const quizQuestions = [
     {
         question: 'You add 5 to every one of the 640 logits before the softmax. What happens to the probabilities?',
         options: [
-            'Each one grows by a factor of e⁵',
-            'Nothing — the factor e⁵ appears in every term and in the sum, so it cancels',
-            'The top token gains and the rest lose',
+            'Each one grows by a factor of e⁵, and the largest is capped at 1',
+            'Nothing: the factor e⁵ cancels between each term and the sum',
+            'The top token gains probability and all the others lose some',
             'They no longer sum to 1',
         ],
         correct: 1,
@@ -247,23 +247,23 @@ const quizQuestions = [
     {
         question: 'What does softmax approach as the temperature T goes to 0?',
         options: [
-            'The uniform distribution, 1/640 each',
-            'Whatever it was at T = 1',
-            'All of the probability on the token with the largest logit — greedy decoding',
-            'Random noise',
+            'The uniform distribution, with 1/640 on each token',
+            'The same distribution that it gives at T = 1',
+            'Random noise, because the logits are divided by zero',
+            'All of the probability on the largest logit',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'Dividing by a tiny T multiplies every gap, so the largest logit wins by an ever larger factor. As T grows instead, the gaps shrink and the distribution flattens toward uniform.',
     },
     {
         question: 'Lowering the temperature from 1 to 0.5 does what to the model’s top-1 accuracy?',
         options: [
-            'Raises it: the model becomes more certain',
-            'Lowers it: the model becomes less creative',
-            'Leaves it unchanged: dividing by T > 0 never reorders the logits',
-            'It depends on the prompt',
+            'Raises it: the model becomes more certain, so it is right more often',
+            'Lowers it: the model becomes less creative and misses rare words',
+            'It depends on the prompt: longer prompts gain and shorter ones lose',
+            'Leaves it unchanged: the order of the logits stays the same',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'The argmax of z/T is the argmax of z for any positive T. Measured over 300 held-out stories, top-1 accuracy is 85.73% at every temperature from 0.25 to 3; only the confidence changes.',
     },
 ];
