@@ -6,9 +6,13 @@ import {
 import AiPathRibbon from '@/components/ml/AiPathRibbon';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the suffix.
-    title: 'RAG and Vector Search',
+    title: 'RAG and Vector Search Visualizer – HNSW, Embeddings',
     description: 'Retrieval-augmented generation with every number computed: MiniLM sentence embeddings, cosine and Euclidean similarity, chunking, brute-force and IVF search, HNSW graphs, product quantization, BM25 and hybrid search, cross-encoder reranking, context assembly and retrieval metrics on graded queries.',
+    openGraph: {
+        title: 'RAG and Vector Search Visualizer – DSAverse',
+        description: 'Retrieval-augmented generation with every number computed: MiniLM sentence embeddings, cosine and Euclidean similarity, chunking, brute-force and IVF search, HNSW graphs, product quantization, BM25 and hybrid search, cross-encoder reranking, context assembly and retrieval metrics on graded queries.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* AI cards describe a page by its key formula and the page it builds on, in
