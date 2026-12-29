@@ -5,10 +5,13 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the
-    // suffix. Spelling it out here would double it.
-    title: 'Operating Systems',
+    title: 'Operating Systems Visualizer – Scheduling, Deadlock',
     description: 'Interactive visualizations of the algorithms inside an operating system: CPU scheduling, page replacement, memory allocation, deadlock avoidance and detection, disk scheduling, and synchronization.',
+    openGraph: {
+        title: 'Operating Systems Visualizer – DSAverse',
+        description: 'Interactive visualizations of the algorithms inside an operating system: CPU scheduling, page replacement, memory allocation, deadlock avoidance and detection, disk scheduling, and synchronization.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* Cards come in three flavours:
