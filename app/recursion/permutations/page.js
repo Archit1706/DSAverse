@@ -18,18 +18,18 @@ const quizQuestions = [
     {
         question: "In swap-based backtracking, why do we swap back after recursing?",
         options: [
-            "To find duplicates in the array",
-            "To restore the array to its original order before trying the next choice",
-            "To sort the array at each level",
+            "To restore the array before trying the next choice",
+            "To check whether the swap has produced a duplicate permutation",
+            "To leave the array sorted for the level of recursion below",
             "Because the swap was incorrect"
         ],
-        correct: 1,
+        correct: 0,
         explanation: "We swap back (backtrack) to restore the array to the state before the choice was made. This lets the next loop iteration try a different element in the current position without interference from earlier choices."
     },
     {
         question: "At recursion depth d (0-indexed), how many elements are still 'free' to be placed?",
-        options: ["d elements", "n - d elements", "n elements", "d + 1 elements"],
-        correct: 1,
+        options: ["d elements", "n elements", "d + 1 elements", "n - d elements"],
+        correct: 3,
         explanation: "At depth d, positions 0..d-1 are already fixed (locked in by previous swaps). Only positions d..n-1 remain free. So there are n - d elements still available, matching the number of recursive calls made at that level."
     }
 ];
