@@ -11,6 +11,21 @@ const nextConfig = {
     eslint: {
         ignoreDuringBuilds: true,
     },
+    // /sorting/bubble-sort.md is the same page as Markdown, for AI agents and
+    // anything else that would rather not parse the visualizer.
+    async rewrites() {
+        return [{ source: '/:section/:slug.md', destination: '/md/:section/:slug' }];
+    },
+    // The HTML page is the one to rank, so keep its Markdown copy, and the
+    // files built from the same text, out of search results.
+    async headers() {
+        const noindex = [{ key: 'X-Robots-Tag', value: 'noindex' }];
+        return [
+            { source: '/:section/:slug.md', headers: noindex },
+            { source: '/md/:path*', headers: noindex },
+            { source: '/llms-full.txt', headers: noindex },
+        ];
+    },
 };
 
 export default nextConfig;
