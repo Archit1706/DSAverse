@@ -9,31 +9,31 @@ import { usePredict, PredictToggle, PredictPrompt } from '@/components/PredictSt
 const quizQuestions = [
     {
         question: 'What does Round Robin become if the time quantum is larger than every CPU burst?',
-        options: ['Shortest Job First', 'First-Come, First-Served', 'Priority scheduling', 'It stops preempting and deadlocks'],
-        correct: 1,
+        options: ['Shortest Job First', 'Priority scheduling', 'It stops preempting and deadlocks', 'First-Come, First-Served'],
+        correct: 3,
         explanation: 'If no process ever uses up its quantum, nothing is ever preempted: each runs to completion in the order it reached the queue. That is exactly FCFS.',
     },
     {
         question: 'Shrinking the quantum from 4 to 1 on the same workload mostly…',
         options: [
-            'Lowers response time but adds context switches',
             'Lowers both response time and context switches',
             'Raises response time and removes context switches',
             'Has no effect, because total CPU work is unchanged',
+            'Lowers response time but adds context switches',
         ],
-        correct: 0,
+        correct: 3,
         explanation: 'A small quantum lets every waiting process get its first slice sooner, so response time drops. The price is a switch at almost every tick, and each switch costs real time saving and loading registers and refilling caches.',
     },
     {
         question: 'A common rule of thumb for choosing the quantum is that it should be…',
         options: [
-            'Exactly one clock tick',
-            'Equal to the longest burst in the system',
-            'Longer than about 80% of CPU bursts, and much longer than a context switch',
+            'Exactly one clock tick, so that every process feels responsive',
+            'Longer than most CPU bursts and than a context switch',
+            'Equal to the longest burst, so that no process is interrupted',
             'Shorter than a context switch, so switching dominates',
         ],
-        correct: 2,
-        explanation: 'If most bursts finish within one quantum, short interactive jobs complete without being preempted, while long CPU-bound jobs still share fairly. And the quantum must dwarf the switch cost, or the CPU spends its time switching rather than working.',
+        correct: 1,
+        explanation: 'The usual target is about 80% of bursts. If most bursts finish within one quantum, short interactive jobs complete without being preempted, while long CPU-bound jobs still share fairly. And the quantum must dwarf the switch cost, or the CPU spends its time switching rather than working.',
     },
 ];
 
