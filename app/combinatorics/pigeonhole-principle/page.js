@@ -149,12 +149,12 @@ const quizQuestions = [
     {
         question: 'A school has 400 students. Why must two of them share a birthday?',
         options: [
-            'Because birthdays cluster in summer',
+            'Birthdays cluster in a few months, so some dates must repeat',
             'Only if the school is large enough — 400 is not',
-            'There are at most 366 possible birthdays, and 400 students are more pigeons than holes',
-            'Because of the birthday paradox, which needs only 23',
+            'The birthday paradox guarantees a match once there are 23 people',
+            'There are at most 366 possible birthdays for 400 students',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'Birthdays are the holes (366 of them, counting 29 February) and students the pigeons. 400 > 366, so some birthday is shared — guaranteed, not just likely.',
     },
     {
@@ -166,12 +166,12 @@ const quizQuestions = [
     {
         question: 'In the handshake argument for n people, what are the pigeons and what are the holes?',
         options: [
-            'Pigeons: handshakes; holes: people',
-            'Pigeons: people; holes: the possible handshake counts, of which at most n − 1 can occur',
-            'Pigeons: pairs of people; holes: handshakes',
+            'Pigeons: the handshakes; holes: the people who take part in them',
+            'Pigeons: pairs of people; holes: the handshakes between them',
+            'Pigeons: people; holes: the possible handshake counts',
             'Pigeons: people; holes: the n other people',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'Each person goes into the hole labelled with their handshake count. Counts run from 0 to n − 1, but 0 and n − 1 cannot both occur, leaving n − 1 holes for n people.',
     },
 ];
