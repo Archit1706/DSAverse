@@ -8,8 +8,8 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "For a node at index i (0-indexed) in a binary heap array, what index holds its left child?",
-        options: ["2i", "2i + 1", "2i + 2", "(i − 1) / 2"],
-        correct: 1,
+        options: ["2i", "2i + 2", "(i − 1) / 2", "2i + 1"],
+        correct: 3,
         explanation: "Left child is at 2i+1, right child is at 2i+2, and the parent is at ⌊(i−1)/2⌋. These formulas let you navigate a complete binary tree stored in an array."
     },
     {
@@ -20,8 +20,8 @@ const quizQuestions = [
     },
     {
         question: "In a max-heap, which property holds for every node?",
-        options: ["Left child ≥ right child at every node", "Parent ≥ both children", "All leaves are at the same depth", "Parent ≤ both children"],
-        correct: 1,
+        options: ["Left child ≥ right child at every node", "All leaves are at the same depth", "Parent ≥ both children", "Parent ≤ both children"],
+        correct: 2,
         explanation: "The max-heap property requires every parent to be ≥ both its children. This guarantees the maximum element sits at the root and is accessible in O(1)."
     }
 ];
