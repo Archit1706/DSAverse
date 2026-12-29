@@ -112,9 +112,9 @@ function genLevelOrder(node) {
 
 // ─── Quiz ─────────────────────────────────────────────────────────────────────
 const QUIZ = [
-    { question: 'Inorder traversal of a BST produces nodes in what order?', options: ['Random', 'Level by level', 'Ascending sorted order', 'Reverse sorted'], correct: 2, explanation: 'BST property guarantees left < root < right at every node, so inorder (L→Root→R) produces sorted ascending output.' },
+    { question: 'Inorder traversal of a BST produces nodes in what order?', options: ['Level by level from the root', 'Parents before their children', 'Ascending sorted order', 'Descending sorted order'], correct: 2, explanation: 'BST property guarantees left < root < right at every node, so inorder (L→Root→R) produces sorted ascending output.' },
     { question: 'Which traversal visits the root node FIRST?', options: ['Inorder', 'Preorder', 'Postorder', 'Level-order'], correct: 1, explanation: 'Preorder: Root → Left → Right. The root is processed before any of its children.' },
-    { question: 'Level-order traversal uses which auxiliary data structure?', options: ['Stack', 'Queue', 'Array', 'Hash map'], correct: 1, explanation: 'BFS / Level-order uses a Queue (FIFO). A stack would give DFS behaviour instead.' },
+    { question: 'Level-order traversal uses which auxiliary data structure?', options: ['Queue', 'Stack', 'Array', 'Hash map'], correct: 0, explanation: 'BFS / Level-order uses a Queue (FIFO). A stack would give DFS behaviour instead.' },
 ];
 
 function QuizPanel({ qs, setQs }) {
