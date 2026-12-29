@@ -246,16 +246,16 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'The line r(t) = (1, 0, 2) + t(0, 3, −1). Where is it at t = 2?',
-        options: ['(1, 6, 0)', '(1, 3, 1)', '(0, 6, −2)', '(2, 6, 0)'],
-        correct: 0,
+        options: ['(1, 3, 1)', '(0, 6, −2)', '(2, 6, 0)', '(1, 6, 0)'],
+        correct: 3,
         explanation: 'Start at (1, 0, 2) and walk two copies of (0, 3, −1): (1, 0 + 6, 2 − 2) = (1, 6, 0). (0, 6, −2) forgets the starting point.',
     },
     {
         question: 'A line\'s direction d has n · d = 0, where n is a plane\'s normal. What does that tell you?',
         options: [
-            'The line is perpendicular to the plane',
-            'The line hits the plane exactly once',
-            'The line is parallel to the plane: it misses it or lies in it',
+            'The line is perpendicular to the plane and meets it once',
+            'The line hits the plane exactly once, at an angle',
+            'The line is parallel to the plane',
             'The line passes through the origin',
         ],
         correct: 2,
@@ -263,8 +263,8 @@ const quizQuestions = [
     },
     {
         question: 'How far is the point (0, 0, 5) from the plane z = 2?',
-        options: ['5', '2', '7', '3'],
-        correct: 3,
+        options: ['5', '3', '2', '7'],
+        correct: 1,
         explanation: 'The plane is flat at height 2, so the perpendicular drop is straight down: 5 − 2 = 3. With the formula, n = (0, 0, 1), k = 2: |5 − 2| / 1 = 3.',
     },
 ];
