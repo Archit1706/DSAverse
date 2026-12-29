@@ -127,25 +127,25 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'A card is drawn from a standard deck. Given that it is a face card (J, Q or K), what is the probability that it is a king?',
-        options: ['1/13', '1/3', '4/52', '1/4'],
-        correct: 1,
+        options: ['1/3', '1/13', '4/52', '1/4'],
+        correct: 0,
         explanation: 'The condition shrinks the space to the 12 face cards, 4 of which are kings: 4/12 = 1/3. Equivalently P(K ∩ face) / P(face) = (4/52) / (12/52).',
     },
     {
         question: 'P(A ∩ B) = 0.12 and P(B) = 0.4. What is P(A | B)?',
-        options: ['0.048', '0.52', '0.12', '0.3'],
-        correct: 3,
+        options: ['0.048', '0.3', '0.52', '0.12'],
+        correct: 1,
         explanation: 'P(A | B) = P(A ∩ B) / P(B) = 0.12 / 0.4 = 0.3. Of the 0.4 of the space that is B, 0.12 is also A.',
     },
     {
         question: 'Why is P(A | B) usually different from P(B | A)?',
         options: [
-            'They divide the same overlap by different totals: P(B) for one, P(A) for the other',
-            'They are always equal',
-            'Because A and B are independent',
+            'They are always equal unless one event is impossible',
+            'A and B are independent, so the order matters',
+            'They divide the same overlap by different totals',
             'P(B | A) is always larger',
         ],
-        correct: 0,
+        correct: 2,
         explanation: 'Both start from P(A ∩ B). P(A | B) divides it by P(B), P(B | A) by P(A). They agree only when P(A) = P(B).',
     },
 ];
