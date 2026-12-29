@@ -8,20 +8,20 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What happens when you insert into a full dynamic array?",
-        options: ["It throws an exception immediately", "It doubles its capacity and copies all elements", "It deletes the oldest element to make room", "It silently drops the new element"],
-        correct: 1,
+        options: ["It doubles its capacity and copies all elements", "It throws an exception immediately", "It deletes the oldest element to make room", "It silently drops the new element"],
+        correct: 0,
         explanation: "Dynamic arrays double their capacity (amortized O(1) append) — resizing is expensive but infrequent. This is how Python lists and Java ArrayLists work."
     },
     {
         question: "Why is random access (arr[i]) O(1) in an array but O(n) in a linked list?",
-        options: ["Arrays use binary search", "Array elements are at fixed memory offsets, so address = base + i × size", "Arrays cache the last accessed index", "Linked lists use hash maps internally"],
+        options: ["Arrays keep their elements sorted, so a binary search finds i", "The address is computed directly as base + i × size", "Arrays cache the last accessed index and move on from there", "Linked lists look up each index in a hash map before reading"],
         correct: 1,
         explanation: "Array elements are contiguous in memory. The address of index i = base_address + i × element_size — a direct O(1) calculation."
     },
     {
         question: "What is the amortized time complexity of appending to a dynamic array?",
-        options: ["O(n) always — copies take linear time", "O(n²) — quadratic due to repeated copying", "O(1) amortized — doubling makes resizes rare", "O(log n) — balanced resizing strategy"],
-        correct: 2,
+        options: ["O(n) always — copies take linear time", "O(1) amortized — doubling makes resizes rare", "O(n²) — quadratic due to repeated copying", "O(log n) — balanced resizing strategy"],
+        correct: 1,
         explanation: "While a single resize is O(n), it happens at size 1, 2, 4, 8... The total work per n appends is O(n), making each append O(1) amortized."
     }
 ];
