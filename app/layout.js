@@ -32,7 +32,7 @@ export const metadata = {
     template: "%s | DSAverse",
   },
   description:
-    "Learn data structures and algorithms, CS core (operating systems, networks, databases), math (probability, linear algebra, calculus) and AI (machine learning, neural networks, transformers) with interactive visualizations and quizzes.",
+    "Learn data structures and algorithms, CS core (operating systems, networks, databases), math (probability, linear algebra, calculus) and AI (machine learning, neural networks, transformers, language models, RAG) with interactive visualizations and quizzes.",
   keywords: [
     "data structures", "algorithms", "DSA", "visualizer", "sorting algorithms",
     "searching algorithms", "dynamic programming", "recursion", "binary heap",
@@ -45,6 +45,7 @@ export const metadata = {
     "linear algebra", "eigenvectors", "calculus", "derivatives", "integrals",
     "AI visualizer", "machine learning", "neural networks", "backpropagation",
     "deep learning", "transformers", "self-attention", "attention mechanism",
+    "large language models", "tokenization", "word embeddings", "RAG", "vector search", "HNSW",
   ],
   authors: [{ name: "DSAverse" }],
   creator: "DSAverse",
@@ -56,7 +57,7 @@ export const metadata = {
     siteName: "DSAverse",
     title: "DSAverse – Visualize Data Structures, Algorithms, CS Core, Math & AI",
     description:
-      "Step-by-step interactive visualizations for DSA, CS core, math and AI: operating systems, networks, databases, probability, linear algebra, calculus, neural networks and transformers. For students, developers and interview prep.",
+      "Step-by-step interactive visualizations for DSA, CS core, math and AI: operating systems, networks, databases, probability, linear algebra, calculus, neural networks, transformers and language models. For students, developers and interview prep.",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "DSAverse" }],
   },
   twitter: {
@@ -82,7 +83,7 @@ const jsonLd = {
   name: "DSAverse",
   url: BASE_URL,
   description:
-    "Interactive visualizations of data structures and algorithms, CS core topics (operating systems, computer networks, databases), math (probability, linear algebra, calculus) and AI (machine learning, neural networks, transformers) for students and developers.",
+    "Interactive visualizations of data structures and algorithms, CS core topics (operating systems, computer networks, databases), math (probability, linear algebra, calculus) and AI (machine learning, neural networks, transformers, language models, RAG) for students and developers.",
   // No `potentialAction` here on purpose: the site has no search endpoint.
   // It previously advertised a SearchAction pointing at /searching/{term},
   // which is the searching-algorithms index, not a query handler — so the
