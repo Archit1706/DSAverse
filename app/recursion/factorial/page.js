@@ -12,8 +12,8 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What is the base case of factorial recursion?",
-        options: ["factorial(0) = 0", "factorial(1) = 1 (recursion stops here)", "factorial(n) = n", "factorial(2) = 2"],
-        correct: 1,
+        options: ["factorial(1) = 0", "factorial(1) = n", "factorial(1) = 1", "factorial(2) = 1"],
+        correct: 2,
         explanation: "factorial(1) = 1 is the base case. Without it the function would call itself forever. factorial(0) = 1 also works as a base case."
     },
     {
@@ -24,8 +24,8 @@ const quizQuestions = [
     },
     {
         question: "When are the multiplication results computed?",
-        options: ["During the forward (calling) phase", "During the backward (returning) phase", "Simultaneously with each call", "Only at the very end"],
-        correct: 1,
+        options: ["During the backward (returning) phase", "During the forward (calling) phase", "Simultaneously with each call", "Only at the very end"],
+        correct: 0,
         explanation: "Multiplications happen on the way back up. Each call waits for factorial(n-1) to return before computing n × result."
     }
 ];
