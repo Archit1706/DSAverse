@@ -1,8 +1,8 @@
 /**
  * Generates data/quizBank.js and data/pageIndex.js from the pages themselves.
  *
- * The 368 quiz questions and all the per-page metadata already live inside the
- * 121 visualizer pages, but they are not addressable from anywhere else. This
+ * The quiz questions and all the per-page metadata already live inside the
+ * visualizer pages, but they are not addressable from anywhere else. This
  * collects them so /review, /compare, the command palette and the "See also"
  * blocks can use them, without duplicating content by hand.
  *
@@ -101,7 +101,8 @@ for (const section of readdirSync(APP, { withFileTypes: true })) {
     if (!section.isDirectory()) continue;
     const sectionDir = join(APP, section.name);
     for (const entry of readdirSync(sectionDir, { withFileTypes: true })) {
-        if (!entry.isDirectory()) continue;
+        // [slug] is a template (compare/[slug]), not a visualizer.
+        if (!entry.isDirectory() || entry.name.startsWith('[')) continue;
         const file = join(sectionDir, entry.name, 'page.js');
         if (existsSync(file)) pages.push({ section: section.name, slug: entry.name, file });
     }
