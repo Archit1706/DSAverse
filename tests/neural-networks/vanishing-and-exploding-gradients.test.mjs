@@ -388,7 +388,7 @@ t.ok(study.big.every((v, i) => (v === 0 ? study.he[i] === 0 : rel(v / study.he[i
 // ── 11. quiz ───────────────────────────────────────────────────────────
 {
     const quiz = src.slice(src.indexOf('const quizQuestions'), src.indexOf('const codeExample'));
-    t.ok(!/\\[a-zA-Z{]/.test(quiz.replace(/\\'/g, '')) && (quiz.match(/question:/g) || []).length === 3 && (quiz.match(/correct: (\d)/g) || []).join() === 'correct: 2,correct: 1,correct: 1', 'quiz shape, no LaTeX');
+    t.ok(!/\\[a-zA-Z{]/.test(quiz.replace(/\\'/g, '')) && (quiz.match(/question:/g) || []).length === 3 && new Function(quiz.replace('const quizQuestions =', 'return'))().map(q => q.options[q.correct]).join('|') === "About 0.0002, since 0.5¹² = 1/4096|σ′(z) is at most 0.25, so every layer shrinks the gradient|It is multiplied by exactly 2¹² = 4,096", 'quiz shape, no LaTeX');
     t.ok(Math.abs(0.5 ** 12 - 0.00024) < 5e-6 && 2 ** 12 === 4096 && quiz.includes('2¹² = 4,096') && quiz.includes('0.5¹² = 1/4096 ≈ 0.00024'), 'quiz arithmetic');
     t.ok(fix(Math.log10(0.5) * 12, 1) === '−3.6' && quiz.includes('for −3.6 in total') && (0.25 ** 12).toPrecision(1) === '6e-8' && quiz.includes('0.25¹² ≈ 6 × 10⁻⁸'), 'quiz logs');
     const all = [...src.matchAll(/'([^'\\]*(?:\\.[^'\\]*)*)'/g)].length;
