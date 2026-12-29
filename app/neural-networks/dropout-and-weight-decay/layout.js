@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Dropout and Weight Decay – Train a Network That Memorises, Then Stop It',
+    title: 'Dropout and Weight Decay – Regularization, Live',
     description: 'A 697-parameter network trained live on 30 noisy points memorises them: training loss near 0, validation loss climbing. Add weight decay (w ← 0.99w − η∂L/∂w) or dropout (half the units off each step, survivors doubled) and watch the boundary calm down, with every loss, weight and mask computed in your browser.',
     keywords: ['dropout', 'weight decay', 'L2 regularization', 'regularization', 'overfitting', 'inverted dropout', 'model.eval', 'neural networks', 'generalization'],
     openGraph: {
