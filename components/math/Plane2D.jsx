@@ -85,7 +85,7 @@ export default function Plane2D({
             return toWorld([p.x, p.y]);
         };
         return { toScreen, toWorld, clientToWorld, scale, xRange, yRange, width, height };
-    }, [x0, x1, y0, y1, scale, width, height, xRange, yRange]);
+    }, [x0, y1, scale, width, height, xRange, yRange]);
 
     /* grid and ticks */
     const gridLines = [];
