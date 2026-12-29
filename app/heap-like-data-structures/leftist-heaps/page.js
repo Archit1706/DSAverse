@@ -9,24 +9,24 @@ const quizQuestions = [
     {
         question: "What does 'npl' (null path length) mean for a node in a leftist heap?",
         options: [
-            "The height of the tallest subtree",
-            "The shortest path from the node to a null descendant",
-            "The number of children the node has",
-            "The depth of the node from the root"
+            "The length of the longest path down to a leaf",
+            "The shortest distance down to a null child",
+            "The number of nodes missing from its subtree",
+            "The depth of the node, counted down from the root"
         ],
         correct: 1,
         explanation: "npl(node) is the length of the shortest path from that node to a null child. Leaf nodes have npl=0. The leftist property requires npl(left) ≥ npl(right) at every node, keeping the right spine short."
     },
     {
         question: "The leftist property guarantees that which path is always at most O(log n) long?",
-        options: ["The leftmost path from root to leaf", "The path to the deepest node", "The right spine (rightmost path)", "The path between any two nodes"],
-        correct: 2,
+        options: ["The right spine (rightmost path)", "The leftmost path from root to leaf", "The path to the deepest node", "The path between any two nodes"],
+        correct: 0,
         explanation: "The right spine — the path from root always going right — has length at most O(log n). Merge, insert, and extract-min all operate only on this spine, giving O(log n) complexity."
     },
     {
         question: "In a leftist heap, insert(x) is implemented as:",
-        options: ["Add x to an array and heapify-up", "Merge the heap with a singleton node containing x", "Scan the right spine to find the insertion point", "Build a new heap from scratch including x"],
-        correct: 1,
+        options: ["Add x to an array and heapify-up", "Scan the right spine to find the insertion point", "Build a new heap from scratch including x", "Merge the heap with a singleton node containing x"],
+        correct: 3,
         explanation: "Insert is simply merge(heap, singleton(x)). The merge operation handles all positioning and npl maintenance. This elegance is why merge-based heaps like leftist and skew heaps only need one primitive operation."
     }
 ];
