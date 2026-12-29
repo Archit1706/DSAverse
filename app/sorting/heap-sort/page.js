@@ -8,19 +8,19 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What data structure does Heap Sort use internally?",
-        options: ["Binary Search Tree", "Binary Max Heap", "Hash Table", "Linked List"],
-        correct: 1,
+        options: ["Binary Search Tree", "Hash Table", "Linked List", "Binary Max Heap"],
+        correct: 3,
         explanation: "Heap Sort uses a binary max heap where the largest element is always at the root. This property is used to repeatedly extract the maximum and build the sorted array."
     },
     {
         question: "What is Heap Sort's space complexity?",
-        options: ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
-        correct: 3,
+        options: ["O(n)", "O(1)", "O(log n)", "O(n log n)"],
+        correct: 1,
         explanation: "Heap Sort is in-place — it builds the heap within the original array and doesn't require auxiliary space proportional to the input size, giving O(1) space complexity."
     },
     {
         question: "What are the two main phases of Heap Sort?",
-        options: ["Compare and Swap", "Divide and Merge", "Build Max Heap and Extract Elements", "Partition and Recurse"],
+        options: ["Compare neighbours, then swap them", "Divide the array, then merge it", "Build a max heap, then extract", "Partition around a pivot, then recurse"],
         correct: 2,
         explanation: "Phase 1: Build a max heap from the input array. Phase 2: Repeatedly extract the maximum (root) and place it at the end, reducing the heap size each time."
     }
