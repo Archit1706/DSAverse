@@ -127,25 +127,25 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'How many usable host addresses does a /26 subnet have?',
-        options: ['26', '62', '64', '30'],
-        correct: 1,
+        options: ['26', '64', '30', '62'],
+        correct: 3,
         explanation: 'A /26 leaves 32 − 26 = 6 host bits: 2^6 = 64 addresses. The all-zeros address is the network and the all-ones address is the broadcast, so 62 are usable.',
     },
     {
         question: 'What is the network address of 10.20.30.40/20?',
-        options: ['10.20.0.0', '10.20.16.0', '10.20.30.0', '10.20.32.0'],
-        correct: 1,
+        options: ['10.20.0.0', '10.20.30.0', '10.20.32.0', '10.20.16.0'],
+        correct: 3,
         explanation: 'A /20 mask is 255.255.240.0. Only the third octet is cut: 30 is 0001 1110, AND 1111 0000 gives 0001 0000 = 16. So the network is 10.20.16.0, a block running from 10.20.16.0 to 10.20.31.255.',
     },
     {
         question: 'Are 172.16.5.14/29 and 172.16.5.17/29 on the same subnet?',
         options: [
             'Yes — they differ only in the last octet',
-            'Yes — /29 subnets hold up to 8 addresses and they are 3 apart',
             'No — /29 blocks are .8–.15 and .16–.23, so they fall in different blocks',
+            'Yes — /29 subnets hold up to 8 addresses and they are 3 apart',
             'It depends on the default gateway',
         ],
-        correct: 2,
+        correct: 1,
         explanation: 'A /29 makes blocks of 8 that start at multiples of 8. 14 AND 248 = 8 and 17 AND 248 = 16 — different network addresses. Being numerically close says nothing; what matters is which block each falls in.',
     },
 ];
