@@ -190,18 +190,18 @@ const quizQuestions = [
     {
         question: 'Why does a washer have volume π(R² − r²)Δx and not π(R − r)²Δx?',
         options: [
-            'They are the same',
-            'A washer is a disk of radius R with a disk of radius r removed, so the areas subtract, not the radii',
-            'Because r is always 0',
-            'Because the thickness is squared',
+            'They are equal; the first form is only easier to calculate with',
+            'The inner radius r is 0 in every slice, so its square can be left out',
+            'A disk of radius r is removed from a disk of radius R',
+            'The thickness Δx is squared too, which changes the formula',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'Area of the face = πR² − πr². Subtracting radii first, π(R − r)², would give the area of a smaller disk, not of a ring.',
     },
     {
         question: 'Doubling the radius of every disk (keeping the length) multiplies the volume by…',
-        options: ['2', '4', '8', 'π'],
-        correct: 1,
+        options: ['2', '8', '4', 'π'],
+        correct: 2,
         explanation: 'Each slice\'s volume is πR²Δx, so doubling R multiplies every slice — and the total — by 4.',
     },
 ];
