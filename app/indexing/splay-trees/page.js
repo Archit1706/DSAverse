@@ -11,20 +11,20 @@ const quizQuestions = [
         question: 'What does a splay tree do after every single access?',
         options: [
             'Rebalances the whole tree to minimum height',
-            'Rotates the accessed node all the way to the root',
             'Recolours the path from root to the node',
             'Nothing — it only restructures on insert',
+            'Rotates the accessed node all the way to the root',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'Every access — search, insert, even a failed lookup — splays the node it touched to the root. There is no balance factor and no colour; the access pattern itself is the only thing shaping the tree.',
     },
     {
         question: 'Why does zig-zig rotate the grandparent first, rather than just doing two zigs?',
         options: [
-            'It is faster to compute',
-            'Rotating the parent first would leave the path just as deep, so the amortised bound fails',
-            'It keeps the tree perfectly balanced',
-            'It avoids needing a parent pointer',
+            'It needs one pointer update fewer, so every access is a little faster',
+            'Rotating the parent first would leave the path just as deep',
+            'It keeps the tree perfectly balanced after every single access',
+            'It avoids storing a parent pointer in each node of the tree',
         ],
         correct: 1,
         explanation: 'Two naive bottom-up single rotations leave the long path largely intact. Rotating the grandparent first roughly halves the depth of every node along that path, which is exactly what the potential-function argument needs for the O(log n) amortised bound.',
@@ -32,12 +32,12 @@ const quizQuestions = [
     {
         question: 'A splay tree can be O(n) deep. Why is that acceptable?',
         options: [
-            'Because it never actually happens in practice',
-            'Because the bound is amortised — an expensive access flattens the path, so it cannot repeat',
+            'It never happens in practice, because random keys keep the tree shallow',
             'Because lookups skip the deep parts',
-            'Because the tree periodically rebuilds itself',
+            'An expensive access flattens the path, so it cannot repeat',
+            'The tree rebuilds itself whenever its depth passes a limit',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'A single access really can cost O(n), but splaying that long path halves everyone\'s depth on the way out. Paying that cost makes the next accesses cheap, so any sequence of m operations costs O(m log n) overall.',
     },
 ];
