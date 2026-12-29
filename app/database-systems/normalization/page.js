@@ -313,30 +313,30 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'A table has key {StudentID, CourseID} and the dependency StudentID → Name. Which normal form does it break?',
-        options: ['1NF', '2NF', 'BCNF only', 'None'],
-        correct: 1,
+        options: ['2NF', '1NF', 'BCNF only', 'None'],
+        correct: 0,
         explanation: 'Name depends on only part of the key — a partial dependency. Each student’s name is repeated once per course they take, which is exactly the redundancy 2NF removes.',
     },
     {
         question: 'Why is a table in 3NF not always in BCNF?',
         options: [
-            '3NF allows multi-valued cells',
-            '3NF allows X → A when A is part of a candidate key, even if X is not a superkey',
-            'BCNF only applies to tables with one key',
-            'They are always the same',
+            '3NF allows several values in one cell, which BCNF forbids',
+            'BCNF applies only to tables that have a single candidate key',
+            '3NF allows X → A if A is part of a candidate key',
+            'They are the same rule; only the wording is different',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'Instructor → CourseID, where CourseID is prime, is allowed in 3NF. BCNF rejects it because Instructor is not a superkey — and decomposing it loses the dependency {StudentID, CourseID} → Instructor.',
     },
     {
         question: 'What makes splitting R into R1 and R2 lossless?',
         options: [
             'R1 and R2 have the same number of rows',
-            'The shared columns form a key of R1 or of R2',
             'Every column appears in exactly one table',
+            'The shared columns form a key of R1 or of R2',
             'The tables are in BCNF',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'If the common attributes determine all of R1 (or R2), each row of the other table matches at most one row on the join, so no spurious rows appear. Splitting on X → Y with X kept in both does exactly that.',
     },
 ];
