@@ -135,20 +135,20 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'Basis b₁ = (1, 0), b₂ = (1, 1). A vector has B-coordinates (2, 3). What are its standard coordinates?',
-        options: ['(2, 3)', '(5, 3)', '(−1, 3)', '(3, 5)'],
-        correct: 1,
+        options: ['(2, 3)', '(−1, 3)', '(5, 3)', '(3, 5)'],
+        correct: 2,
         explanation: '2 of b₁ plus 3 of b₂: 2(1, 0) + 3(1, 1) = (5, 3). Converting out of a basis is multiplying by B, whose columns are b₁ and b₂.',
     },
     {
         question: 'To turn standard coordinates into B-coordinates, you multiply by…',
-        options: ['B', 'Bᵀ', 'B⁻¹', 'det B'],
-        correct: 2,
+        options: ['B', 'Bᵀ', 'det B', 'B⁻¹'],
+        correct: 3,
         explanation: 'v = B[v]_B, so [v]_B = B⁻¹v. Multiplying by B goes the other way — from B-coordinates to standard ones.',
     },
     {
         question: 'Why can b₁ = (1, 2) and b₂ = (2, 4) not be a basis for the plane?',
-        options: ['They are not unit vectors', 'They are not perpendicular', 'They lie on one line, so they cannot reach every point', 'b₂ is longer than b₁'],
-        correct: 2,
+        options: ['They are not unit vectors, which a basis requires', 'They are not perpendicular to each other, as î and ĵ are', 'b₂ is longer than b₁, and basis vectors must match', 'They lie on one line, so they miss most points'],
+        correct: 3,
         explanation: 'b₂ = 2b₁, so every combination lies on one line: most points have no B-coordinates at all, and det B = 0 means B⁻¹ does not exist. A basis need not be unit-length or perpendicular.',
     },
 ];
