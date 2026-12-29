@@ -306,6 +306,32 @@ const SECTIONS = {
         "the-transformer-block",
         "why-attention",
     ],
+    "language-models": [
+        "autoregressive-generation",
+        "decoding-strategies",
+        "embedding-arithmetic",
+        "how-llms-are-trained",
+        "kv-cache",
+        "logits-softmax-and-temperature",
+        "next-token-prediction",
+        "the-context-window",
+        "tokenization",
+        "why-llms-hallucinate",
+        "word-embeddings",
+    ],
+    "rag-and-vector-search": [
+        "chunking",
+        "context-assembly",
+        "evaluating-retrieval",
+        "hnsw",
+        "keyword-vs-semantic-search",
+        "nearest-neighbor-search",
+        "product-quantization",
+        "reranking",
+        "sentence-embeddings",
+        "similarity-metrics",
+        "the-rag-pipeline",
+    ],
 };
 
 const STANDALONE = [
