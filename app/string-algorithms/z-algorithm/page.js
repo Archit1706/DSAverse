@@ -8,10 +8,10 @@ const quizQuestions = [
     {
         question: "What does Z[i] represent in the Z-array?",
         options: [
-            "The index of the next character to compare",
-            "The length of the longest substring starting at position i that matches a prefix of the full string",
+            "The index of the next character that has to be compared with the prefix",
+            "The length of the longest match with a prefix, starting at i",
             "The number of mismatches at position i",
-            "The distance from position i to the next occurrence of the first character",
+            "The distance from i to the next occurrence of the first character",
         ],
         correct: 1,
         explanation: "Z[i] is the length of the longest substring starting at index i that is also a prefix of the entire string. For pattern matching, we build the combined string S = pattern + '$' + text, then any position in the text part where Z[i] equals the pattern length is a match.",
@@ -19,23 +19,23 @@ const quizQuestions = [
     {
         question: "What is the Z-box [l, r] used for?",
         options: [
-            "To store the positions where the pattern was found",
-            "To mark the rightmost Z-interval found so far, allowing reuse of previously computed Z values instead of comparing from scratch",
-            "To represent the left and right boundaries of the pattern",
+            "To store the positions where the pattern has been found so far",
+            "To mark the left and right boundaries of the pattern in the string",
             "To store the indices of characters that failed to match",
+            "To reuse Z values already computed inside it",
         ],
-        correct: 1,
+        correct: 3,
         explanation: "The Z-box [l, r] records the rightmost matching interval computed so far. When computing Z[i] for a new i inside [l, r], we can reuse Z[i-l] as a starting lower bound because S[i..r] already matches S[0..r-l]. This avoids redundant comparisons and keeps the algorithm O(n).",
     },
     {
         question: "Why do we insert '$' (or any character not in the alphabet) between the pattern and text?",
         options: [
-            "To count the total length of the combined string",
-            "To prevent a Z-value from spanning the pattern–text boundary, ensuring Z values in the text part cannot exceed the pattern length",
-            "To make the hash computation easier",
+            "To record where the pattern ends, so its length need not be stored",
+            "To make every Z-value in the text part at least as long as the pattern",
             "To mark the end of the text for the algorithm",
+            "To stop a match from running past the end of the pattern",
         ],
-        correct: 1,
+        correct: 3,
         explanation: "The separator '$' is a character guaranteed not to appear in either the pattern or text. This ensures Z[i] for positions in the text half can never extend back across the '$' into the pattern, so Z values naturally cap at the pattern length. Without it, a prefix match could falsely extend into the separator.",
     },
 ];
