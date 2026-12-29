@@ -445,7 +445,8 @@ const MemoryAllocationPage = () => {
     const [compactOnFail, setCompactOnFail] = useState(true);
     const [isPlaying, setIsPlaying] = useState(false);
     const [speed, setSpeed] = useState(1100);
-    const [stepHistory, setStepHistory] = useState([]);
+    // Built for the first render too, so the page is not blank before JavaScript runs.
+    const [stepHistory, setStepHistory] = useState(() => generateSteps(ops, policy, compactOnFail));
     const [currentStep, setCurrentStep] = useState(0);
     const [showCode, setShowCode] = useState(false);
     const [quizState, setQuizState] = useState({ current: 0, selected: null, answered: false, score: 0, complete: false });
