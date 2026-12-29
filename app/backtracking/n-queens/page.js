@@ -12,29 +12,29 @@ const quizQuestions = [
     {
         question: "What does backtracking do in N-Queens when a queen can't be placed?",
         options: [
-            "Restarts the entire algorithm from scratch",
-            "Places a queen anyway and marks conflicts",
-            "Removes the most recently placed queen and tries the next column",
-            "Swaps two queens to resolve the conflict"
+            "Clears the whole board and restarts with a new first queen",
+            "Removes the last queen placed and tries its next column",
+            "Places the queen anyway and repairs the conflicts at the end",
+            "Swaps two of the queens already placed to resolve the conflict"
         ],
-        correct: 2,
+        correct: 1,
         explanation: "Backtracking removes the last placed queen (board[row] = -1) and tries the next column. If no column works in that row, it backtracks further to the previous row."
     },
     {
         question: "How many solutions does the 8-Queens problem have?",
-        options: ["8 solutions", "24 solutions", "64 solutions", "92 solutions"],
-        correct: 3,
+        options: ["8 solutions", "24 solutions", "92 solutions", "64 solutions"],
+        correct: 2,
         explanation: "The 8-Queens problem has exactly 92 distinct solutions. The 4×4 board has 2, 5×5 has 10, 6×6 has 4, 7×7 has 40."
     },
     {
         question: "Why do we only check columns and diagonals — not rows — for queen attacks?",
         options: [
-            "Queens cannot attack in rows",
-            "We place exactly one queen per row by design — row conflicts are impossible",
-            "Row checking would make the algorithm too slow",
+            "Queens attack along columns and diagonals but never along rows",
+            "Checking rows as well would make the algorithm too slow",
+            "The algorithm places exactly one queen per row by design",
             "Diagonals cover row attacks implicitly"
         ],
-        correct: 1,
+        correct: 2,
         explanation: "The algorithm places queens row by row — one per row. Since only one queen ever occupies each row, row conflicts are structurally impossible. We only need to check columns and diagonals."
     }
 ];
