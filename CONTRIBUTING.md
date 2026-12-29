@@ -119,7 +119,7 @@ Stop the dev server before running `npm run build` — the two share the `.next`
 The site has three levels: **subject → section → page**.
 
 -   **Subjects** are listed in `data/subjects.js`: *Data Structures & Algorithms* and *CS Core*. A subject is a list of section directories.
--   **Sections** are top-level directories under `app/` — `app/sorting/`, `app/operating-systems/` and so on. Each has a `layout.js` (Navbar, Footer and section metadata), a `loading.js` and a `page.js` index listing its pages.
+-   **Sections** are top-level directories under `app/` — `app/sorting/`, `app/operating-systems/` and so on. Each has a `layout.js` (Navbar, Footer and section metadata) and a `page.js` index listing its pages.
 -   **Pages** live one level down — `app/sorting/bubble-sort/` — with a `layout.js` for metadata and a `"use client"` `page.js` for the visualizer.
 
 URLs never include the subject: a page is `/sorting/bubble-sort`, not `/dsa/sorting/bubble-sort`.
@@ -131,7 +131,7 @@ DSAverse/
 │   ├── sitemap.js, robots.js      # SEO routes
 │   ├── cheatsheet/, compare/, review/, contact/
 │   └── [section]/
-│       ├── layout.js, loading.js, page.js
+│       ├── layout.js, page.js
 │       └── [algorithm]/
 │           ├── layout.js          # Metadata, canonical, See also
 │           └── page.js            # The visualizer
@@ -205,7 +205,7 @@ Mark <Name> as available in <Section> index
 
 ## Adding a Section
 
-1. Create `app/<section>/` with `layout.js`, `loading.js` and an index `page.js` — copy an existing section such as `app/indexing/`.
+1. Create `app/<section>/` with `layout.js` and an index `page.js` — copy an existing section such as `app/indexing/`.
 2. Add the directory name to its subject in `data/subjects.js`.
 3. Add the category and its page names to `data/algorithmCategories.js`.
 4. In `components/Navbar.jsx`, add the name to `PAGES_EXIST` and an icon and gradient to `CAT_META`.
