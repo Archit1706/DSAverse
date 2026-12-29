@@ -156,14 +156,14 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'A is 2×3 and B is 3×4. What shape is AB?',
-        options: ['3×3', '2×4', '4×2', 'AB is not defined'],
-        correct: 1,
+        options: ['3×3', '4×2', 'AB is not defined', '2×4'],
+        correct: 3,
         explanation: 'Each row of A (length 3) meets each column of B (length 3), so the inner sizes match. AB has one row per row of A and one column per column of B: 2×4.',
     },
     {
         question: 'Applied to a vector, what does AB do?',
-        options: ['Applies A, then B', 'Applies B, then A', 'Applies both at once, in either order', 'Multiplies matching entries'],
-        correct: 1,
+        options: ['Applies A, then B', 'Applies both at once, in either order', 'Applies B, then A', 'Multiplies matching entries'],
+        correct: 2,
         explanation: '(AB)v = A(Bv): B acts on v first, then A acts on the result. It reads right to left, like function composition f(g(x)).',
     },
     {
