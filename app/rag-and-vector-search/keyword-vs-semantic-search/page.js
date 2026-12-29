@@ -230,23 +230,23 @@ const quizQuestions = [
     {
         question: 'Why does BM25 give a rare word more weight than a common one?',
         options: [
-            'Rare words are usually longer',
-            'Its idf is higher: a word in few pages tells those pages apart, a word in most pages does not',
-            'Rare words appear more often inside a page',
+            'Rare words are usually longer, and longer words carry more meaning',
+            'Rare words are repeated more often inside the pages that use them',
             'It does not; every query word counts the same',
+            'A word found in few pages tells those pages apart',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'idf(t) = ln(1 + (N − df + 0.5)/(df + 0.5)) grows as the number of pages containing t falls. Matching a rare word narrows the search; matching a common one barely does.',
     },
     {
         question: 'Why not simply add the BM25 score and the cosine similarity?',
         options: [
-            'They are on different scales: BM25 is unbounded, so it swamps a cosine that never exceeds 1',
-            'Addition is slower than taking reciprocals',
-            'Cosine similarity can be negative',
+            'Addition is slower than taking reciprocals of the ranks',
+            'Cosine similarity can be negative, which would cancel a BM25 score',
+            'BM25 is unbounded, so it would swamp the cosine',
             'BM25 scores are integers',
         ],
-        correct: 0,
+        correct: 2,
         explanation: 'BM25 reaches over 21 on these pages while cosines stay below 1. The sum keeps keyword search\'s top 3 unchanged on 19 of 28 questions. Rank fusion avoids comparing the scales at all.',
     },
 ];
