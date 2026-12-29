@@ -284,30 +284,31 @@ export default function Hero() {
                             </div>
 
                             {/* Headline */}
-                            <div className="space-y-2">
-                                <h1
-                                    className="animate-fade-in-up delay-200 text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.05] tracking-tight"
+                            <h1 className="space-y-2">
+                                <span
+                                    className="block animate-fade-in-up delay-200 text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.05] tracking-tight"
                                 >
                                     Master
-                                </h1>
-                                <h1
-                                    className="animate-fade-in-up delay-300 text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight"
+                                </span>
+                                <span
+                                    className="block animate-fade-in-up delay-300 text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight"
                                 >
                                     <WordCycler />
-                                </h1>
-                                <h1
-                                    className="animate-fade-in-up delay-400 text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.05] tracking-tight"
+                                </span>
+                                <span
+                                    className="block animate-fade-in-up delay-400 text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.05] tracking-tight"
                                 >
                                     Visually.
-                                </h1>
-                            </div>
+                                </span>
+                            </h1>
 
                             {/* Description */}
                             <p
                                 className="animate-fade-in-up delay-500 text-lg text-slate-400 leading-relaxed max-w-lg"
                             >
-                                Step-by-step interactive animations for every major algorithm and
-                                data structure. Watch the logic unfold, not just the code.
+                                Interactive, step-by-step visualizations of data structures and algorithms,
+                                operating systems, networks, databases, mathematics and AI. Watch the
+                                logic unfold, not just the code.
                             </p>
 
                             {/* CTA buttons */}
