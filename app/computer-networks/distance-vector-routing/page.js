@@ -203,10 +203,10 @@ const quizQuestions = [
     {
         question: 'Routers A–B–C–D sit in a line with cost-1 links, and C–D fails. Without poison reverse, why does it take many rounds for B and C to give up on D?',
         options: [
-            'Their timers have to expire first',
-            'C believes B\'s old advertisement (D at distance 2), not knowing that route went through C itself; they then raise each other\'s estimate a little each round',
-            'Bellman-Ford needs V − 1 rounds no matter what',
-            'D keeps advertising itself',
+            'Both routers must wait for a hold-down timer before they may drop a route',
+            "C trusts B's old route to D, which went through C itself",
+            'Bellman-Ford always needs V − 1 rounds, however the links have changed',
+            'D keeps advertising itself to C after the link has failed',
         ],
         correct: 1,
         explanation: 'A distance vector carries no path, so C cannot tell that B\'s distance 2 was via C. Each round they each add a link cost to the other\'s last claim — 3, 4, 5, … — until they reach the protocol\'s infinity (16 in RIP). That is count-to-infinity.',
@@ -214,12 +214,12 @@ const quizQuestions = [
     {
         question: 'What does poison reverse do?',
         options: [
-            'It removes a failed link from every routing table immediately',
-            'If X routes to a destination through neighbour Y, X tells Y that destination is unreachable',
+            'A failed link is removed from every routing table immediately',
             'It doubles the cost of any link that failed recently',
-            'It floods the failure to every router',
+            'A router floods the news of a failure to every other router in the network',
+            'X tells the neighbour it routes through that the destination is unreachable',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'Y should never route back through X for a destination X reaches through Y, so X advertises ∞ to Y for it. That kills two-router loops instantly. Loops through three or more routers can still count to infinity — the triangle preset shows one.',
     },
     {
