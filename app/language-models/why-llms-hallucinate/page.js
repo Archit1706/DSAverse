@@ -378,29 +378,29 @@ const quizQuestions = [
     {
         question: 'Where a story introduces a new character, the tiny GPT gives its favourite name about 0.14. What does the generated text show?',
         options: [
-            'The sampled name, written as plainly as every other word',
             'The name followed by a question mark',
+            'The sampled name, written as plainly as every other word',
             'Nothing: the model skips slots it is unsure about',
             'All the names it was choosing between',
         ],
-        correct: 0,
+        correct: 1,
         explanation: 'Sampling must emit one token, and text has no place for a probability. A 14% bet and a 99.9% copy print the same way.',
     },
     {
         question: 'A model is well calibrated. Across many predictions where its top token has probability about 0.3, how often is that token right?',
-        options: ['Every time, because it was the top token', 'About 70% of the time', 'About 30% of the time', 'Never, because 0.3 is below 0.5'],
-        correct: 2,
+        options: ['About 30% of the time', 'Every time, because it was the top token', 'About 70% of the time', 'Never, because 0.3 is below 0.5'],
+        correct: 0,
         explanation: 'Calibration means stated probabilities match observed frequencies: things it calls 30% likely happen about 30% of the time.',
     },
     {
         question: 'The tiny GPT ignored "Ella is Mia\'s friend." placed before the story. Why can a chat model use a document pasted into its prompt?',
         options: [
-            'Its context window is longer',
-            'It is fine-tuned on many examples whose answer is in the prompt',
+            'Its context window is much longer, so the document gets more weight',
             'It samples at a lower temperature',
-            'It is calibrated and the tiny GPT is not',
+            'It is calibrated, so it knows when to trust the document',
+            'It was fine-tuned on examples whose answer is in the prompt',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'A model uses context where training made context predictive. Fine-tuning on question-plus-document examples teaches it to look up the answer, which retrieval-augmented generation relies on.',
     },
 ];
