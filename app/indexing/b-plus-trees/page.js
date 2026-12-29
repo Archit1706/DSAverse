@@ -22,22 +22,22 @@ const quizQuestions = [
         question: 'When a B+ tree leaf splits, what happens to the median key?',
         options: [
             'It moves up to the parent and leaves the leaves',
-            'It is copied up, and the original stays in the right leaf',
             'It is duplicated into both leaves',
             'It is written to the overflow area',
+            'It is copied up, and the original stays in the right leaf',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'A leaf split copies the key up as a separator while keeping it in the right leaf. It has to stay — if it moved, that record would vanish from the leaf level, and the leaf level is the only place records exist. Internal splits still move the median.',
     },
     {
         question: 'Why is "SELECT … WHERE id BETWEEN 100 AND 200" fast on a B+ tree?',
         options: [
-            'The separators let it skip straight to key 200',
+            'The separators let it jump straight to key 200 and scan back to 100',
+            'It finds the first leaf, then follows the leaf links sideways',
             'Range queries are cached separately from point queries',
-            'Find the first leaf, then follow the leaf links sideways — no climbing back up',
             'The tree re-sorts itself around the queried range',
         ],
-        correct: 2,
+        correct: 1,
         explanation: 'One descent locates the start of the range, then the linked leaves are read in order like an array. A plain B-tree would have to walk back up and down the tree between consecutive records, which is why B+ trees dominate database indexes.',
     },
 ];
