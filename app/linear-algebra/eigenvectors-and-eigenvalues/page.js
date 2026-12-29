@@ -225,25 +225,25 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'Av = 3v for some non-zero v. What does A do to v?',
-        options: ['Rotates it by 3 radians', 'Stretches it to 3 times its length, on the same line', 'Adds 3 to each component', 'Nothing'],
-        correct: 1,
+        options: ['Rotates it by 3 radians, keeping its length', 'Adds 3 to each of its components', 'Stretches it to 3 times its length', 'Nothing'],
+        correct: 2,
         explanation: 'That is exactly what an eigenvector with eigenvalue 3 means: A keeps v on its own line through the origin and only scales it, here by 3.',
     },
     {
         question: 'Why does a 90° rotation of the plane have no real eigenvectors?',
         options: [
-            'Because its determinant is 0',
-            'Because it has no inverse',
-            'Because it turns every non-zero vector off its own line',
+            'It turns every non-zero vector off its own line',
+            'Its determinant is 0, so every eigenvalue is 0 as well',
+            'It has no inverse, and eigenvectors need one',
             'Because it doubles every length',
         ],
-        correct: 2,
+        correct: 0,
         explanation: 'An eigenvector must stay on its own line. A quarter turn moves every direction to the perpendicular one, so none qualifies; λ² + 1 = 0 has no real roots.',
     },
     {
         question: 'A has eigenvalues 0.5 and −3. Repeated multiplication by A (power iteration) settles on the eigenvector for which?',
-        options: ['0.5', '3', 'Neither — it never settles', '−3'],
-        correct: 3,
+        options: ['0.5', '−3', '3', 'Neither — it never settles'],
+        correct: 1,
         explanation: 'Each round multiplies the −3 component by 3 in size and the 0.5 component by 0.5, so the −3 direction takes over. The estimate tends to −3 itself: the vector flips each round, but stays on the line.',
     },
 ];
