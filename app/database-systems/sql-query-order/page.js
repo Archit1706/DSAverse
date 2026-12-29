@@ -268,18 +268,18 @@ const quizQuestions = [
     {
         question: 'Why does WHERE COUNT(*) > 2 fail, while HAVING COUNT(*) > 2 works?',
         options: [
-            'COUNT is not allowed in WHERE for performance reasons',
             'WHERE runs before GROUP BY, so there are no groups to count yet',
+            'COUNT is not allowed in WHERE for performance reasons',
             'HAVING is just an alias for WHERE',
             'WHERE only accepts constants',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'WHERE filters individual rows before they are grouped. HAVING runs after GROUP BY, when each group exists and its aggregates can be computed.',
     },
     {
         question: 'Which clauses can use an alias defined in SELECT?',
-        options: ['WHERE and GROUP BY', 'ORDER BY (it runs after SELECT)', 'FROM', 'All of them'],
-        correct: 1,
+        options: ['WHERE and GROUP BY, which run before it', 'FROM', 'ORDER BY, which runs after it', 'All of them, in any order'],
+        correct: 2,
         explanation: 'Aliases are created when SELECT runs. Only ORDER BY (and, in some databases, LIMIT expressions) comes later. Some systems such as MySQL and PostgreSQL also accept aliases in GROUP BY as an extension.',
     },
     {
