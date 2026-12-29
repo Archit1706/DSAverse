@@ -384,8 +384,8 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'A max-pooling layer with 2×2 windows and stride 2 receives a [16, 14, 14] stack of feature maps. What comes out?',
-        options: ['[16, 14, 14]', '[16, 7, 7]', '[8, 7, 7]', '[4, 14, 14]'],
-        correct: 1,
+        options: ['[16, 14, 14]', '[8, 7, 7]', '[16, 7, 7]', '[4, 14, 14]'],
+        correct: 2,
         explanation: 'Pooling works on each channel separately, so the 16 channels stay. Each 14 × 14 map keeps one value per 2 × 2 window: 7 × 7.',
     },
     {
@@ -397,12 +397,12 @@ const quizQuestions = [
     {
         question: 'Shifting a digit by one pixel changed the second pooling layer’s output by about two-fifths on average. What does that show?',
         options: [
-            'Pooling makes a CNN fully shift-invariant',
-            'Pooling only tolerates shifts that keep each maximum inside its window; the maps still move with the digit',
-            'The network ignores where strokes are',
+            'Pooling makes a CNN fully shift-invariant, apart from rounding error',
+            'The network ignores where strokes are and only counts how many there are',
+            'Pooling absorbs only shifts that keep each maximum in its window',
             'Max pooling and average pooling give identical results',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'A 2 × 2 max pool returns the same value only while the largest response stays in the same window. Most of the time a shift moves responses across window borders, so the pooled maps change; the trained layers after them are what keep the prediction.',
     },
 ];
