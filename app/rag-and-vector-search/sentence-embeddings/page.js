@@ -274,23 +274,23 @@ const quizQuestions = [
     {
         question: 'Averaged GloVe scores two unrelated demo sentences about 0.74 on average, close to the 0.89 of matched pairs. What pulls them together?',
         options: [
-            'Both sentences have the same number of words',
-            'GloVe vectors are all unit length',
-            'Frequent words such as "the" and "a" appear in every sentence and dominate the average',
+            'Both sentences have the same number of words, so their averages line up',
+            'GloVe vectors all have unit length, so their averages must too',
             'Cosine similarity is always above 0.5 for English text',
+            'Frequent words such as "the" and "a" dominate every average',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'The words nearest an averaged sentence are generic ones like "one", "the" and "another". SIF weighting shrinks frequent words and helps, but cannot restore word order.',
     },
     {
         question: 'MiniLM vectors are stored at length 1. What does the dot product of two of them equal?',
         options: [
             'Their Euclidean distance',
-            'Their cosine similarity',
             'The number of words they share',
             'Always 1',
+            'Their cosine similarity',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'cos θ = a · b / (‖a‖ ‖b‖), and with ‖a‖ = ‖b‖ = 1 the denominator is 1. That is why vector databases often store normalised vectors and rank by dot product.',
     },
 ];
