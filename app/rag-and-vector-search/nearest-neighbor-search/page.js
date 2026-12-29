@@ -331,9 +331,9 @@ const quizQuestions = [
     {
         question: 'A top-k heap scans a million vectors for k = 10. What is each new vector compared with first?',
         options: [
-            'Every vector in the heap',
+            'Every vector in the heap, from the nearest one down',
             'The root: the farthest of the 10 best so far',
-            'The nearest vector found so far',
+            'The nearest vector that has been found so far in the scan',
             'The previous vector in the scan',
         ],
         correct: 1,
@@ -341,8 +341,8 @@ const quizQuestions = [
     },
     {
         question: 'An IVF index has nlist = 1,000 cells of about 1,000 vectors each. With nprobe = 10, roughly how many distances does one query compute?',
-        options: ['1,010', '10,000', '11,000', '1,000,000'],
-        correct: 2,
+        options: ['11,000', '1,010', '10,000', '1,000,000'],
+        correct: 0,
         explanation: '1,000 centroid distances to rank the cells, then 10 cells × 1,000 vectors = 10,000: about 11,000 in all, against a million for brute force.',
     },
     {
