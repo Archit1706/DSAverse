@@ -8,14 +8,14 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "Why does MCM fill the DP table diagonally?",
-        options: ["It's faster than row-by-row", "Subproblems of length l depend only on subproblems of length < l", "To avoid cache misses", "Diagonal cells are independent of each other"],
-        correct: 1,
+        options: ["Going row by row would visit some of the cells twice", "Diagonal order avoids cache misses in the table", "Longer chains depend only on shorter chains", "The cells of one diagonal depend on each other in order"],
+        correct: 2,
         explanation: "m[i][j] for a chain of length l = j-i+1 depends on m[i][k] and m[k+1][j], which are shorter chains. So we must fill shorter chains before longer ones — diagonally."
     },
     {
         question: "For matrix Ai (p[i-1] × p[i]) times Aj (p[j-1] × p[j]) split at k, what is the multiplication cost?",
-        options: ["p[i-1] × p[j]", "p[i-1] × p[k] × p[j]", "p[i] × p[k] × p[j]", "p[i-1] × p[k-1] × p[j]"],
-        correct: 1,
+        options: ["p[i-1] × p[j]", "p[i] × p[k] × p[j]", "p[i-1] × p[k-1] × p[j]", "p[i-1] × p[k] × p[j]"],
+        correct: 3,
         explanation: "Multiplying (Ai..Ak) which is p[i-1]×p[k] by (Ak+1..Aj) which is p[k]×p[j] costs p[i-1]×p[k]×p[j] scalar multiplications."
     },
     {
