@@ -8,20 +8,20 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What is the time complexity of naive recursive Fibonacci (no memoization)?",
-        options: ["O(n)", "O(n log n)", "O(2ⁿ)", "O(n²)"],
-        correct: 2,
+        options: ["O(n)", "O(2ⁿ)", "O(n log n)", "O(n²)"],
+        correct: 1,
         explanation: "Without memoization every call to fib(n) spawns two more calls — fib(n-1) and fib(n-2). The resulting recursion tree has ~2ⁿ nodes, giving O(2ⁿ) time."
     },
     {
         question: "What is the time complexity WITH memoization?",
-        options: ["O(2ⁿ)", "O(n log n)", "O(n)", "O(log n)"],
-        correct: 2,
+        options: ["O(2ⁿ)", "O(n)", "O(n log n)", "O(log n)"],
+        correct: 1,
         explanation: "With memoization each unique value fib(0)…fib(n) is computed exactly once and cached. Every subsequent lookup is O(1), giving O(n) total."
     },
     {
         question: "Which DP paradigm does memoization belong to?",
-        options: ["Bottom-up tabulation", "Top-down memoization", "Greedy approach", "Divide and conquer"],
-        correct: 1,
+        options: ["Bottom-up tabulation", "Greedy approach", "Divide and conquer", "Top-down memoization"],
+        correct: 3,
         explanation: "Memoization is top-down DP — we start at the original problem, recurse toward base cases, and cache results along the way."
     }
 ];
