@@ -14,16 +14,16 @@ const quizQuestions = [
         options: [
             "Move all disks to B, then move all to C",
             "Move 1 disk then repeat n times",
-            "Move n-1 disks A→B, move largest A→C, move n-1 disks B→C",
-            "Move disks one at a time in order from A to C"
+            "Move disks one at a time in order from A to C",
+            "Move n-1 disks A→B, move largest A→C, move n-1 disks B→C"
         ],
-        correct: 2,
+        correct: 3,
         explanation: "The elegant recursion: (1) move n-1 disks out of the way to auxiliary, (2) move the largest disk to destination, (3) move the n-1 disks from auxiliary to destination."
     },
     {
         question: "How many moves are needed to solve the n-disk Tower of Hanoi optimally?",
-        options: ["n moves", "n² moves", "2^n - 1 moves", "n! moves"],
-        correct: 2,
+        options: ["n moves", "n² moves", "n! moves", "2^n - 1 moves"],
+        correct: 3,
         explanation: "The minimum is always 2^n - 1. For 3 disks: 7 moves. For 4 disks: 15. For 64 disks: 18.4 quintillion — it would take 584 billion years at one move per second!"
     },
     {
