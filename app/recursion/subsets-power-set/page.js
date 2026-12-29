@@ -11,25 +11,25 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "How many subsets does a set of n elements have?",
-        options: ["n subsets", "n² subsets", "2^n subsets", "n! subsets"],
-        correct: 2,
+        options: ["n subsets", "2^n subsets", "n² subsets", "n! subsets"],
+        correct: 1,
         explanation: "Every element independently contributes a binary choice: include or exclude. With n independent binary choices, there are 2^n total subsets. For 3 elements: 2³ = 8 subsets."
     },
     {
         question: "In the binary decision tree, what does each level represent?",
         options: [
-            "A comparison between two elements",
             "An include/exclude decision for one element",
+            "A comparison between two elements",
             "A complete subset being built",
             "A backtrack step removing an element"
         ],
-        correct: 1,
+        correct: 0,
         explanation: "Each level in the binary decision tree corresponds to one element. At level k we decide whether to include or exclude the k-th element. The left branch = exclude, right branch = include."
     },
     {
         question: "What is the time complexity of generating all subsets?",
-        options: ["O(n log n)", "O(n²)", "O(2^n)", "O(n · 2^n)"],
-        correct: 3,
+        options: ["O(n · 2^n)", "O(n log n)", "O(n²)", "O(2^n)"],
+        correct: 0,
         explanation: "There are 2^n subsets, and we spend O(n) work per subset (copying it into the result). So the overall time complexity is O(n · 2^n). Generating each subset takes O(n) time."
     }
 ];
