@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Optimizers – SGD, Momentum, RMSProp and Adam Racing Down the Same Loss Surface',
+    title: 'Optimizers – SGD vs Momentum vs RMSProp vs Adam',
     description: 'Run SGD, momentum, RMSProp and Adam from the same start on a narrow ravine and watch every update: the zig-zag that caps SGD, the velocity that carries momentum past the floor, the per-coordinate step sizes of RMSProp and Adam, and what happens when the ravine is turned 45°.',
     keywords: ['optimizers', 'SGD', 'momentum', 'RMSProp', 'Adam', 'bias correction', 'learning rate', 'loss surface', 'gradient descent', 'neural networks'],
     openGraph: {
