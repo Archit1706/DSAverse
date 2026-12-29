@@ -177,18 +177,18 @@ const quizQuestions = [
     {
         question: 'Why is (uv)′ not simply u′·v′?',
         options: [
-            'It is — the product rule is just u′·v′',
-            'When both sides grow, the area gains two strips (v·Δu and u·Δv); u′·v′ is only the tiny corner, which vanishes',
-            'Because u and v must be equal',
-            'Because derivatives cannot be multiplied',
+            'It is: the product rule is just u′·v′, written in a longer way',
+            'u′·v′ works only where u and v have the same value',
+            'u′·v′ is only the tiny corner of the growing area',
+            'Two derivatives cannot be multiplied, because they are limits',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'The rectangle u × v grows by v·Δu + u·Δv + Δu·Δv. Divided by Δx, the strips become vu′ and uv′, while the corner Δu·Δv/Δx goes to 0 — it is the product of two small things.',
     },
     {
         question: 'For y = sin(x²), which expression is dy/dx?',
-        options: ['cos(x²)', 'cos(2x)', '2x·cos(x²)', '2x·cos x'],
-        correct: 2,
+        options: ['cos(x²)', '2x·cos(x²)', 'cos(2x)', '2x·cos x'],
+        correct: 1,
         explanation: 'The inner function x² stretches by g′ = 2x; the outer sine scales by its own slope, cos, evaluated where the inner function landed: cos(x²). Multiply: 2x·cos(x²).',
     },
 ];
