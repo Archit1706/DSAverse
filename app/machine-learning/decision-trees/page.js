@@ -423,27 +423,27 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'A leaf holds 6 blue and 2 orange points. What is its Gini impurity?',
-        options: ['0.375', '0.25', '0.5', '0.625'],
-        correct: 0,
+        options: ['0.25', '0.375', '0.5', '0.625'],
+        correct: 1,
         explanation: 'p = 6/8 = 0.75 and 2/8 = 0.25, so G = 1 − (0.75² + 0.25²) = 1 − 0.625 = 0.375.',
     },
     {
         question: 'With no depth limit, why does a tree reach 100% training accuracy (when no two identical points disagree)?',
         options: [
-            'Because Gini impurity is always 0',
-            'It keeps splitting until every leaf is pure, so each training point lands in a box of its own class',
+            'The Gini impurity is 0 at the root and stays 0 all the way down',
             'Because the root split is always perfect',
-            'Because it averages many trees',
+            'It keeps splitting until every leaf is pure',
+            'It averages many trees, so the errors cancel out',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'Splitting continues while any leaf is mixed. In the end every training point sits in a pure box — memorised, noise included, which is why depth is limited and chosen on validation data.',
     },
     {
         question: 'On XOR data, the first split x₁ ≤ 0 barely lowers the Gini impurity, yet it is the right first question. What does that show?',
         options: [
-            'Gini is the wrong measure for two classes',
-            'Greedy growth scores each split on its own and cannot see that a dull split makes the next one perfect',
-            'XOR cannot be learned by any tree',
+            'Gini is the wrong measure when there are only two classes to separate',
+            'Greedy growth cannot see that a dull split sets up a perfect one',
+            'XOR cannot be learned by any tree, however many splits it has',
             'The threshold should be the median',
         ],
         correct: 1,
