@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Conditional Probability Visualizer – Shrinking the Sample Space, P(A | B)',
+    title: 'Conditional Probability Visualizer – P(A | B)',
     description: 'Knowing B happened shrinks the sample space to B. See it on the two-dice grid, then drag the splits of an area model — P(B), P(A | B) and P(A | Bᶜ) — and watch P(A ∩ B), P(A) and P(B | A) update with live numbers.',
     keywords: ['conditional probability', 'P(A given B)', 'area model', 'law of total probability', 'multiplication rule', 'dice probability', 'probability visualization'],
     openGraph: {
