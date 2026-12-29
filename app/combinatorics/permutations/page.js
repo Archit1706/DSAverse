@@ -137,16 +137,16 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'Eight runners race for gold, silver and bronze. How many different podiums are possible?',
-        options: ['24', '512', '56', '336'],
-        correct: 3,
+        options: ['336', '24', '512', '56'],
+        correct: 0,
         explanation: '8 choices for gold, then 7 for silver, then 6 for bronze: 8 × 7 × 6 = 336 = 8! / 5!. 512 = 8³ would let one runner win two medals, and 56 = C(8, 3) ignores which medal is which.',
     },
     {
         question: 'Why is P(n, k) equal to n! / (n − k)!?',
         options: [
-            'n! counts all n items in order; dividing by (n − k)! cuts off the tail of factors for the slots you are not filling',
-            'Because each of the k slots is divided among the n items',
-            'Dividing by (n − k)! removes the repeated items',
+            'Dividing cancels the factors for the slots you are not filling',
+            'Each of the k slots is shared equally among the n items on offer',
+            'Dividing by (n − k)! removes the picks that repeat an item',
             'It is a definition, with no reason behind it',
         ],
         correct: 0,
@@ -154,8 +154,8 @@ const quizQuestions = [
     },
     {
         question: 'A 4-letter code uses the letters A to F, and letters may repeat. How many codes are there?',
-        options: ['360', '1296', '24', '15'],
-        correct: 1,
+        options: ['360', '24', '15', '1296'],
+        correct: 3,
         explanation: 'With repetition each of the 4 positions has all 6 letters: 6⁴ = 1296. Without repetition it would be 6 × 5 × 4 × 3 = 360.',
     },
 ];
