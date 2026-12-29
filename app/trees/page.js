@@ -2,8 +2,13 @@ import Link from 'next/link';
 import { ArrowLeft, TreePine, GitBranch, RotateCcw, Layers, Type } from 'lucide-react';
 
 export const metadata = {
-    title: 'Trees',
+    title: 'Tree Data Structures Visualizer – BST, AVL and Trie',
     description: 'Interactive visualizations for BST, AVL trees, binary tree traversals, segment trees, and tries.',
+    openGraph: {
+        title: 'Tree Data Structures Visualizer – DSAverse',
+        description: 'Interactive visualizations for BST, AVL trees, binary tree traversals, segment trees, and tries.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 const algorithms = [
