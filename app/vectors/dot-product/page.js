@@ -147,14 +147,14 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'Two non-zero vectors have a · b = 0. What does that tell you?',
-        options: ['They point the same way', 'One is longer than the other', 'They are perpendicular', 'They lie on the same line'],
-        correct: 2,
+        options: ['They are perpendicular', 'They point the same way', 'One is longer than the other', 'They lie on the same line'],
+        correct: 0,
         explanation: 'a · b = |a||b| cos θ, and with neither length 0 that forces cos θ = 0, so θ = 90°. Neither casts any shadow on the other.',
     },
     {
         question: 'a = (2, −1) and b = (1, 4). What is a · b?',
-        options: ['−2', '7', '9', '2'],
-        correct: 0,
+        options: ['7', '−2', '9', '2'],
+        correct: 1,
         explanation: '2 × 1 + (−1) × 4 = 2 − 4 = −2. Negative, so the angle between them is more than 90°. 7 comes from cross-multiplying, 2 × 4 + (−1) × 1.',
     },
     {
