@@ -11,24 +11,24 @@ const quizQuestions = [
     {
         question: "Why does n & (n−1) always clear the lowest set bit of n?",
         options: [
-            "Because subtracting 1 shifts every bit right by one position",
-            "Because n−1 flips all bits from the lowest set bit downward, so AND-ing with n zeroes out that bit and those below it",
-            "Because AND always sets bits to 0",
-            "Because n and n−1 share no bits in common",
+            "Subtracting 1 shifts every bit of n right by one position",
+            "n−1 flips the lowest set bit and everything below it, so AND clears that bit",
+            "AND always produces a 0 in the lowest position, whichever two numbers are combined",
+            "n and n−1 never have a set bit in common",
         ],
         correct: 1,
         explanation: "Subtracting 1 from n flips the lowest set bit to 0 and turns all lower 0-bits to 1. When you AND this with the original n, the lowest set bit becomes 0 and all the lower bits (now 1 in n−1) were already 0 in n — so they stay 0. Every higher bit is unchanged.",
     },
     {
         question: "How many iterations does Brian Kernighan's algorithm take for n = 12 (binary 1100)?",
-        options: ["4 (one per bit position)", "2 (one per set bit)", "3", "12"],
-        correct: 1,
+        options: ["4 (one per bit position)", "3", "12", "2 (one per set bit)"],
+        correct: 3,
         explanation: "12 in binary is 1100, which has exactly 2 set bits. Brian Kernighan's algorithm iterates once per set bit, not once per total bit width. For n=12: first iteration gives 12 & 11 = 8 (1000), second gives 8 & 7 = 0. Done in 2 steps.",
     },
     {
         question: "What is the worst-case time complexity of Brian Kernighan's algorithm for a 32-bit integer?",
-        options: ["O(1)", "O(32) = O(1) constant", "O(n) where n is the integer value", "O(log n)"],
-        correct: 1,
+        options: ["O(32) = O(1) constant", "O(1)", "O(n) where n is the integer value", "O(log n)"],
+        correct: 0,
         explanation: "A 32-bit integer can have at most 32 set bits. The algorithm runs in at most 32 iterations regardless of the value of n — it's bounded by the word size, not the magnitude of n. This is conventionally written O(1) or O(log n) where log n is the number of bits.",
     },
 ];
