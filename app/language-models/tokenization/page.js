@@ -319,23 +319,23 @@ const quizQuestions = [
     {
         question: 'A tokenizer trained mostly on English text is given the same sentence in Chinese. Why does it need far more tokens?',
         options: [
-            'Chinese sentences contain more words',
-            'The model refuses to merge characters from other languages',
-            'Each Chinese character is 3 UTF-8 bytes, and few merges were learned for them, so many stay as raw bytes',
+            'Chinese sentences contain more words, and every word needs its own token',
+            'The tokenizer refuses to merge characters from other languages',
             'Tokenizers always split non-English text into single letters',
+            'Few merges were learned for Chinese, so many bytes stay separate',
         ],
-        correct: 2,
-        explanation: 'Merges are learned from frequency. Pairs that never appear in the training text are never merged, so text in an under-represented language falls back to bytes: more tokens, more compute and more of the context window for the same meaning.',
+        correct: 3,
+        explanation: 'Merges are learned from frequency. Pairs that never appear in the training text are never merged, so text in an under-represented language falls back to bytes, and each Chinese character is 3 of them in UTF-8: more tokens, more compute and more of the context window for the same meaning.',
     },
     {
         question: 'Why do language models struggle to count the r’s in “strawberry”?',
         options: [
-            'They receive token ids such as “st”, “raw”, “berry” — not individual letters',
             'The word is too long for the context window',
             'They were never trained on fruit',
-            'Counting needs a calculator the model does not have',
+            'Counting needs a calculator, which the model does not have',
+            'They receive token ids, not individual letters',
         ],
-        correct: 0,
+        correct: 3,
         explanation: 'The model only ever sees token ids. Whether “strawberry” is one id or three, the letters inside a token are invisible unless the model has memorised how that token is spelled.',
     },
 ];
