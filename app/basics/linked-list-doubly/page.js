@@ -8,20 +8,20 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What is the time complexity of deleting a node when you already have a direct pointer to it in a doubly linked list?",
-        options: ["O(n) — must traverse to find predecessor", "O(1) — update prev.next and next.prev directly", "O(log n) — skip-list traversal", "O(n²) — nested pointer scan"],
-        correct: 1,
+        options: ["O(1) — update prev.next and next.prev directly", "O(n) — must traverse to find predecessor", "O(log n) — skip-list traversal", "O(n²) — nested pointer scan"],
+        correct: 0,
         explanation: "With a pointer to the node, both prev and next are directly accessible. Set prev.next = node.next and node.next.prev = node.prev — no traversal needed, O(1)."
     },
     {
         question: "How many pointer assignments are needed when inserting a node between two existing nodes?",
-        options: ["1", "2", "4", "6"],
-        correct: 2,
+        options: ["1", "2", "6", "4"],
+        correct: 3,
         explanation: "Inserting X between A and B: X.prev = A, X.next = B, A.next = X, B.prev = X — exactly 4 pointer assignments regardless of list size."
     },
     {
         question: "Which operation is O(1) in a doubly linked list but O(n) in a singly linked list (with head pointer only)?",
-        options: ["Search by value", "Insert at head", "Delete the tail node", "Forward traversal"],
-        correct: 2,
+        options: ["Search by value", "Insert at head", "Forward traversal", "Delete the tail node"],
+        correct: 3,
         explanation: "Singly LL needs to traverse to find the second-to-last node for tail deletion (O(n)). Doubly LL: tail.prev gives the predecessor directly — O(1)."
     }
 ];
