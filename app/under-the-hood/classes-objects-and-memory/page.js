@@ -183,12 +183,12 @@ const QUIZ = [
     {
         question: 'Where do an instance\'s methods physically live?',
         options: [
-            'Copied into each instance\'s __dict__',
-            'On the class object — one copy, shared by all instances',
+            'On the class object, shared by all instances',
+            "Copied into each instance's own __dict__",
             'In a global method table keyed by object id',
             'Inline in the machine code of each call site',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'Methods are defined once on the class object. Instances hold only their own data (__dict__) plus a __class__ pointer. p.move() is found by following that pointer to the class — which is why patching a method affects every instance instantly.',
     },
     {
@@ -196,18 +196,18 @@ const QUIZ = [
         options: [
             'The class attributes',
             'The base classes (MRO)',
-            'The instance\'s own __dict__',
             'A global variable named x',
+            'The instance\'s own __dict__',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'Attribute lookup checks the instance __dict__ first, so per-object data shadows class attributes. Only on a miss does it follow __class__ to the class and then up the base classes.',
     },
     {
         question: 'What is self, really?',
         options: [
-            'A special keyword the interpreter reserves',
-            'A copy of the class',
-            'Just the instance the method was looked up on, passed as the first argument',
+            'A special keyword that the interpreter reserves for classes',
+            'A copy of the class, made when the method is called',
+            'The instance, passed as the first argument',
             'A pointer to the method\'s bytecode',
         ],
         correct: 2,
