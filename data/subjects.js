@@ -64,12 +64,14 @@ export const SUBJECTS = [
         id: 'ai-ml',
         name: 'AI & Machine Learning',
         shortName: 'AI & ML',
-        tagline: 'From a fitted line to neural networks and transformers, with every number computed by a model running in your browser.',
+        tagline: 'From a fitted line to transformers, language models and vector search, with every number computed by a model running in your browser.',
         sections: [
             'machine-learning',
             'neural-networks',
             'deep-learning-architectures',
             'transformers',
+            'language-models',
+            'rag-and-vector-search',
         ],
     },
 ];
