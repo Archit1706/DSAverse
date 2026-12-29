@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Activation Functions – Sigmoid, Tanh, ReLU and GELU, Their Slopes, and Why a Network Needs Them',
+    title: 'Activation Functions – Sigmoid, Tanh, ReLU, GELU',
     description: 'Drag z along six activation functions and read their values and slopes, watch ReLU hinges bend a line into a curve, and train real networks with and without an activation to see two linear layers collapse into one line.',
     keywords: ['activation functions', 'sigmoid', 'tanh', 'ReLU', 'leaky ReLU', 'GELU', 'saturation', 'nonlinearity', 'vanishing gradient', 'neural networks'],
     openGraph: {
