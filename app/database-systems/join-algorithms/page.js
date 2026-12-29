@@ -193,23 +193,23 @@ const quizQuestions = [
     {
         question: 'When does sort-merge join beat hash join?',
         options: [
-            'When the inputs already arrive sorted on the join key, for example from an index',
-            'When the tables are tiny',
-            'When the join condition is a hash',
+            'When both tables are tiny enough to fit in a single page',
+            'When the inputs already arrive sorted on the join key',
+            'When the join key is already stored as a hash value',
             'Never',
         ],
-        correct: 0,
+        correct: 1,
         explanation: 'If both inputs are already sorted, the merge is a single linear pass with no hash table to build — and the output is sorted too, which a later ORDER BY or GROUP BY can use.',
     },
     {
         question: 'Why does hash join still compare keys after hashing them?',
         options: [
-            'To count the rows',
-            'Different keys can land in the same bucket (collisions)',
-            'Hash functions are random',
-            'It does not — hashing is enough',
+            'Different keys can land in the same bucket',
+            'To count how many rows match, for the query planner',
+            'Hash functions are random, so equal keys may differ',
+            'It does not: rows in the same bucket always match',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'A bucket narrows the candidates, but keys that collide share a bucket. Each candidate must still be checked for equality before it is output.',
     },
 ];
