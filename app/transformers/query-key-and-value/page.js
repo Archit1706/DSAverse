@@ -202,23 +202,23 @@ const quizQuestions = [
     {
         question: 'After softmax, what is the output of the lookup?',
         options: [
-            'The value of the highest-scoring key, exactly',
-            'The sum of all the values',
-            'A weighted average of all the values, with weights that are positive and add up to 1',
+            'A weighted average of all the values',
+            'The value of the highest-scoring key, exactly as stored',
+            'The plain sum of all the values, whatever their keys',
             'The query itself, rescaled',
         ],
-        correct: 2,
+        correct: 0,
         explanation: 'out = Σ wⱼ vⱼ with every wⱼ > 0 and Σ wⱼ = 1, so the output lies inside the shape the values make, pulled toward the values of the best-matching keys.',
     },
     {
         question: 'The query is made three times longer without turning it. What happens?',
         options: [
-            'A different key wins',
-            'The same key wins, and its weight moves closer to 1',
+            'A different key wins, because the order of the scores changes',
             'All weights become equal',
-            'Nothing — softmax ignores scale',
+            'The same key wins, with a weight closer to 1',
+            'Nothing: softmax ignores the scale of its inputs',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'Every score triples, so their order is unchanged but the gaps between them triple. Softmax turns larger gaps into sharper weights: the lookup heads toward a hard, one-key lookup.',
     },
 ];
