@@ -6,9 +6,13 @@ import {
 import AiPathRibbon from '@/components/ml/AiPathRibbon';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the suffix.
-    title: 'Machine Learning',
+    title: 'Machine Learning Algorithms Visualizer',
     description: 'Interactive machine learning: what learning is, linear and logistic regression, loss functions, overfitting, train/validation/test splits, k-nearest neighbours, decision trees, k-means, PCA and classification metrics — every number computed live.',
+    openGraph: {
+        title: 'Machine Learning Algorithms Visualizer – DSAverse',
+        description: 'Interactive machine learning: what learning is, linear and logistic regression, loss functions, overfitting, train/validation/test splits, k-nearest neighbours, decision trees, k-means, PCA and classification metrics — every number computed live.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* AI cards describe a page by its key formula and the page it builds on, in
