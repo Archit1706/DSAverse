@@ -348,21 +348,21 @@ const QUIZ = [
     {
         question: 'What does the TLB do, and why does it matter?',
         options: [
-            'It stores files on disk for swapping',
-            'It caches recent VPN→frame translations so most accesses skip the page table (≈1 cycle)',
-            'It splits the virtual address into VPN and offset',
+            'It stores pages on disk when memory is full, so programs can keep running',
+            'It splits each virtual address into a page number and an offset',
             'It assigns each process its own address space',
+            'It caches recent translations, so most accesses skip the page table',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'The Translation Lookaside Buffer is a small, very fast hardware cache of recent page translations. On a hit (the common case, thanks to locality) it resolves a VPN to a frame in about one cycle, avoiding a slow page-table walk in RAM.',
     },
     {
         question: 'A page-table entry is marked "not present" when the CPU accesses it. What happens?',
         options: [
-            'The program crashes immediately',
-            'The offset is used directly as the physical address',
-            'A page fault traps into the OS, which loads the page from disk into a free frame and retries the instruction',
-            'The TLB is flushed and the access is skipped',
+            'The program crashes immediately with a segmentation fault',
+            'The offset is used on its own as the physical address',
+            'The OS loads the page and retries the instruction',
+            'The TLB is flushed, and the access is skipped this time',
         ],
         correct: 2,
         explanation: 'A not-present entry triggers a page fault — a trap into the OS. The handler brings the page in from disk (swap) into a physical frame, updates the page table to present, and re-runs the faulting instruction. This is demand paging.',
@@ -370,9 +370,9 @@ const QUIZ = [
     {
         question: 'How does paging give two processes the same virtual address without conflict?',
         options: [
-            'Each process runs on a different CPU core',
-            'Virtual addresses are randomized per process',
-            'Each process has its own page table, so identical VPNs map to different physical frames',
+            'Each process runs on its own CPU core, with its own memory',
+            'Virtual addresses are randomized, so they are never really equal',
+            'Each process has its own page table',
             'The offset bits differ between processes',
         ],
         correct: 2,
