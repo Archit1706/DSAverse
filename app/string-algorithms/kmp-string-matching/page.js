@@ -8,8 +8,8 @@ const quizQuestions = [
     {
         question: "What does the failure function (LPS array) store at position i?",
         options: [
-            "The index where the next mismatch occurs",
-            "The length of the longest proper prefix of pattern[0..i] that is also a suffix",
+            "The index in the pattern at which the next mismatch will occur",
+            "The length of the longest proper prefix that is also a suffix",
             "The number of characters matched so far",
             "The position in the text where the pattern was last found",
         ],
@@ -19,23 +19,23 @@ const quizQuestions = [
     {
         question: "When a mismatch occurs at pattern[j] during matching, what does KMP do next?",
         options: [
-            "Increments the text pointer i and restarts j at 0",
-            "Decrements i by j positions and sets j = 0",
-            "Sets j = LPS[j−1] without moving i (or sets j=0 and increments i if j was already 0)",
+            "Moves the text pointer i forward by one and restarts j at 0",
+            "Moves i back by j positions and restarts j at 0",
             "Shifts the pattern by one position regardless of LPS",
+            "Falls back to j = LPS[j−1] and keeps i in place",
         ],
-        correct: 2,
+        correct: 3,
         explanation: "On a mismatch, KMP never goes backwards in the text. If j > 0, it sets j = LPS[j−1], effectively sliding the pattern to the right so the already-matched prefix lines up. Only if j = 0 does it increment i. This guarantees O(n+m) total work.",
     },
     {
         question: "Why is KMP O(n + m) instead of O(n × m)?",
         options: [
-            "It uses hashing to skip comparisons",
-            "The text pointer i never moves backward, so each character is compared at most twice (once in LPS build, once in matching)",
-            "It divides the text into blocks of size m",
+            "The text pointer i never moves backward",
+            "It uses hashing to skip most of the comparisons in the text",
+            "It divides the text into blocks of size m and checks one per block",
             "It only compares characters when the first characters match",
         ],
-        correct: 1,
+        correct: 0,
         explanation: "The key insight is that i only moves forward. Even though j can jump backward (via LPS), i never does. This bounds the total number of comparisons: O(m) for the LPS build and O(n) for the matching scan — giving O(n + m) overall.",
     },
 ];
