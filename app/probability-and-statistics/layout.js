@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-    title: { template: '%s – Probability and Statistics | DSAverse', default: 'Probability and Statistics | DSAverse' },
+    title: { template: '%s | DSAverse', default: 'Probability and Statistics | DSAverse' },
     description: 'Interactive probability and statistics: sample spaces on a dice grid, conditional probability as a shrinking space, Bayes\' theorem with 1,000 people, expectation as a balance point, a Galton board, the normal curve, the law of large numbers, the central limit theorem and the birthday paradox.',
     keywords: ['probability', 'statistics', 'conditional probability', 'bayes theorem', 'expected value', 'binomial distribution', 'galton board', 'normal distribution', 'law of large numbers', 'central limit theorem', 'birthday paradox', 'probability visualization'],
     openGraph: {
