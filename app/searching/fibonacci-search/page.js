@@ -12,34 +12,34 @@ const quizQuestions = [
     {
         question: "What is the key advantage of Fibonacci search over binary search in terms of operations used?",
         options: [
-            "It finds the target in fewer comparisons",
-            "It uses addition/subtraction instead of division to compute the probe index",
-            "It works on unsorted arrays",
+            "It needs fewer comparisons to find the target, on every input",
+            "It works on unsorted arrays, since it never compares neighbours",
+            "It finds the probe index without any division",
             "It uses less memory"
         ],
-        correct: 1,
+        correct: 2,
         explanation: "Fibonacci search computes the probe index using offset + fibM2 (addition only). Binary search uses (left+right)//2 (division). On older hardware without a hardware divider, avoiding division gave a real performance benefit."
     },
     {
         question: "What is the time complexity of Fibonacci search?",
         options: [
             "O(1)",
-            "O(log n)",
             "O(sqrt(n))",
-            "O(n)"
+            "O(n)",
+            "O(log n)"
         ],
-        correct: 1,
+        correct: 3,
         explanation: "Fibonacci search is O(log n) — the Fibonacci numbers grow exponentially, so the algorithm eliminates a constant fraction of the remaining search space each step, just like binary search."
     },
     {
         question: "After each comparison in Fibonacci search, the eliminated portion is approximately what fraction of the remaining space?",
         options: [
-            "1/2",
-            "1/3",
-            "1/phi^2 approx 38% or 62%",
-            "1/4"
+            "Exactly 50%, as in binary search",
+            "Either about 38% or about 62%",
+            "About 33%, a third of the space",
+            "About 25%, a quarter of the space"
         ],
-        correct: 2,
+        correct: 1,
         explanation: "Because fibM2/fibM = 1/phi^2 = 0.382 and fibM1/fibM = 1/phi = 0.618, Fibonacci search eliminates roughly 38% or 62% of the remaining range per step (depending on comparison result), compared to binary search's exact 50%."
     }
 ];
