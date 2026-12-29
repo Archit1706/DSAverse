@@ -32,20 +32,20 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: "What makes Insertion Sort 'adaptive'?",
-        options: ["It changes its algorithm based on input size", "It performs fewer operations when input is nearly sorted", "It adapts to available memory", "It chooses different pivots"],
+        options: ["It switches to another algorithm when the input is large", "It does less work when the input is nearly sorted", "It uses more memory when more of it is available", "It chooses different pivots"],
         correct: 1,
         explanation: "Insertion Sort is adaptive because it detects when elements are already in order. For a nearly-sorted array it runs close to O(n), making it one of the fastest algorithms for that case."
     },
     {
         question: "What is Insertion Sort's best case time complexity?",
-        options: ["O(n²)", "O(n log n)", "O(n)", "O(1)"],
-        correct: 2,
+        options: ["O(n²)", "O(n log n)", "O(1)", "O(n)"],
+        correct: 3,
         explanation: "When the array is already sorted, each element only requires one comparison to confirm it's in the right place. This results in O(n) — linear time."
     },
     {
         question: "Which real-world sorting scenario is most similar to Insertion Sort?",
-        options: ["Organizing files by date", "Sorting playing cards in your hand", "Counting distinct items", "Finding the median"],
-        correct: 1,
+        options: ["Sorting playing cards in your hand", "Dealing cards into piles by suit", "Counting distinct items", "Repeatedly picking out the lowest card"],
+        correct: 0,
         explanation: "Insertion Sort mimics how humans naturally sort playing cards: you pick up each card and insert it into the correct position among the already-sorted cards in your hand."
     }
 ];
