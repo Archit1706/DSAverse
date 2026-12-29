@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Classification Metrics – Confusion Matrix, Precision, Recall, ROC and the Accuracy Trap',
+    title: 'Confusion Matrix, Precision, Recall and ROC Explained',
     description: 'Slide a threshold over a real logistic regression\'s scores and watch the confusion matrix, precision, recall, F1 and the ROC and precision–recall curves move together — then see a 95%-accurate test that finds nobody.',
     keywords: ['classification metrics', 'confusion matrix', 'precision', 'recall', 'F1 score', 'ROC curve', 'AUC', 'precision-recall curve', 'class imbalance', 'machine learning'],
     openGraph: {
