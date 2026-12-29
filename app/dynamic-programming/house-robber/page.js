@@ -8,14 +8,14 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What is the key constraint in the House Robber problem?",
-        options: ["Can only rob every third house", "Cannot rob two adjacent houses", "Must rob at least one house", "Can only rob houses worth more than 5"],
-        correct: 1,
+        options: ["Can only rob every third house", "Must rob at least one house", "Cannot rob two adjacent houses", "Can only rob houses worth more than 5"],
+        correct: 2,
         explanation: "The robber cannot rob two directly adjacent houses — the alarm would trigger. This forces a skip-at-least-one between any two robbed houses."
     },
     {
         question: "What is the recurrence relation for House Robber?",
-        options: ["dp[i] = dp[i-1] + dp[i-2]", "dp[i] = max(nums[i] + dp[i-2], dp[i-1])", "dp[i] = nums[i] + dp[i-1]", "dp[i] = max(dp[i-1], dp[i-2])"],
-        correct: 1,
+        options: ["dp[i] = max(nums[i] + dp[i-2], dp[i-1])", "dp[i] = max(nums[i] + dp[i-1], dp[i-2])", "dp[i] = nums[i] + dp[i-1]", "dp[i] = max(nums[i], dp[i-1] + dp[i-2])"],
+        correct: 0,
         explanation: "At each house you either rob it (value + best solution 2 houses back) or skip it (best solution from 1 house back). dp[i] = max(nums[i] + dp[i-2], dp[i-1])."
     },
     {
