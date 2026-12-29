@@ -9,21 +9,21 @@ import { usePredict, PredictToggle, PredictPrompt } from '@/components/PredictSt
 const quizQuestions = [
     {
         question: 'Two threads each run counter++ once on a shared counter that starts at 0, with no lock. What can the final value be?',
-        options: ['Always 2', '1 or 2', '0, 1 or 2', 'Anything from 0 to 2, plus garbage'],
-        correct: 1,
+        options: ['Always 2', '0, 1 or 2', '1 or 2', 'Anything from 0 to 2, plus garbage'],
+        correct: 2,
         explanation: 'Each increment is load, add, store. If one thread loads before the other stores, both write the same value and one increment is lost, giving 1. Of the 20 possible interleavings, only the 2 that run one thread entirely before the other give 2.',
     },
     {
         question: 'Now each thread runs counter++ 100 times, still with no lock. What is the smallest final value that is possible?',
-        options: ['100', '101', '2', '1'],
-        correct: 2,
+        options: ['2', '100', '101', '1'],
+        correct: 0,
         explanation: 'Surprisingly, 2. T1 loads 0 and stalls; T2 does 99 increments; T1 stores 1, wiping them out; T2 loads 1 and stalls; T1 finishes its other 99; T2 stores 2. Unsynchronised code is not "slightly off" — it can be arbitrarily wrong.',
     },
     {
         question: 'What does wrapping counter++ in lock() / unlock() actually guarantee?',
         options: [
-            'T1 always runs before T2',
-            'The load, add and store of one thread never interleave with another thread\'s',
+            'The first thread to start always finishes before the second one',
+            "The two threads' updates never interleave",
             'The threads run in parallel on different cores',
             'counter is cached in a register for speed',
         ],
