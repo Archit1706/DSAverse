@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Binomial Distribution Visualizer – A Galton Board That Fills Into C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ',
+    title: 'Binomial Distribution Visualizer – Galton Board',
     description: 'Drop balls through a Galton board: at every peg a ball goes right with probability p, and the bin it lands in counts its rights. Watch a seeded simulation fill into the binomial histogram, tilt the board with p, change the number of rows, and click a bin to see C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ with live numbers.',
     keywords: ['binomial distribution', 'galton board', 'bean machine', 'binomial probability', 'n choose k', 'bernoulli trials', 'probability distribution', 'statistics'],
     openGraph: {
