@@ -153,24 +153,24 @@ const quizQuestions = [
     {
         question: 'Gradient descent updates a parameter with w ← w − η·∂L/∂w. Why the minus sign?',
         options: [
-            'The gradient points uphill, so stepping against it lowers the loss',
-            'It keeps η positive',
-            'It makes the steps smaller over time',
+            'It keeps the learning rate positive during training',
+            'The gradient points uphill, and we want to go down',
+            'It makes each step smaller than the one before it',
             'Without it the loss would be negative',
         ],
-        correct: 0,
+        correct: 1,
         explanation: 'The gradient is the direction of steepest increase. To decrease the loss, step the opposite way: −∇L.',
     },
     {
         question: 'On loss = 0.4y², what does one step with learning rate η do to y?',
-        options: ['y ← y − 0.4η', 'y ← y(1 − 0.8η)', 'y ← y(1 + 0.8η)', 'y ← 0.8ηy'],
-        correct: 1,
+        options: ['y ← y(1 − 0.8η)', 'y ← y − 0.4η', 'y ← y(1 + 0.8η)', 'y ← 0.8ηy'],
+        correct: 0,
         explanation: 'dL/dy = 0.8y, so y ← y − η·0.8y = y(1 − 0.8η). The step converges while |1 − 0.8η| < 1, i.e. 0 < η < 2.5, and oscillates in sign once η > 1.25.',
     },
     {
         question: 'Training loss starts rising and soon becomes enormous. What is the most likely fix?',
-        options: ['Increase the learning rate', 'Decrease the learning rate', 'Train for more steps', 'Start from a different random seed'],
-        correct: 1,
+        options: ['Decrease the learning rate', 'Increase the learning rate', 'Train for more steps', 'Start from a different random seed'],
+        correct: 0,
         explanation: 'Exploding loss is the signature of η above the stability limit 2/λmax: each step overshoots the valley by more than the last. A smaller learning rate brings every factor |1 − λη| back below 1.',
     },
 ];
