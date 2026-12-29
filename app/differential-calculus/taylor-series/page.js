@@ -163,25 +163,25 @@ function texFree(fn, N) {
 const quizQuestions = [
     {
         question: 'Which polynomial is the Taylor polynomial of eˣ about 0 up to x³?',
-        options: ['1 + x + x² + x³', '1 + x + x²/2 + x³/6', 'x + x²/2 + x³/3', '1 − x + x²/2 − x³/6'],
-        correct: 1,
+        options: ['1 + x + x² + x³', 'x + x²/2 + x³/3', '1 + x + x²/2 + x³/6', '1 − x + x²/2 − x³/6'],
+        correct: 2,
         explanation: 'Every derivative of eˣ is eˣ, which is 1 at x = 0, so the xⁿ coefficient is 1/n!: 1 + x + x²/2! + x³/3! = 1 + x + x²/2 + x³/6.',
     },
     {
         question: 'Why does the Taylor series of sin x have no x², x⁴, … terms?',
         options: [
-            'Because sin x is odd: sin(−x) = −sin x, so only odd powers can appear',
-            'Because those terms are too small to matter',
-            'Because the series is cut off early',
+            'Those terms are there, but they are too small to matter',
+            'The series is cut off before those terms are reached',
             'Because sin x has no second derivative',
+            'sin x is an odd function, so only odd powers can appear',
         ],
-        correct: 0,
+        correct: 3,
         explanation: 'The even derivatives of sin x at 0 are ±sin 0 = 0, so their coefficients vanish. That matches sin being an odd function: a sum of odd powers is odd too.',
     },
     {
         question: 'The series x − x²/2 + x³/3 − … for ln(1 + x) is summed at x = 2. What happens as more terms are added?',
-        options: ['It converges to ln 3', 'It converges, but slowly', 'The partial sums swing more and more wildly — it diverges', 'It converges to 0'],
-        correct: 2,
+        options: ['It converges to ln 3, as the formula suggests', 'The partial sums swing wider: it diverges', 'It converges, but far more slowly than at x = 1', 'It converges to 0, because the terms alternate'],
+        correct: 1,
         explanation: 'The terms are ±2ⁿ/n, which grow without bound, so the partial sums cannot settle. The radius of convergence is 1: the series only represents ln(1 + x) for −1 < x ≤ 1.',
     },
 ];
