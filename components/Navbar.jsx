@@ -10,7 +10,7 @@ import {
     Cpu, Type, GitMerge, TreePine, Scissors, Share2, Monitor, Table,
     MonitorCog, Network, DatabaseZap,
     Combine, Dice5, MoveUpRight, Grid3x3, TrendingUp, ChartArea,
-    BrainCircuit, Focus,
+    BrainCircuit, Focus, MessageSquareText, FileSearch,
 } from 'lucide-react';
 import Link from 'next/link';
 import CommandPalette from './CommandPalette';
@@ -75,6 +75,8 @@ const CAT_META = {
     'Neural Networks':                    { icon: <Network       className="w-3.5 h-3.5" />, grad: 'from-orange-500  to-red-600'      },
     'Deep Learning Architectures':        { icon: <Layers        className="w-3.5 h-3.5" />, grad: 'from-yellow-500  to-amber-600'    },
     'Transformers':                       { icon: <Focus         className="w-3.5 h-3.5" />, grad: 'from-indigo-500  to-violet-600'   },
+    'Language Models':                    { icon: <MessageSquareText className="w-3.5 h-3.5" />, grad: 'from-cyan-500 to-sky-600'     },
+    'RAG and Vector Search':              { icon: <FileSearch    className="w-3.5 h-3.5" />, grad: 'from-pink-500    to-fuchsia-600'  },
 };
 
 /* ── Animated brand name ─────────────────────────────── */
@@ -195,7 +197,7 @@ const PAGES_EXIST = new Set([
     'Combinatorics', 'Probability and Statistics', 'Vectors',
     'Linear Algebra', 'Differential Calculus', 'Integral Calculus',
     'Machine Learning', 'Neural Networks', 'Deep Learning Architectures',
-    'Transformers',
+    'Transformers', 'Language Models', 'RAG and Vector Search',
 ]);
 const VALID_CATS = algorithmCategories.filter(c => PAGES_EXIST.has(c.name));
 
@@ -214,6 +216,7 @@ const SLUG_OVERRIDES = {
     'What Is Machine Learning?': 'what-is-machine-learning',
     'Train, Validation and Test': 'train-validation-and-test',
     'Query, Key and Value': 'query-key-and-value',
+    'Logits, Softmax and Temperature': 'logits-softmax-and-temperature',
 };
 
 const toSlug = (name) => SLUG_OVERRIDES[name] ?? name.toLowerCase().replace(/['’]/g, '').replace(/[:\s]+/g, '-').replace(/[()]/g, '');
