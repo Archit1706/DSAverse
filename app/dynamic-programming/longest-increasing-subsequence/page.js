@@ -8,20 +8,20 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What is the initial value of dp[i] in the LIS algorithm?",
-        options: ["0", "1", "arr[i]", "∞"],
-        correct: 1,
+        options: ["1", "0", "arr[i]", "∞"],
+        correct: 0,
         explanation: "Every element is a valid LIS of length 1 by itself (just that element), so dp[i] starts at 1."
     },
     {
         question: "When do we update dp[i] using dp[j] (where j < i)?",
-        options: ["Always", "When arr[j] > arr[i]", "When arr[j] < arr[i] and dp[j]+1 > dp[i]", "When arr[j] == arr[i]"],
-        correct: 2,
+        options: ["When arr[j] < arr[i] and dp[j]+1 > dp[i]", "When arr[j] > arr[i] and dp[j]+1 > dp[i]", "When arr[j] > arr[i]", "When arr[j] < arr[i] and dp[j]+1 < dp[i]"],
+        correct: 0,
         explanation: "We extend the LIS ending at j by appending arr[i] only when arr[j] < arr[i] (strictly increasing) and doing so gives a longer subsequence than what we have."
     },
     {
         question: "What is the time complexity of the O(n²) LIS DP approach?",
-        options: ["O(n)", "O(n log n)", "O(n²)", "O(2ⁿ)"],
-        correct: 2,
+        options: ["O(n)", "O(n log n)", "O(2ⁿ)", "O(n²)"],
+        correct: 3,
         explanation: "The nested loop (for each i, compare with all j < i) runs in O(n²). An O(n log n) solution exists using patience sorting with binary search."
     }
 ];
