@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Sample Spaces and Events Visualizer – Dice Grids, Coin Trees, Unions and Complements',
+    title: 'Sample Spaces and Events Visualizer – Dice and Coins',
     description: 'All 36 outcomes of two dice on one grid and the 8 paths of three coins. Highlight events as sets of outcomes, take unions, intersections and complements, click outcomes to build your own event, and see P(A ∪ B) = P(A) + P(B) − P(A ∩ B) with live counts.',
     keywords: ['sample space', 'events', 'probability', 'two dice', 'coin flips', 'union', 'intersection', 'complement', 'equally likely outcomes', 'probability basics'],
     openGraph: {
