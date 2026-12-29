@@ -155,19 +155,19 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'Project b onto a line to get p, then project p onto the same line. What do you get?',
-        options: ['The zero vector', 'A vector twice as long as p', 'b again', 'p itself'],
-        correct: 3,
+        options: ['p itself', 'The zero vector', 'A vector twice as long as p', 'b again'],
+        correct: 0,
         explanation: 'p already lies on the line, so the closest point on the line to p is p. Projections are idempotent: doing one twice is the same as doing it once.',
     },
     {
         question: 'a = (2, 0) and b = (3, 4). Where does b\'s projection onto the line through a land?',
-        options: ['(3, 0)', '(6, 0)', '(0, 4)', '(1.5, 0)'],
-        correct: 0,
+        options: ['(6, 0)', '(3, 0)', '(0, 4)', '(1.5, 0)'],
+        correct: 1,
         explanation: 'a · b = 6 and a · a = 4, so p = (6 / 4)(2, 0) = (3, 0). Projecting onto the x-axis just keeps the x-component. (6, 0) forgets to divide by a · a.',
     },
     {
         question: 'After projecting b onto a line or a plane, how does the leftover b − p sit relative to that line or plane?',
-        options: ['Parallel to it', 'Perpendicular to it', 'At 45° to it', 'It depends on b'],
+        options: ['Parallel to it', 'Perpendicular to it', 'At exactly 45° to it', 'It depends on the length of b'],
         correct: 1,
         explanation: 'The projection is the closest point, and the shortest way from a point to a line or plane meets it at a right angle. So b − p is always perpendicular.',
     },
