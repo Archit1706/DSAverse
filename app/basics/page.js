@@ -16,6 +16,17 @@ import Link from 'next/link';
 export default function BasicsPage() {
     const basicDataStructures = [
         {
+            name: "Big-O Notation",
+            slug: "big-o-notation",
+            description: "Double n and watch six real algorithms respond, from O(1) to O(2ⁿ).",
+            timeComplexity: "O(1) to O(2ⁿ)",
+            spaceComplexity: "Same notation",
+            difficulty: "Beginner",
+            icon: <Clock className="h-7 w-7" />,
+            applications: ["Choosing algorithms", "Interviews", "Scaling estimates"],
+            tag: "Analysis"
+        },
+        {
             name: "Stack: Array",
             slug: "stack-array",
             description: "LIFO with fixed-size array. Push, pop, and peek in O(1).",
@@ -113,6 +124,17 @@ export default function BasicsPage() {
             icon: <List className="h-7 w-7" />,
             applications: ["Linux kernel", "LRU cache", "Text editors"],
             tag: "Linked List"
+        },
+        {
+            name: "LRU Cache",
+            slug: "lru-cache",
+            description: "A hash map plus a doubly linked list: get and put in O(1), dropping whatever went unused longest.",
+            timeComplexity: "O(1)",
+            spaceComplexity: "O(capacity)",
+            difficulty: "Intermediate",
+            icon: <Zap className="h-7 w-7" />,
+            applications: ["Browser cache", "Page replacement", "Key-value stores"],
+            tag: "Hash Map + List"
         }
     ];
 
