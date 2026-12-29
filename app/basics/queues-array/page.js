@@ -8,8 +8,8 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What does FIFO stand for?",
-        options: ["First In First Out", "Fast Input Forwarding Order", "Fixed Index For Output", "First Index From Overflow"],
-        correct: 0,
+        options: ["Fast Input Forwarding Order", "Fixed Index For Output", "First Index From Overflow", "First In First Out"],
+        correct: 3,
         explanation: "FIFO = First In, First Out. Like a real queue — the first person to join is the first to leave."
     },
     {
@@ -20,8 +20,8 @@ const quizQuestions = [
     },
     {
         question: "Why is a circular array preferred for implementing a queue?",
-        options: ["It uses less memory overall", "It avoids shifting elements, giving O(1) dequeue", "It allows random access", "It prevents stack overflow"],
-        correct: 1,
+        options: ["Dequeue is O(1), with no elements to shift", "It needs less memory to store the same number of elements", "It lets any element be removed from the middle in O(1)", "It can never overflow, however many items are added"],
+        correct: 0,
         explanation: "A circular array wraps around — the front pointer moves forward instead of shifting all elements, making dequeue O(1)."
     }
 ];
