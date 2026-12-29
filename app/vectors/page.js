@@ -2,9 +2,13 @@ import Link from 'next/link';
 import { ArrowLeft, MoveUpRight, Plus, Sigma, Axis3d, Crosshair, Diamond, Waypoints, Construction } from 'lucide-react';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the suffix.
-    title: 'Vectors',
+    title: 'Vectors Visualizer – Dot Product, Cross Product and 3D',
     description: 'Interactive vectors: coordinates, addition and scaling, dot and cross products, projections, norms, and lines and planes in 3D — every arrow draggable, every formula live.',
+    openGraph: {
+        title: 'Vectors Visualizer – DSAverse',
+        description: 'Interactive vectors: coordinates, addition and scaling, dot and cross products, projections, norms, and lines and planes in 3D — every arrow draggable, every formula live.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* Math cards describe a page by its key formula and the page it builds on,
