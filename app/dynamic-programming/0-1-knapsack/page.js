@@ -8,20 +8,20 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What constraint makes this the '0/1' knapsack (not 'unbounded')?",
-        options: ["Item values are 0 or 1", "Each item can be taken at most once", "Weight must be an integer", "Items are sorted by value"],
-        correct: 1,
+        options: ["Every item has a value of either 0 or 1", "Every weight must be a whole number, not a fraction", "Items must be sorted by value before they are packed", "Each item can be taken at most once"],
+        correct: 3,
         explanation: "In 0/1 Knapsack each item is either included (1) or excluded (0) — at most once. Unbounded Knapsack allows multiple copies of the same item."
     },
     {
         question: "When item weight ≤ capacity w, how is dp[i][w] computed?",
-        options: ["dp[i-1][w]", "values[i] + dp[i-1][w]", "max(values[i] + dp[i-1][w-weight[i]], dp[i-1][w])", "dp[i-1][w-weight[i]] + 1"],
+        options: ["dp[i-1][w] + dp[i-1][w-weight[i]]", "max(values[i] + dp[i-1][w], dp[i-1][w-weight[i]])", "max(values[i] + dp[i-1][w-weight[i]], dp[i-1][w])", "min(values[i] + dp[i-1][w-weight[i]], dp[i-1][w])"],
         correct: 2,
         explanation: "We take the maximum of: (a) including item i — its value plus the best solution for the remaining capacity, or (b) excluding item i — the best solution without it."
     },
     {
         question: "How can knapsack space complexity be reduced from O(n×W) to O(W)?",
-        options: ["Use binary search", "Process a single row, filling weights right-to-left", "Use a hash map instead of a 2D array", "Sort items by weight first"],
-        correct: 1,
+        options: ["Store only every second row and rebuild the others when needed", "Keep one row and fill it left to right", "Sort items by weight first", "Keep one row and fill it right to left"],
+        correct: 3,
         explanation: "Using a single 1D dp array and filling it right-to-left ensures each item is counted at most once — the correct 0/1 behaviour with O(W) space."
     }
 ];
