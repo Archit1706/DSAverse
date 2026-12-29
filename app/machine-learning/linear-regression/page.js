@@ -255,29 +255,29 @@ const quizQuestions = [
     {
         question: 'Why does gradient descent on linear regression’s mean squared error always reach the same line, wherever it starts?',
         options: [
-            'Because it is always started at w = 0, b = 0',
-            'Because the loss is a quadratic in w and b — a bowl with a single lowest point',
-            'Because the data has no noise',
-            'Because the learning rate shrinks automatically',
+            'It is always started at w = 0, b = 0, so the path is the same',
+            'The loss is a bowl with a single lowest point',
+            'The data has no noise, so there is only one possible line',
+            'The learning rate shrinks automatically as it nears the line',
         ],
         correct: 1,
         explanation: 'Expanding the squares gives a quadratic in (w, b) with positive curvature, so there is one minimum and no other valleys to get stuck in. (With a step size past 2/λ it would not converge at all — but it would not converge somewhere else either.)',
     },
     {
         question: 'For a line fit, X has one row (xᵢ, 1) per point. With 1,000 points, what shape is XᵀX?',
-        options: ['[1000, 1000]', '[1000, 2]', '[2, 2]', '[2, 1000]'],
-        correct: 2,
+        options: ['[2, 2]', '[1000, 1000]', '[1000, 2]', '[2, 1000]'],
+        correct: 0,
         explanation: 'Xᵀ is [2, 1000] and X is [1000, 2], so XᵀX is [2, 2] — Σx², Σx, Σx and n. The normal equations are a 2 × 2 system however many points there are.',
     },
     {
         question: 'Every point has exactly the same x. What happens to the normal equations?',
         options: [
-            'Nothing — they still give one best line',
             'XᵀX becomes singular (determinant 0): infinitely many lines tie for best',
+            'Nothing — they still give one best line',
             'The best line becomes vertical',
             'Gradient descent stops working but the formula still works',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'With every x equal, Σx²·n = (Σx)², so det(XᵀX) = 0. Any line through (x, mean of y) fits equally well — the bowl becomes a trough with a flat valley floor. Gradient descent still slides down to some line on that floor.',
     },
 ];
