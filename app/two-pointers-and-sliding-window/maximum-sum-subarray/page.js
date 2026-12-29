@@ -8,23 +8,23 @@ const quizQuestions = [
     {
         question: "Why is the sliding window approach O(n) instead of O(n*k)?",
         options: [
-            "Because we use a hash map to cache sums",
-            "Because we only compute the first window's sum directly; every subsequent sum reuses the previous one by removing one element and adding one",
-            "Because the array is sorted so we can skip elements",
+            "A hash map stores the sum of every window that has been seen",
+            "The array is sorted, so most of the elements can be skipped",
             "Because we only look at elements at even indices",
+            "Each new sum reuses the previous one",
         ],
-        correct: 1,
+        correct: 3,
         explanation: "The brute-force approach recomputes the sum from scratch for every window — O(k) per window, O(n*k) total. The sliding window avoids this: each step subtracts the element leaving the window and adds the element entering it. Each element is touched exactly twice (once added, once removed), giving O(n) overall."
     },
     {
         question: "What is the key operation when the window slides one position to the right?",
         options: [
-            "Re-sort the window elements",
-            "Compute the sum of all k elements from scratch",
-            "Subtract the leftmost element of the old window and add the new rightmost element",
-            "Binary search for the maximum element in the window",
+            "Re-sort the window so that the largest elements come first",
+            "Subtract the element that leaves and add the one that enters",
+            "Compute the sum of all k elements in the window from scratch",
+            "Run a binary search for the largest element in the window",
         ],
-        correct: 2,
+        correct: 1,
         explanation: "When the window shifts by one position: window_sum = window_sum - arr[i-1] + arr[i+k-1]. We subtract the element that just left the left edge and add the element that just entered the right edge. This constant-time update is the core insight of the sliding window pattern."
     },
     {
