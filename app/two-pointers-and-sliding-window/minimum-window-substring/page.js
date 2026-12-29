@@ -8,12 +8,12 @@ const quizQuestions = [
     {
         question: "Why can we check window validity in O(1) instead of re-scanning the window each time?",
         options: [
-            "Because the window is always sorted",
-            "We maintain a 'formed' counter that tracks how many distinct characters from t are satisfied — incrementing/decrementing it with each pointer move keeps it accurate in constant time",
-            "Because we only need to check the character at the right pointer",
+            "The window is kept sorted, so its characters can be compared directly",
+            "Only the character at the right pointer can make a window invalid",
             "Because we use binary search on the frequency map",
+            "A counter tracks how many required characters are satisfied",
         ],
-        correct: 1,
+        correct: 3,
         explanation: "We precompute how many unique characters in t are needed ('required'). The 'formed' counter increments when a character's window count exactly meets its target, and decrements when it falls below. When formed == required the window is valid — no scanning needed. Each pointer move updates at most one character's count and possibly formed by 1.",
     },
     {
@@ -25,9 +25,9 @@ const quizQuestions = [
     {
         question: "When should we advance the left pointer?",
         options: [
-            "After every step of the right pointer",
-            "Only when the window becomes longer than the current minimum",
-            "Whenever the window is valid — we shrink from the left to find the tightest window while validity holds",
+            "After every step of the right pointer, valid or not",
+            "Only when the window is longer than the current minimum",
+            "Whenever the window is valid",
             "When the right pointer's character is already in the window",
         ],
         correct: 2,
