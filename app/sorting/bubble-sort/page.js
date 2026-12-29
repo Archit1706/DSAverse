@@ -41,8 +41,8 @@ const quizQuestions = [
     },
     {
         question: "Is Bubble Sort a stable sorting algorithm?",
-        options: ["No, equal elements can swap positions", "Yes, equal elements maintain their relative order", "It depends on the implementation", "Only for numeric data"],
-        correct: 1,
+        options: ["Yes, equal elements keep their order", "No, equal elements can swap positions with each other", "Only if the array is nearly sorted at the start", "Only for numeric data"],
+        correct: 0,
         explanation: "Bubble Sort only swaps when arr[j] > arr[j+1], so equal elements are never swapped, preserving their relative order — making it stable."
     }
 ];
