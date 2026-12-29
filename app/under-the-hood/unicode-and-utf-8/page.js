@@ -495,9 +495,9 @@ const QUIZ = [
     {
         question: 'What makes UTF-8 "self-synchronizing"?',
         options: [
-            'Every character is exactly the same number of bytes',
-            'Continuation bytes always start with 10, so scanning back to the first byte that does not gives you a character boundary',
-            'A byte order mark at the start of every file',
+            'Every character takes exactly the same number of bytes',
+            'Continuation bytes can be recognised, as they start with 10',
+            'A byte order mark at the start of every file shows where to begin',
             'Each character ends with a null terminator',
         ],
         correct: 1,
@@ -506,20 +506,20 @@ const QUIZ = [
     {
         question: 'In JavaScript, why does the family emoji 👨‍👩‍👧 report a .length of 8?',
         options: [
-            'It is a bug in the JavaScript engine',
-            'The string contains eight separate emoji characters',
-            'It is three emoji joined by two zero-width joiners — five code points, which take eight UTF-16 units because the three people emoji are each surrogate pairs',
-            '.length counts bytes, and the emoji is eight bytes',
+            'It is several joined code points, stored as eight UTF-16 units',
+            'It is a bug in the engine: the correct answer would be 1',
+            'The string contains eight separate emoji, drawn on top of one another',
+            '.length counts bytes, and the emoji takes exactly eight of them',
         ],
-        correct: 2,
+        correct: 0,
         explanation: 'It is one grapheme cluster built from five code points: man, ZWJ, woman, ZWJ, girl. Each person emoji is above U+FFFF so it needs a surrogate pair (2 units each = 6), plus 1 unit for each of the two ZWJs, giving 8. It is also 18 bytes in UTF-8. Four different correct counts for four different questions.',
     },
     {
         question: 'Two strings render identically on screen but === returns false. What is the most likely cause and fix?',
         options: [
-            'One has trailing whitespace; trim both',
-            'They use different Unicode normalization forms (e.g. é as one code point vs e + combining accent); normalize both to NFC before comparing',
-            'One is UTF-8 and the other UTF-16; convert one',
+            'One has trailing whitespace; trim both of them before comparing',
+            'Their normalization forms differ; convert both to NFC',
+            'One is UTF-8 and the other UTF-16; convert one of them',
             'JavaScript cannot compare non-ASCII strings',
         ],
         correct: 1,
