@@ -173,8 +173,8 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'In a pre-norm block like GPT-2\'s, what does the attention sublayer compute?',
-        options: ['x ← Attention(x)', 'x ← LN(x + Attention(x))', 'x ← x + Attention(LN(x))', 'x ← LN(Attention(x))'],
-        correct: 2,
+        options: ['x ← Attention(x)', 'x ← LN(x + Attention(x))', 'x ← LN(Attention(x))', 'x ← x + Attention(LN(x))'],
+        correct: 3,
         explanation: 'Normalise a copy, attend, and add the result back to the stream. The 2017 Transformer used LN(x + Attention(x)), "add & norm".',
     },
     {
@@ -185,8 +185,8 @@ const quizQuestions = [
     },
     {
         question: 'Which part of the block lets one token\'s row use information from another token?',
-        options: ['LayerNorm', 'The FFN', 'Attention', 'The residual addition'],
-        correct: 2,
+        options: ['Attention', 'LayerNorm', 'The FFN', 'The residual addition'],
+        correct: 0,
         explanation: 'LayerNorm and the FFN act on each row by itself, and the addition is row by row too. Attention is the only step that mixes rows.',
     },
 ];
