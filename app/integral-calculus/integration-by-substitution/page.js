@@ -144,8 +144,8 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'To compute ∫ 3x² cos(x³) dx, which substitution turns it into ∫ cos u du?',
-        options: ['u = cos x', 'u = 3x²', 'u = x³', 'u = x'],
-        correct: 2,
+        options: ['u = cos x', 'u = x³', 'u = 3x²', 'u = x'],
+        correct: 1,
         explanation: 'With u = x³, du = 3x² dx — exactly the factor sitting beside cos(x³). The integral becomes ∫ cos u du = sin u + C = sin(x³) + C.',
     },
     {
@@ -157,9 +157,9 @@ const quizQuestions = [
     {
         question: 'Under u = 2x, what happens to a thin strip of width dx and height g(x) = 2e^(−2x)?',
         options: [
-            'It becomes twice as wide and half as tall, so its area is unchanged',
+            'It becomes twice as wide and half as tall',
             'It becomes twice as wide and keeps its height',
-            'It becomes half as wide',
+            'It becomes half as wide and twice as tall',
             'Its area doubles',
         ],
         correct: 0,
