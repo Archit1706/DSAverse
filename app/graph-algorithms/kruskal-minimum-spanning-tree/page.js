@@ -10,12 +10,12 @@ const quizQuestions = [
     {
         question: "How does Kruskal's algorithm decide which edges to keep?",
         options: [
-            "It grows a tree outward from a start node",
-            "It sorts all edges by weight and adds each one unless it would form a cycle",
+            "It grows one tree outward, adding the cheapest edge that touches it",
             "It adds the most expensive edges first",
-            "It picks edges at random until all nodes connect",
+            "It takes edges from cheapest up, skipping any that form a cycle",
+            "It removes the most expensive edges until only n − 1 are left over",
         ],
-        correct: 1,
+        correct: 2,
         explanation: "Kruskal's is greedy on globally-sorted edges: process edges cheapest-first, adding an edge only if its endpoints are in different components (adding it can't create a cycle). Stop once V−1 edges are chosen.",
     },
     {
@@ -23,21 +23,21 @@ const quizQuestions = [
         options: [
             "A min-heap",
             "A queue",
-            "Union-Find (disjoint set union)",
             "A hash map of visited edges",
+            "Union-Find (disjoint set union)",
         ],
-        correct: 2,
+        correct: 3,
         explanation: "Union-Find tracks which nodes are already connected. find(u) == find(v) means u and v are in the same component, so the edge would close a cycle — skip it. Otherwise union(u, v) merges the two components.",
     },
     {
         question: "How does Kruskal's differ from Prim's?",
         options: [
-            "Kruskal's finds shortest paths, Prim's finds the MST",
-            "Kruskal's sorts all edges globally and merges separate forests with union-find; Prim's grows one connected tree from a start node",
-            "They always pick edges in the same order",
-            "Prim's cannot handle weighted graphs",
+            "Kruskal's finds shortest paths from a start node; Prim's finds the MST",
+            "Kruskal's and Prim's always pick the same edges in the same order",
+            "Kruskal's works on weighted graphs; Prim's needs all weights to be equal",
+            "Kruskal's merges separate forests; Prim's grows one tree",
         ],
-        correct: 1,
+        correct: 3,
         explanation: "Both build an MST. Kruskal's considers edges globally by weight, merging a forest of trees until one remains. Prim's expands a single tree from a start node via the cheapest edge on its cut. Kruskal's shines on sparse edge lists; Prim's on dense graphs.",
     },
 ];
