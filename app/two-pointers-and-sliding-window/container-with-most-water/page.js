@@ -8,17 +8,17 @@ const quizQuestions = [
     {
         question: "Why do we always move the pointer with the shorter bar inward?",
         options: [
-            "Moving the shorter bar inward gives a chance to find a taller bar that compensates for the reduced width, whereas keeping the shorter bar can never produce a larger area",
-            "The shorter bar is always at the left side of the array",
-            "Moving the taller bar would skip valid solutions",
+            "The shorter bar is always at the left end of the array at the start",
+            "Moving the taller bar would make the container wider than the array",
             "Both pointers always move simultaneously",
+            "The shorter bar limits the area, so keeping it can never do better",
         ],
-        correct: 0,
+        correct: 3,
         explanation: "Area = width × min(h[L], h[R]). If we move the taller bar, width decreases while height is still bounded by the same shorter bar — area can only decrease. Moving the shorter bar reduces width but opens the possibility of finding a taller boundary that more than compensates. This greedy choice provably never skips the optimal pair.",
     },
     {
         question: "What is the time complexity of the two-pointer approach?",
-        options: ["O(n²) — we check every pair", "O(n log n) — similar to sorting", "O(n) — each pointer moves at most n times total", "O(1) — constant time"],
+        options: ["O(n²), as it checks every pair of bars once", "O(n log n), as the bars must be sorted first", "O(n), as each step rules out one bar", "O(1), as it uses only two pointers"],
         correct: 2,
         explanation: "Left starts at 0 and only moves right; right starts at n−1 and only moves left. Together they make at most n−1 moves, so the algorithm runs in O(n) — far better than the O(n²) brute-force of checking every pair.",
     },
@@ -26,11 +26,11 @@ const quizQuestions = [
         question: "Can the algorithm ever miss the optimal pair of bars?",
         options: [
             "Yes, if both optimal bars are in the middle of the array",
-            "No — when a pointer moves past a bar, every pair involving that bar and a remaining bar has already been proven suboptimal",
-            "Yes, for arrays with all equal heights",
-            "Only when the optimal pair is adjacent",
+            "Yes, if all of the bars have exactly the same height",
+            "No: every pair it skips has been proven no better",
+            "Only when the optimal bars are next to each other",
         ],
-        correct: 1,
+        correct: 2,
         explanation: "The invariant is: no skipped pair can beat the current maximum. When we move a pointer past a bar, we know that pairing that bar with any remaining bar produces less width and no greater height than what we've already considered. The algorithm visits every candidate that could be optimal.",
     },
 ];
