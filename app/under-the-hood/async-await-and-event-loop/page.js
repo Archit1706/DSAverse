@@ -264,30 +264,30 @@ const STEPS = generateSteps();
 const QUIZ = [
     {
         question: "What is the output order of: console.log(1); setTimeout(()=>console.log(4),0); Promise.resolve().then(()=>console.log(3)); console.log(2);",
-        options: ['1, 2, 3, 4', '1, 3, 2, 4', '1, 2, 4, 3', '1, 4, 2, 3'],
-        correct: 0,
+        options: ['1, 3, 2, 4', '1, 2, 4, 3', '1, 2, 3, 4', '1, 4, 2, 3'],
+        correct: 2,
         explanation: 'Synchronous code (1, 2) runs first. Then ALL microtasks (Promise → 3) drain before any macrotask (setTimeout → 4). Final order: 1, 2, 3, 4.',
     },
     {
         question: 'In Python, what does calling my_coroutine() (an async def function) actually do?',
         options: [
-            'Returns a coroutine object without running any code',
             'Starts the coroutine immediately on a new thread',
             'Runs the coroutine synchronously and blocks',
             'Schedules the coroutine on the event loop',
+            'Returns a coroutine object without running any code',
         ],
-        correct: 0,
+        correct: 3,
         explanation: 'Calling an async def function creates a coroutine object but does NOT execute it. You need asyncio.run(), await, or asyncio.create_task() to actually run it.',
     },
     {
         question: 'Async/await uses ___ while threading uses ___',
         options: [
-            'Cooperative multitasking on one thread / Preemptive multitasking on multiple threads',
             'Preemptive multitasking on one thread / Cooperative multitasking on multiple threads',
             'Multiple processes / Multiple threads',
             'Shared memory / Message passing',
+            'Cooperative multitasking on one thread / Preemptive multitasking on multiple threads',
         ],
-        correct: 0,
+        correct: 3,
         explanation: 'Async is cooperative — tasks voluntarily yield at await points, all on one thread. Threading is preemptive — the OS can interrupt threads at any time across multiple threads.',
     },
 ];
