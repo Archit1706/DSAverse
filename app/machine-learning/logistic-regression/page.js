@@ -261,25 +261,25 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'A logistic-regression model gives a point the score z = 0. What probability does it assign to class 1?',
-        options: ['0', '0.5', '1', 'It depends on the learning rate'],
-        correct: 1,
+        options: ['0.5', '0', '1', 'It depends on the learning rate'],
+        correct: 0,
         explanation: 'σ(0) = 1 / (1 + e⁰) = 1/2. The decision boundary is exactly the set of points with z = 0, where the model is undecided.',
     },
     {
         question: 'Why can plain logistic regression not separate a ring of class-1 points around a cluster of class-0 points?',
         options: [
-            'The sigmoid saturates and the gradient vanishes',
-            'Its boundary is where w·x + b = 0, which is always a straight line',
-            'Cross-entropy cannot be used with circular data',
-            'It needs more training steps',
+            'The sigmoid saturates far from the centre, so the gradient vanishes',
+            'Cross-entropy is not defined for points arranged in a circle',
+            'It needs more training steps for the line to bend round the ring',
+            'Its boundary, where w·x + b = 0, is always a straight line',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'The sigmoid only turns the score into a probability; the boundary p = 0.5 is z = 0, and z is linear in x. Curved boundaries need extra features such as x₁² and x₂², or a hidden layer.',
     },
     {
         question: 'A trained model has weight w₁ = 0.7 on feature x₁. What does one more unit of x₁ do to the odds of class 1?',
-        options: ['Adds 0.7 to the probability', 'Multiplies the odds by e^0.7 ≈ 2.0', 'Multiplies the probability by 0.7', 'Nothing unless x₂ also changes'],
-        correct: 1,
+        options: ['Adds 0.7 to the probability', 'Multiplies the probability by 0.7', 'Multiplies the odds by e^0.7 ≈ 2.0', 'Nothing unless x₂ also changes'],
+        correct: 2,
         explanation: 'The score is the log-odds, z = ln(p / (1 − p)). Adding 0.7 to the log-odds multiplies the odds by e^0.7 ≈ 2.01. The change in probability itself depends on where the point started.',
     },
 ];
