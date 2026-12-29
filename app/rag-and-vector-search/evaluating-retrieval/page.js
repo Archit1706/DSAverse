@@ -197,25 +197,25 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'A question has 4 relevant pages. The top 5 contains 2 of them. What are precision@5 and recall@5?',
-        options: ['0.5 and 0.4', '0.4 and 0.4', '0.5 and 0.5', '0.4 and 0.5'],
-        correct: 3,
+        options: ['0.4 and 0.5', '0.5 and 0.4', '0.4 and 0.4', '0.5 and 0.5'],
+        correct: 0,
         explanation: 'Precision divides by what was shown: 2/5 = 0.4. Recall divides by what exists: 2/4 = 0.5.',
     },
     {
         question: 'Two systems return the same 5 pages in a different order. Which metric can tell them apart?',
-        options: ['Recall@5', 'nDCG@5', 'Precision@5', 'None of them'],
-        correct: 1,
+        options: ['Recall@5', 'Precision@5', 'nDCG@5', 'None of them'],
+        correct: 2,
         explanation: 'Precision@5 and recall@5 count the pages in the top 5 and ignore order. nDCG divides each grade by log₂(rank + 1), so moving a relevant page up raises the score.',
     },
     {
         question: 'System A beats system B by 0.009 nDCG on 28 questions, and A wins 56% of bootstrap resamples. What should you conclude?',
         options: [
-            'The difference is too small to call on this evidence; collect more graded questions',
-            'A is better, because its average is higher',
-            'B is better, because 56% is below 95%',
-            'nDCG is the wrong metric',
+            'A is better, because its average over the questions is higher',
+            'B is better, because 56% is well below the 95% needed for A',
+            'The difference is too small to call on this evidence',
+            'nDCG is the wrong metric for comparing two retrieval systems',
         ],
-        correct: 0,
+        correct: 2,
         explanation: 'If redrawing the questions flips the winner almost half the time, the average says little about future questions. More graded questions narrow the interval.',
     },
 ];
