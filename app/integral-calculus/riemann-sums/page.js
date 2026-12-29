@@ -152,20 +152,20 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'f is increasing on [a, b]. How does the left Riemann sum compare with the true area?',
-        options: ['It is too large', 'It is too small', 'It is exact', 'It depends on n'],
-        correct: 1,
+        options: ['It is too small', 'It is too large', 'It is exact', 'It depends on n'],
+        correct: 0,
         explanation: 'On a rising curve each rectangle takes its height from its left edge, the lowest point of its strip, so every rectangle sits under the curve and the sum underestimates — for every n.',
     },
     {
         question: 'Doubling n cuts the left-sum error roughly in half. What does doubling n do to the midpoint error?',
-        options: ['Halves it', 'Cuts it to about a quarter', 'Cuts it to about a tenth', 'Nothing'],
-        correct: 1,
+        options: ['Halves it', 'Cuts it to about a tenth', 'Cuts it to about a quarter', 'Nothing'],
+        correct: 2,
         explanation: 'The midpoint rule\'s error is proportional to Δx², i.e. to 1/n². Halving Δx divides the error by 4.',
     },
     {
         question: 'Left sum of f(x) = x² on [0, 2] with n = 2?',
-        options: ['1', '2', '4', '8/3'],
-        correct: 0,
+        options: ['2', '4', '1', '8/3'],
+        correct: 2,
         explanation: 'Δx = 1, and the left edges are 0 and 1: (f(0) + f(1)) × 1 = 0 + 1 = 1. The true area is 8/3 ≈ 2.67; the sum is far too small because x² is rising.',
     },
 ];
