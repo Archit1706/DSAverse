@@ -45,7 +45,7 @@ export function checkIndex(section, expectedOrder, crossLinks) {
     for (const [name, href] of Object.entries(crossLinks)) ok(cards.some(c => c.name === name && c.href === href), `cross-link ${name} -> ${href}`);
     const sectionLayout = readFileSync(`${ROOT}/app/${section}/layout.js`, 'utf8');
     ok(sectionLayout.includes(`canonical: '/${section}'`) && sectionLayout.includes('<Navbar />') && sectionLayout.includes('<Footer />'), 'section layout');
-    ok(existsSync(`${ROOT}/app/${section}/loading.js`), 'loading.js');
+    ok(!existsSync(`${ROOT}/app/${section}/loading.js`), 'no loading.js: it moves the page into a hidden block');
     const res = report();
     console.log(`${section} index: ${res.checks} checks, ${res.failures} failures, ${cards.length} cards`);
     return res;
