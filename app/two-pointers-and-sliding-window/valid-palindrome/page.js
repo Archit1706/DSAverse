@@ -8,27 +8,27 @@ const quizQuestions = [
     {
         question: "Why do we skip non-alphanumeric characters when checking for a palindrome?",
         options: [
-            "Because non-alphanumeric characters slow down the algorithm",
-            "To match real-world definitions: 'A man, a plan, a canal: Panama' should be a valid palindrome despite spaces and punctuation",
-            "Because the algorithm cannot compare punctuation characters",
+            "Those characters would slow the algorithm down to O(n²)",
+            "The algorithm cannot compare two punctuation characters",
+            "A phrase should count whatever its spaces and punctuation",
             "To reduce the string length so it runs in O(log n) time",
         ],
-        correct: 1,
+        correct: 2,
         explanation: "The real-world definition of a palindrome ignores spaces, punctuation, and case. Stripping non-alphanumeric characters lets the algorithm match natural language phrases like 'Was it a car or a cat I saw' while still correctly rejecting strings like 'hello'."
     },
     {
         question: "What is the time complexity of the two-pointer palindrome check?",
-        options: ["O(n²) — we compare every pair of characters", "O(n log n) — similar to sorting", "O(n) — each character is visited at most once", "O(1) — constant time with the right hash"],
-        correct: 2,
+        options: ["O(n²) — we compare every pair of characters", "O(n log n) — similar to sorting", "O(1) — constant time with the right hash", "O(n) — each character is visited at most once"],
+        correct: 3,
         explanation: "Each character is visited at most once: the left pointer moves right and the right pointer moves left until they meet or cross. Total work is proportional to the length of the cleaned string — O(n)."
     },
     {
         question: "When can we conclude the string IS a palindrome?",
         options: [
-            "When we find the first matching pair",
-            "When the left pointer passes the middle of the string",
-            "When the left pointer meets or passes the right pointer without finding a mismatch",
-            "When all characters are the same",
+            "When the first and last characters of the string match",
+            "When the left pointer has moved past at least one matching pair",
+            "When the pointers meet without a mismatch",
+            "When every character in the string is the same",
         ],
         correct: 2,
         explanation: "We can only declare the string a palindrome after checking ALL symmetric pairs. If the left pointer reaches or crosses the right pointer without encountering a mismatch, every pair has been confirmed equal and the string is a palindrome."
