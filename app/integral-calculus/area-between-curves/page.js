@@ -168,25 +168,25 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'What is the area between y = x and y = x² from x = 0 to x = 1?',
-        options: ['1/2', '1/3', '1/6', '5/6'],
-        correct: 2,
+        options: ['1/6', '1/2', '1/3', '5/6'],
+        correct: 0,
         explanation: 'On [0, 1] the line y = x is above y = x². ∫₀¹ (x − x²) dx = 1/2 − 1/3 = 1/6.',
     },
     {
         question: 'Two curves cross inside [a, b]. Why can you not just compute ∫ₐᵇ (f − g) dx?',
         options: [
-            'You can — it always gives the area',
-            'Where g is on top, f − g is negative and cancels part of the area; you must split at the crossing',
+            'You can: the integral of the difference always gives the area between them',
             'Because the integral of a difference is undefined',
-            'Because crossings make the curves discontinuous',
+            'The crossing makes the difference discontinuous, so no integral exists',
+            'Where g is on top, f − g is negative and cancels some area',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'The area is ∫|f − g|. Splitting at each crossing and taking top minus bottom on each piece keeps every strip positive.',
     },
     {
         question: 'y = 4 − x² and y = 0. Where do the limits of integration for the area between them come from?',
-        options: ['x = 0 and x = 4', 'x = −2 and x = 2, where 4 − x² = 0', 'x = −4 and x = 4', 'They can be chosen freely'],
-        correct: 1,
+        options: ['x = 0 and x = 4, the values where y is 0 and 4', 'x = −4 and x = 4, from the 4 in the formula', 'They can be chosen freely, as the area is the same', 'x = −2 and x = 2, where 4 − x² = 0'],
+        correct: 3,
         explanation: 'The region is closed off where the curves meet: 4 − x² = 0 at x = ±2. The area is ∫ from −2 to 2 of (4 − x²) dx = 32/3.',
     },
 ];
