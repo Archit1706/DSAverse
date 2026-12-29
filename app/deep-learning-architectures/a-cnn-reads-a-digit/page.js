@@ -18,9 +18,9 @@ import ProbBars from '@/components/ml/ProbBars';
 import InCode from '@/components/ml/InCode';
 import Tex from '@/components/math/Tex';
 import { usePredict, PredictPrompt } from '@/components/PredictStep';
-import TourPlayer, {
+import GuidedPlayer, {
     useStepPlayback, ExplanationBox, ModeTabs, Segmented, Misconception, BreakNote, LoadingCard, LoadError, FormulaPanel, Card,
-} from '@/components/ml/TourKit';
+} from '@/components/ml/GuidedPlayer';
 
 /* ── the network ───────────────────────────────────────────
    The digit CNN, layer by layer: what each layer holds, its output shape
@@ -708,9 +708,9 @@ export default function ACnnReadsADigitPage() {
                                         className={`text-xs px-2.5 py-1 rounded-lg border ${presetIndex === k ? 'border-yellow-400 bg-yellow-500/15 text-yellow-100' : 'border-slate-700 text-slate-400 hover:border-yellow-500'}`}>{p.label}</button>
                                 ))}
                             </div>
-                            <TourPlayer acts={ACTS} steps={stepHistory} play={play} predict={predict} accent="yellow" minHeight="min-h-[320px]">
+                            <GuidedPlayer acts={ACTS} steps={stepHistory} play={play} predict={predict} accent="yellow" minHeight="min-h-[320px]">
                                 <VisualizationPanel step={step} />
-                            </TourPlayer>
+                            </GuidedPlayer>
                             {predict.prompt && <PredictPrompt predict={predict} accent="yellow" />}
                             <ExplanationBox text={step?.explanation} predict={predict} accent="yellow" />
                             {step && <FormulaPanel><div className="overflow-x-auto"><Tex block>{formulaFor(step)}</Tex></div></FormulaPanel>}
