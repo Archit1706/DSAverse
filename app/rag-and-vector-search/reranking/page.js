@@ -181,29 +181,29 @@ const quizQuestions = [
     {
         question: 'Why not run the cross-encoder over every passage?',
         options: [
-            'It cannot read long texts',
-            'Its scores are not comparable between passages',
-            'It needs a full model pass per question-passage pair, and nothing can be computed in advance',
+            'It needs a full model pass for every question-passage pair',
+            'It cannot read texts as long as a passage in the corpus',
+            'Its scores for different passages cannot be compared with each other',
             'It is less accurate than cosine similarity',
         ],
-        correct: 2,
+        correct: 0,
         explanation: 'A bi-encoder stores one vector per passage and embeds only the question. A cross-encoder\'s input includes the question, so a million passages mean a million passes for every new question. Reading 30 candidates means 30.',
     },
     {
         question: 'The right passage was not among the 30 candidates. What can the reranker do?',
         options: [
-            'Nothing: it only re-orders what retrieval returned',
             'Find it by lowering its score threshold',
+            'Nothing: it only re-orders what retrieval returned',
             'Search the index again with the cross-encoder',
             'Rebuild it from the other candidates',
         ],
-        correct: 0,
+        correct: 1,
         explanation: 'Reranking changes the order of the candidate list, never its contents. Missing passages have to be fixed in retrieval: more candidates, hybrid search or better chunks.',
     },
     {
         question: 'You retrieve 5 passages, rerank those 5 and send all 5 to the model. What happens to recall@5?',
-        options: ['It rises', 'It falls', 'It depends on the scores', 'It stays the same'],
-        correct: 3,
+        options: ['It rises', 'It falls', 'It stays the same', 'It depends on the scores'],
+        correct: 2,
         explanation: 'The same 5 passages are in the top 5 whatever their order, so recall@5 cannot change; only rank-sensitive metrics such as MRR and nDCG can. To raise recall@5, rerank more candidates than you keep.',
     },
 ];
