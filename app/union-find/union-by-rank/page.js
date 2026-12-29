@@ -212,29 +212,29 @@ const QS = [
     {
         question: 'When does union by rank increment a root\'s rank?',
         options: [
-            'Every union operation',
             'When the two roots have equal rank',
+            'Every union operation',
             'When the attached tree is taller',
             'Never — rank is read-only',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'Rank only increments when two trees of equal rank merge. The winner gets rank+1. Otherwise the loser is attached under the winner and no ranks change.',
     },
     {
         question: 'What is the maximum tree height with union by rank on n elements?',
-        options: ['n', 'n/2', 'log₂(n)', '√n'],
-        correct: 2,
+        options: ['n', 'n/2', '√n', 'log₂(n)'],
+        correct: 3,
         explanation: "Union by rank guarantees tree height ≤ log₂(n). A tree of rank r has at least 2^r nodes, so rank ≤ log₂(n) — bounding the find() chain length.",
     },
     {
         question: 'Why is union by rank + path compression better than either alone?',
         options: [
-            'It uses less space',
-            'Rank prevents deep trees; compression flattens them further — giving O(α(n)) amortized per op',
-            'It allows undoing unions',
+            'It uses less space, because only the roots have to be stored',
+            'It allows unions to be undone in the order they were made',
             'It avoids the need for the parent array',
+            'Rank keeps trees shallow, and compression flattens them',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'Union by rank bounds height at O(log n); path compression flattens each found path to 1. Together the amortized cost is O(α(n)) — inverse Ackermann, effectively constant.',
     },
 ];
