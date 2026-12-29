@@ -14,8 +14,8 @@ const quizQuestions = [
     },
     {
         question: "What algorithmic paradigm does Merge Sort use?",
-        options: ["Greedy", "Dynamic Programming", "Divide and Conquer", "Backtracking"],
-        correct: 2,
+        options: ["Greedy", "Divide and Conquer", "Dynamic Programming", "Backtracking"],
+        correct: 1,
         explanation: "Merge Sort uses divide-and-conquer: divide the array in half, recursively sort each half, then merge the two sorted halves back together."
     },
     {
