@@ -217,9 +217,9 @@ function TrieSVG({ root, activePath, found }) {
 
 // ─── Quiz ─────────────────────────────────────────────────────────────────────
 const QUIZ = [
-    { question: 'What is the time complexity of inserting a word of length L into a Trie?', options: ['O(1)', 'O(L)', 'O(n)', 'O(L log n)'], correct: 1, explanation: 'Each character is processed exactly once, creating or traversing one node per character → O(L).' },
-    { question: 'What makes a Trie better than a hash map for prefix search?', options: ['O(1) lookup', 'Supports prefix queries natively', 'Less memory usage', 'Faster hash computation'], correct: 1, explanation: 'Tries store words as shared prefix paths, enabling all words with a given prefix to be found by traversing to the prefix node and listing descendants.' },
-    { question: 'Which application is a Trie BEST suited for?', options: ['Range sum queries', 'Shortest path in a graph', 'Autocomplete / spell check', 'Sorting integers'], correct: 2, explanation: 'Tries are ideal for prefix-based operations: autocomplete engines use tries to find all words starting with a typed prefix in O(prefix length) time.' },
+    { question: 'What is the time complexity of inserting a word of length L into a Trie?', options: ['O(1)', 'O(n)', 'O(L)', 'O(L log n)'], correct: 2, explanation: 'Each character is processed exactly once, creating or traversing one node per character → O(L).' },
+    { question: 'What makes a Trie better than a hash map for prefix search?', options: ['It finds any key in O(1) time, whatever its length', 'It always needs less memory than a hash map', 'Words with a common prefix share a path', 'Faster hash computation'], correct: 2, explanation: 'Tries store words as shared prefix paths, enabling all words with a given prefix to be found by traversing to the prefix node and listing descendants.' },
+    { question: 'Which application is a Trie BEST suited for?', options: ['Range sum queries', 'Shortest path in a graph', 'Sorting integers', 'Autocomplete / spell check'], correct: 3, explanation: 'Tries are ideal for prefix-based operations: autocomplete engines use tries to find all words starting with a typed prefix in O(prefix length) time.' },
 ];
 
 function QuizPanel({ qs, setQs }) {
