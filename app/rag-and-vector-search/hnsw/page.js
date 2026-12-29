@@ -379,9 +379,9 @@ const quizQuestions = [
     {
         question: 'What does ef set when an HNSW index is searched?',
         options: [
-            'How many links each point keeps',
-            'How many closest points the bottom-layer search keeps: more ef, more recall and more distances',
-            'How many layers the graph has',
+            'How many links each point keeps to its neighbours in the graph',
+            'How many of the closest points the search keeps',
+            'How many layers the search passes through on its way down',
             'How many results are returned',
         ],
         correct: 1,
@@ -389,19 +389,19 @@ const quizQuestions = [
     },
     {
         question: 'With M = 4, about what share of the points reach layer 2 or higher?',
-        options: ['1/2', '1/4', '1/16', '1/64'],
-        correct: 2,
+        options: ['1/2', '1/16', '1/4', '1/64'],
+        correct: 1,
         explanation: 'P(level ≥ l) = M^(−l), so P(level ≥ 2) = 4^(−2) = 1/16. Each layer up holds about a quarter of the one below.',
     },
     {
         question: 'Why does an HNSW search start on the top layer?',
         options: [
-            'Its few points have long links, so a few hops cross the whole space before the dense bottom layer refines the answer',
-            'The top layer holds the most relevant vectors',
-            'The top layer stores exact distances',
+            'The top layer holds the vectors most relevant to the query',
+            'The top layer stores exact distances, and lower ones store estimates',
+            'Its long links cross the whole space in a few hops',
             'Only the top layer contains every vector',
         ],
-        correct: 0,
+        correct: 2,
         explanation: 'Sparse layers link points that are far apart, so a greedy walk there covers distance quickly. The bottom layer holds every point but only short links; starting there means many short hops, and a greedy walk that stops early more often.',
     },
 ];
