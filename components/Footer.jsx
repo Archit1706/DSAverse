@@ -91,7 +91,7 @@ const Footer = () => {
                 </div>
 
                 <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm flex items-center justify-center gap-1.5">
-                    <span>&copy; 2025 DSAverse. Built with</span>
+                    <span>&copy; 2025–{new Date().getFullYear()} DSAverse. Built with</span>
                     <Heart className="h-4 w-4 text-red-500 fill-red-500 flex-shrink-0" aria-label="love" />
                     <span>for better learning.</span>
                 </div>
