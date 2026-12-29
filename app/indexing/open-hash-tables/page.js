@@ -10,22 +10,22 @@ const quizQuestions = [
         question: 'In an "open hash table", where do colliding keys actually live?',
         options: [
             'In the next free slot of the table itself',
-            'In a chain hanging off the slot, outside the table array',
             'They are rejected until the table is resized',
             'In a second table with a different hash function',
+            'In a chain hanging off the slot, outside the table array',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'Open hashing (separate chaining) stores each slot\'s keys in a list outside the table array, so the table never runs out of space for a collision. The confusingly named "closed hashing" is the one that keeps every key inside the table.',
     },
     {
         question: 'The load factor α is n/m. What does it tell you here?',
         options: [
             'The fraction of slots that are occupied, capped at 1',
-            'The average chain length, which can exceed 1',
             'The number of resize operations performed',
             'The probability that the hash function is uniform',
+            'The average chain length, which can exceed 1',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'With chaining, n keys spread over m slots gives an average chain length of exactly α. Unlike open addressing, α can go above 1 — the table keeps working, lookups just get slower in proportion.',
     },
     {
