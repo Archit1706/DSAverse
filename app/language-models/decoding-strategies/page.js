@@ -312,30 +312,30 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'Top-p sampling with p = 0.9 on next-token probabilities 0.5, 0.3, 0.15 and 0.05. How many tokens can be sampled?',
-        options: ['1', '2', '3', '4'],
-        correct: 2,
+        options: ['1', '3', '2', '4'],
+        correct: 1,
         explanation: 'Add from the top until the total reaches p: 0.5, then 0.8 (still short), then 0.95. The smallest set reaching 0.9 has three tokens, renormalised to 0.526, 0.316 and 0.158.',
     },
     {
         question: 'You run greedy decoding twice on the same prompt with the same model. What do you get?',
         options: [
-            'Two different texts, because decoding is random',
             'The same text both times — greedy has no randomness',
+            'Two different texts, because decoding is random',
             'The same text only if the seed matches',
             'Different texts if the temperature is above 1',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'Greedy always takes the argmax, which no seed or temperature changes. Sampling strategies need a seed to be reproducible; greedy and beam search are deterministic by construction.',
     },
     {
         question: 'Why can beam search find a sentence that greedy decoding misses?',
         options: [
-            'It uses a bigger model',
-            'It samples with a higher temperature',
-            'It keeps several partial sentences and compares their total log-probability, so a slightly worse first token can still win',
-            'It skips the softmax',
+            'It uses a bigger model for the first few tokens, where mistakes cost most',
+            'It keeps several partial sentences and compares their totals',
+            'It samples at a higher temperature, so it reaches rarer words',
+            'It skips the softmax, so small differences between scores are kept',
         ],
-        correct: 2,
+        correct: 1,
         explanation: 'Greedy maximises each step. Beam search keeps the B best prefixes by total log-probability, so a prefix that starts behind can overtake. On the tiny GPT, B = 3 found a likelier first sentence than greedy for 81 of 112 prompts.',
     },
 ];
