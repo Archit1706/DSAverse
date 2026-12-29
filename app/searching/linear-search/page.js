@@ -7,8 +7,8 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What is the time complexity of linear search in the worst case (target not present)?",
-        options: ["O(1)", "O(log n)", "O(n)", "O(n²)"],
-        correct: 2,
+        options: ["O(1)", "O(log n)", "O(n²)", "O(n)"],
+        correct: 3,
         explanation: "Linear search must check every element when the target is absent, making n comparisons. Worst case is O(n). Best case is O(1) when the target is the first element."
     },
     {
@@ -19,8 +19,8 @@ const quizQuestions = [
     },
     {
         question: "In a linear search that finds all occurrences (not just the first), how many comparisons are made for an array of n elements?",
-        options: ["Exactly 1", "At most log n", "Exactly n", "It depends on the target"],
-        correct: 2,
+        options: ["Exactly 1", "At most log n", "It depends on the target", "Exactly n"],
+        correct: 3,
         explanation: "To guarantee finding all occurrences, the full array must be scanned from start to end. Exactly n comparisons are always made regardless of the target's presence — making average and worst case both O(n)."
     }
 ];
