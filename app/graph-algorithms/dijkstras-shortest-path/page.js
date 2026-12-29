@@ -9,20 +9,20 @@ import { GraphCustomizer, layoutNodes } from '@/components/GraphCustomizer';
 const quizQuestions = [
     {
         question: "What data structure makes Dijkstra's efficient?",
-        options: ["Regular Queue", "Stack", "Min-Priority Queue (Min-Heap)", "Hash Map"],
-        correct: 2,
+        options: ["A FIFO queue", "A LIFO stack", "A hash map", "A min-heap"],
+        correct: 3,
         explanation: "A min-priority queue (min-heap) lets Dijkstra's always process the unvisited node with the smallest known distance in O(log V) time."
     },
     {
         question: "Can Dijkstra's algorithm handle negative edge weights?",
-        options: ["Yes, always", "No — it may give wrong results", "Only if there are no negative cycles", "Yes, with a special flag"],
-        correct: 1,
+        options: ["No — it may give wrong results", "Yes, always", "Only if there are no negative cycles", "Yes, with a special flag"],
+        correct: 0,
         explanation: "Dijkstra's greedy assumption breaks with negative edges. Once a node is settled it's never revisited, so a later negative edge could yield a shorter path. Use Bellman-Ford instead."
     },
     {
         question: "What does Dijkstra's guarantee at termination?",
-        options: ["A minimum spanning tree", "Shortest path from source to all reachable nodes", "Topological order", "Detection of negative cycles"],
-        correct: 1,
+        options: ["A minimum spanning tree rooted at the source", "Shortest paths between every pair of nodes in the graph", "Shortest paths from the source to every reachable node", "Detection of negative cycles"],
+        correct: 2,
         explanation: "When finished, the distance table holds the shortest path length from the source to every reachable node. Follow predecessor pointers to reconstruct the actual path."
     }
 ];
