@@ -10,9 +10,9 @@ const quizQuestions = [
     {
         question: "In DFS-based topological sort, when is a node recorded?",
         options: [
-            "As soon as DFS first visits it (pre-order)",
-            "When it finishes — after all nodes reachable from it are done (post-order)",
-            "When its in-degree reaches zero",
+            "As soon as DFS first visits it, before looking at any of its neighbours",
+            "When it finishes, after everything reachable from it is done",
+            "When its in-degree reaches zero and it joins the queue",
             "In the order nodes were created",
         ],
         correct: 1,
@@ -21,23 +21,23 @@ const quizQuestions = [
     {
         question: "Why do we reverse the finish order to get the topological order?",
         options: [
-            "To sort the nodes numerically",
-            "Because a node finishes AFTER everything reachable from it, so reversing puts it BEFORE them",
-            "Reversing is optional — the finish order is already topological",
-            "To detect cycles",
+            "A node finishes after everything reachable from it",
+            "The finish order lists nodes by number, and reversing sorts them",
+            "Reversing is optional: the finish order is already topological",
+            "Reversing the list reveals any cycle as a repeated node",
         ],
-        correct: 1,
+        correct: 0,
         explanation: "If u → v, then v finishes before u (u is still on the stack while v completes). So the finish order has dependents before dependencies; reversing it makes every edge point from earlier to later.",
     },
     {
         question: "How does the DFS approach compare to Kahn's algorithm?",
         options: [
-            "DFS is O(V²), Kahn's is O(V + E)",
-            "Both are O(V + E); DFS uses recursion + a finish stack, Kahn's uses in-degrees + a queue",
-            "DFS only works on trees",
+            "Both are O(V + E); Kahn's uses in-degrees and a queue instead",
+            "DFS is O(V²) because it revisits nodes, while Kahn's is O(V + E)",
+            "DFS works only on trees, while Kahn's works on any graph, even with cycles",
             "Kahn's cannot detect cycles but DFS can't either",
         ],
-        correct: 1,
+        correct: 0,
         explanation: "Both run in O(V + E) and produce a valid (not necessarily identical) topological order. DFS records nodes on completion and reverses; Kahn's repeatedly removes in-degree-zero nodes. Both can detect cycles.",
     },
 ];
