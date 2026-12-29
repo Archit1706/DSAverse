@@ -8,14 +8,14 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "In a circular doubly linked list, what do head.prev and tail.next point to?",
-        options: ["Both point to NULL", "head.prev = NULL, tail.next = NULL", "head.prev = tail, tail.next = head", "head.prev = head, tail.next = tail"],
-        correct: 2,
+        options: ["Both point to NULL", "head.prev = tail, tail.next = head", "head.prev = NULL, tail.next = NULL", "head.prev = head, tail.next = tail"],
+        correct: 1,
         explanation: "In a circular doubly linked list, the ring is closed in both directions: head.prev = tail and tail.next = head. There are no NULL pointers in the list itself."
     },
     {
         question: "Which real-world data structure uses a circular doubly linked list internally?",
-        options: ["Python dict (hash map)", "LRU cache and Linux kernel's list_head", "Java ArrayList", "Binary search tree"],
-        correct: 1,
+        options: ["The Linux kernel's list_head lists", "Python's dict, which chains its hash buckets", "Java's ArrayList, for fast indexing", "A binary search tree, for its parent links"],
+        correct: 0,
         explanation: "LRU caches use a circular doubly linked list for O(1) move-to-front. Linux kernel's list_head macro is also a circular doubly linked list used throughout the kernel."
     },
     {
