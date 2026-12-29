@@ -8,14 +8,14 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "In a linked list stack, where is the TOP of the stack?",
-        options: ["The last node in the list", "The head node", "A separate pointer variable", "The middle of the list"],
-        correct: 1,
+        options: ["The last node in the list", "A separate pointer variable", "The head node", "The middle of the list"],
+        correct: 2,
         explanation: "The HEAD node is the TOP of the stack. Push creates a new head; Pop removes the head — always O(1)."
     },
     {
         question: "What key advantage does a linked list stack have over an array stack?",
-        options: ["Better cache performance", "Fixed maximum size", "Dynamic size — no overflow limit", "Faster peek operation"],
-        correct: 2,
+        options: ["Better cache performance, since nodes sit side by side", "It grows as needed, with no fixed capacity", "It has a fixed maximum size, set when it is created", "Peek is faster, because the top is always known"],
+        correct: 1,
         explanation: "Linked list stacks have no fixed size limit (only system memory). Array stacks need a pre-defined max capacity."
     },
     {
