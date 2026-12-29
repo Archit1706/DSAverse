@@ -5,9 +5,13 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the suffix.
-    title: 'Combinatorics',
+    title: 'Combinatorics Visualizer – Permutations and Combinations',
     description: 'Interactive combinatorics: the counting principle as a growing decision tree, permutations and combinations, Pascal\'s triangle, the binomial theorem in 3D, stars and bars, inclusion-exclusion and the pigeonhole principle.',
+    openGraph: {
+        title: 'Combinatorics Visualizer – DSAverse',
+        description: 'Interactive combinatorics: the counting principle as a growing decision tree, permutations and combinations, Pascal\'s triangle, the binomial theorem in 3D, stars and bars, inclusion-exclusion and the pigeonhole principle.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* Cards come in two flavours:
