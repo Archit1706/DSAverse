@@ -187,24 +187,24 @@ const quizQuestions = [
     {
         question: 'How does the tiny GPT turn its final vectors into scores for the 640 tokens?',
         options: [
-            'A separate [64, 640] output matrix trained from scratch',
-            'It multiplies by the token table transposed: the same numbers used for the input lookup',
-            'It looks up the nearest token by Euclidean distance',
+            'With a separate [64, 640] output matrix, trained from scratch',
+            'By looking up the nearest token by Euclidean distance',
+            'By multiplying with its input token table, transposed',
             'Softmax alone produces 640 numbers from 64',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'The logits are LN(x) times wteᵀ, [64, 640]. Sharing the table (weight tying) saves 40,960 numbers and makes "similar input" and "similar output" the same notion.',
     },
     {
         question: 'Generating 10 new tokens takes how many forward passes?',
-        options: ['One', 'Ten: one per new token', 'Three: one per block', '640'],
-        correct: 1,
+        options: ['One', 'Three: one per block', '640', 'Ten: one per new token'],
+        correct: 3,
         explanation: 'Each pass yields one next token, which is appended to the input for the next pass. (Real systems cache the keys and values of earlier positions so each pass is cheap, but there is still one per token.)',
     },
     {
         question: 'Where are most of the tiny GPT\'s 195,136 numbers?',
-        options: ['In the position table', 'In the final LayerNorm', 'In the three blocks, about 150,000', 'In the softmax'],
-        correct: 2,
+        options: ['In the three blocks', 'In the token and position tables', 'In the final LayerNorm layer', 'In the softmax over 640 tokens'],
+        correct: 0,
         explanation: '3 × 49,984 = 149,952 in the blocks, two-thirds of it in the FFNs. The token table is 40,960, the position table 4,096, the final LayerNorm 128. Softmax has no parameters.',
     },
 ];
