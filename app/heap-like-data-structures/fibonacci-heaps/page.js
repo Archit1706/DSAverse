@@ -14,14 +14,14 @@ const quizQuestions = [
     },
     {
         question: "When does consolidation (linking trees of equal degree) happen in a Fibonacci heap?",
-        options: ["After every insert", "After every decrease-key", "Only during extract-min", "Periodically in the background"],
-        correct: 2,
+        options: ["After every insert", "After every decrease-key", "Periodically in the background", "Only during extract-min"],
+        correct: 3,
         explanation: "Consolidation is deferred until extract-min. This lazy strategy is why insert and decrease-key are O(1) — all expensive work is batched into the extract-min call, which runs in O(log n) amortized."
     },
     {
         question: "Compared to a binary heap, what operation gives the Fibonacci heap a decisive advantage in Dijkstra's algorithm?",
-        options: ["Insert O(1) vs O(log n)", "Extract-min O(log n) vs O(log n)", "Decrease-key O(1) vs O(log n)", "Build heap O(n) vs O(n)"],
-        correct: 2,
+        options: ["Insert O(1) vs O(log n)", "Extract-min O(log n) vs O(log n)", "Build heap O(n) vs O(n)", "Decrease-key O(1) vs O(log n)"],
+        correct: 3,
         explanation: "Decrease-key is O(1) amortized in a Fibonacci heap vs O(log n) in a binary heap. Since Dijkstra's calls decrease-key E times and extract-min V times, the total becomes O(E + V log V) instead of O((E + V) log V)."
     }
 ];
