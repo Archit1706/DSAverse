@@ -4,7 +4,7 @@ import Footer from '@/components/Footer'
 export const metadata = {
     title: {
         default: "Bit Manipulation Visualizer",
-        template: "%s – Bit Manipulation | DSAverse",
+        template: "%s | DSAverse",
     },
     description: "Interactive visualizations for bit manipulation algorithms: Single Number (XOR), Count Set Bits (Brian Kernighan), and Power of Two. Understand bitwise operations step by step.",
     keywords: ["bit manipulation", "XOR", "bitwise operations", "Brian Kernighan", "set bits", "power of two", "algorithm visualization"],
