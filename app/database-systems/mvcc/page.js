@@ -286,25 +286,25 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'Under MVCC, T1 has an uncommitted update on row A. What happens when T2 reads A?',
-        options: ['T2 waits for T1 to commit', 'T2 reads T1’s uncommitted value', 'T2 reads the older committed version immediately', 'T2 aborts'],
-        correct: 2,
+        options: ['T2 waits until T1 has committed or rolled back', 'T2 reads T1’s new value, although it is not committed', 'T2 aborts and has to be started again', 'T2 reads the older committed version'],
+        correct: 3,
         explanation: 'The update created a new version instead of overwriting the old one. T2’s snapshot cannot see T1’s version, so it reads the previous committed one — without taking a lock or waiting.',
     },
     {
         question: 'When can VACUUM remove an old row version?',
         options: [
-            'As soon as a newer version exists',
-            'When the transaction that replaced it has committed and no active snapshot can still see the old version',
+            'When its replacement has committed and no snapshot can still see it',
+            'As soon as a newer version exists and the page has been written to disk',
             'Only when the table is dropped',
-            'When the version is more than one hour old',
+            'When the version is older than the longest query allowed',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'A long-running transaction with an old snapshot pins every version it might read. This is why one forgotten open transaction can make a PostgreSQL table bloat.',
     },
     {
         question: 'Under snapshot isolation, T1 and T2 both update row A and T1 commits first. What happens to T2?',
-        options: ['Its update overwrites T1’s silently', 'It aborts with a serialization error', 'It waits forever', 'It merges both updates'],
-        correct: 1,
+        options: ['Its update overwrites T1’s silently', 'It waits forever', 'It aborts with a serialization error', 'It merges both updates'],
+        correct: 2,
         explanation: 'First committer wins: T2 would overwrite a change its snapshot never saw, so it is aborted and must retry. Read Committed instead re-reads the newest version and proceeds — which is how lost updates sneak in.',
     },
 ];
