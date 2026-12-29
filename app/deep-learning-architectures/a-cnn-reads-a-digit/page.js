@@ -237,30 +237,30 @@ function accuracy(model, samples, invert = false) {
 const quizQuestions = [
     {
         question: 'Which layer of the digit CNN holds most of its 26,698 learned numbers?',
-        options: ['The first convolution', 'The second convolution', 'The first dense layer (784 → 32)', 'The max-pooling layers'],
-        correct: 2,
+        options: ['The first convolution', 'The second convolution (8 → 16)', 'The max-pooling layers, which see every pixel', 'The first dense layer (784 → 32)'],
+        correct: 3,
         explanation: 'fc1 has a weight for every pair of its 784 inputs and 32 units: 25,088 weights plus 32 biases, 94% of the network. The two convolutions together have 1,248, and pooling has none.',
     },
     {
         question: 'Why does conv2 have 16 × 8 × 3 × 3 weights rather than 16 × 3 × 3?',
         options: [
-            'Because it uses stride 8',
-            'Because each kernel spans all 8 channels of its input',
-            'Because it runs 8 times',
-            'Because padding adds weights',
+            'Because it moves with a stride of 8 across the image',
+            'Because the layer runs 8 times on each image, once per filter',
+            'Because each kernel spans all 8 input channels',
+            'Because padding adds a set of weights on every side',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'A convolution kernel always covers every input channel. pool1 has 8 channels, so each 3 × 3 kernel of conv2 is really 8 × 3 × 3 = 72 weights, and it adds the 8 per-channel results together.',
     },
     {
         question: 'Fed an image of pure random noise, the digit CNN answers 8 with probability about 0.99. What does that show?',
         options: [
-            'The noise really contains an 8',
-            'Softmax must spread probability over the ten digits only, so a confident answer does not mean the input is a digit',
-            'The network is broken',
-            'Noise images were in the training set',
+            'The noise contains a pattern that really looks like an 8 to people as well',
+            'The network is broken, since noise should give every digit 10%',
+            'A confident answer does not mean the input is a digit',
+            'Images of noise labelled 8 must have been in the training set',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'The ten probabilities always add up to 1 and there is no "none of these" output. The network only ever saw digits, so on anything else its confidence means nothing.',
     },
 ];
