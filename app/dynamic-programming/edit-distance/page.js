@@ -8,14 +8,14 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "When two characters match in the Edit Distance table, what is dp[i][j]?",
-        options: ["dp[i-1][j-1]", "dp[i-1][j-1] + 1", "min(dp[i-1][j], dp[i][j-1])", "0"],
-        correct: 0,
+        options: ["dp[i-1][j-1] + 1", "min(dp[i-1][j], dp[i][j-1])", "dp[i-1][j-1]", "0"],
+        correct: 2,
         explanation: "When characters match, no edit is needed — we carry forward dp[i-1][j-1], the cost for the prefixes without those characters."
     },
     {
         question: "Which three operations does Levenshtein distance use?",
-        options: ["Insert, Delete, Swap", "Insert, Delete, Substitute", "Copy, Move, Replace", "Add, Remove, Transpose"],
-        correct: 1,
+        options: ["Insert, Delete, Swap", "Copy, Move, Replace", "Add, Remove, Transpose", "Insert, Delete, Substitute"],
+        correct: 3,
         explanation: "Levenshtein distance uses Insert (add a character), Delete (remove a character), and Substitute (replace one character with another)."
     },
     {
