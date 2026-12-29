@@ -33,7 +33,7 @@ const quizQuestions = [
     },
     {
         question: "For a 5-character string, how deep does the call stack go?",
-        options: ["4 levels deep", "5 levels deep (one per character)", "10 levels deep", "25 levels deep"],
+        options: ["4 levels deep, one per swap", "5 levels deep, one per character", "10 levels deep, two per character", "25 levels deep"],
         correct: 1,
         explanation: "Each character creates one stack frame: reverse(HELLO) → reverse(ELLO) → reverse(LLO) → reverse(LO) → reverse(O). That is 5 levels — one per character."
     }
