@@ -117,25 +117,25 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'For V(x) = x(30 − 2x)² (a 30 cm sheet, in cm), which cut gives the largest box?',
-        options: ['x = 5 cm', 'x = 7.5 cm', 'x = 10 cm', 'x = 15 cm'],
-        correct: 0,
+        options: ['x = 7.5 cm', 'x = 10 cm', 'x = 5 cm', 'x = 15 cm'],
+        correct: 2,
         explanation: 'V′(x) = (30 − 2x)(30 − 6x) is zero at x = 5 and x = 15. x = 15 leaves no base (V = 0), so the maximum is at x = 5 cm: one sixth of the side, giving 5 × 20² = 2000 cm³ = 2 litres.',
     },
     {
         question: 'Why is finding V′(x) = 0 not quite the whole job?',
         options: [
-            'Because V′ is never exactly zero',
-            'A zero of V′ can be a maximum, a minimum or neither, and the ends of the allowed range must be checked too',
-            'Because the derivative of a volume is an area',
+            'V′ is never exactly zero, so the answer is only approximate',
+            'The derivative of a volume is an area, so it must be integrated back',
+            'That point may be a minimum or neither, and the ends need checking',
             'It is the whole job — every zero of V′ is the answer',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'V′ = 0 gives candidates. Here x = 1.5 dm is also a zero of V′ but it is a minimum (V = 0) at the edge of the range. The sign of V′ on either side — or V″ — says which candidate wins.',
     },
     {
         question: 'At the best cut, what does the tangent line to the volume curve look like?',
-        options: ['Vertical', 'Sloping up at 45°', 'Horizontal', 'It does not exist'],
-        correct: 2,
+        options: ['Vertical', 'Sloping up at 45°', 'It does not exist', 'Horizontal'],
+        correct: 3,
         explanation: 'At an interior maximum the curve stops rising and starts falling, so its slope — the derivative — is 0 and the tangent is horizontal.',
     },
 ];
