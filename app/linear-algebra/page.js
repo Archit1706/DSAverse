@@ -2,9 +2,13 @@ import Link from 'next/link';
 import { ArrowLeft, Grid3x3, Combine, Layers, Square, Rows3, Undo2, Shrink, Orbit, ArrowRightLeft, TrendingUp, Zap, Link2, Construction } from 'lucide-react';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the suffix.
-    title: 'Linear Algebra',
+    title: 'Linear Algebra Visualizer – Matrices and Eigenvectors',
     description: 'Interactive linear algebra: span, matrices as transformations, multiplication as composition, determinants, elimination, inverses, rank, eigenvectors, change of basis and least squares — 2D first, 3D where the idea is three-dimensional.',
+    openGraph: {
+        title: 'Linear Algebra Visualizer – DSAverse',
+        description: 'Interactive linear algebra: span, matrices as transformations, multiplication as composition, determinants, elimination, inverses, rank, eigenvectors, change of basis and least squares — 2D first, 3D where the idea is three-dimensional.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* Math cards describe a page by its key formula and the page it builds on,
