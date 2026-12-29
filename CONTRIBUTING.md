@@ -109,7 +109,7 @@ The scripts you will use:
 | `npm run dev` | Development server with hot reload |
 | `npm run build` | Regenerates the learning data in `data/`, then builds for production |
 | `npm start` | Serves the production build |
-| `npm run lint` | ESLint over the `.js` / `.mjs` files |
+| `npm run lint` | ESLint over the `.js`, `.jsx` and `.mjs` files |
 | `npm test` | The property suites in `tests/`; add a filter, as in `npm test -- transformers` |
 
 Stop the dev server before running `npm run build` — the two share the `.next` directory, and building underneath a running dev server leaves pages that render but never respond to clicks. If that happens, delete `.next` and restart the dev server.
