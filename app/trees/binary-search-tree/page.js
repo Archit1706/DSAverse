@@ -147,14 +147,14 @@ function TreeSVG({ tree, visited, current, phase }) {
 const QUIZ = [
     {
         question: 'What is the average-case time complexity of BST search?',
-        options: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'],
-        correct: 1,
+        options: ['O(log n)', 'O(1)', 'O(n)', 'O(n log n)'],
+        correct: 0,
         explanation: 'In a balanced BST, each step halves the remaining search space → O(log n). A degenerate (sorted-insertion) tree degrades to O(n).',
     },
     {
         question: 'You insert values [1, 2, 3, 4, 5] into a BST. What is the resulting shape?',
-        options: ['A balanced complete tree', 'A right-skewed linked list', 'A left-skewed linked list', 'A random shape'],
-        correct: 1,
+        options: ['A right-skewed linked list', 'A balanced complete tree', 'A left-skewed linked list', 'A random shape'],
+        correct: 0,
         explanation: 'Inserting already-sorted values always follows the right child, producing a right-skewed degenerate tree — the BST worst case.',
     },
     {
