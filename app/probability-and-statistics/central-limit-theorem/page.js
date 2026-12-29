@@ -132,25 +132,25 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'A population has mean 50 and standard deviation 12. What is the standard deviation of the mean of a sample of 36?',
-        options: ['12', '2', '1/3', '6'],
-        correct: 1,
+        options: ['12', '1/3', '6', '2'],
+        correct: 3,
         explanation: 'σ/√n = 12/√36 = 12/6 = 2. The sample mean is six times less spread out than a single value.',
     },
     {
         question: 'Which statement is what the central limit theorem says?',
         options: [
-            'Large samples from any population look normal',
-            'The population becomes normal if you sample enough',
-            'The distribution of the sample mean is approximately normal for large n, whatever the population\'s shape',
+            'Any large sample looks normal when it is plotted, whatever its population',
+            'The population itself becomes normal if you sample it often enough',
             'Every average equals μ',
+            'The sample mean is approximately normal when n is large',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'It is about the sampling distribution of the mean, not about the data. A big sample from a skewed population is still skewed; its average is what becomes normal.',
     },
     {
         question: 'To cut the standard error of a sample mean by a factor of 4, how must the sample size change?',
-        options: ['Multiply it by 16', 'Multiply it by 4', 'Multiply it by 2', 'Divide it by 4'],
-        correct: 0,
+        options: ['Multiply it by 4', 'Multiply it by 2', 'Multiply it by 16', 'Divide it by 4'],
+        correct: 2,
         explanation: 'The standard error is σ/√n. Dividing it by 4 needs √n to grow by 4, so n grows by 16.',
     },
 ];
