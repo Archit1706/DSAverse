@@ -218,20 +218,20 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'Which of these can change the solutions of a system?',
-        options: ['Swapping two rows', 'Multiplying a row by 3', 'Adding 2 × row 1 to row 2', 'Multiplying a row by 0'],
-        correct: 3,
+        options: ['Swapping two rows', 'Multiplying a row by 3', 'Multiplying a row by 0', 'Adding 2 × row 1 to row 2'],
+        correct: 2,
         explanation: 'Swapping, scaling by a non-zero number and adding a multiple of another row can all be undone, so they keep the solutions. Multiplying by 0 wipes an equation out and cannot be undone.',
     },
     {
         question: 'Elimination produces the row [0 0 0 | 5]. What does that mean?',
-        options: ['x = 5', 'There are infinitely many solutions', 'There is no solution: it says 0 = 5', 'z = 5'],
-        correct: 2,
+        options: ['x = 5', 'There are infinitely many solutions', 'z = 5', 'There is no solution: it says 0 = 5'],
+        correct: 3,
         explanation: 'The row means 0x + 0y + 0z = 5, which nothing satisfies. One contradiction is enough: the planes have no point in common.',
     },
     {
         question: 'Three planes meet at exactly one point. After elimination, how many pivots are there?',
-        options: ['2', '3', '1', '0'],
-        correct: 1,
+        options: ['2', '1', '0', '3'],
+        correct: 3,
         explanation: 'One solution needs a pivot in every column: three pivots for three unknowns, so back substitution fixes each of x, y and z.',
     },
 ];
