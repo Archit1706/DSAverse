@@ -6,9 +6,13 @@ import {
 import AiPathRibbon from '@/components/ml/AiPathRibbon';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the suffix.
-    title: 'Neural Networks',
+    title: 'Neural Networks Visualizer – Backpropagation and More',
     description: 'Interactive neural networks: the perceptron, activation functions, the forward pass, how layers bend space, computational graphs, backpropagation, optimizers, vanishing gradients, normalization, dropout and weight decay, and a playground — every number computed live.',
+    openGraph: {
+        title: 'Neural Networks Visualizer – DSAverse',
+        description: 'Interactive neural networks: the perceptron, activation functions, the forward pass, how layers bend space, computational graphs, backpropagation, optimizers, vanishing gradients, normalization, dropout and weight decay, and a playground — every number computed live.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* AI cards describe a page by its key formula and the page it builds on, in
