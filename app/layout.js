@@ -47,7 +47,7 @@ export const metadata = {
     "deep learning", "transformers", "self-attention", "attention mechanism",
     "large language models", "tokenization", "word embeddings", "RAG", "vector search", "HNSW",
   ],
-  authors: [{ name: "DSAverse" }],
+  authors: [{ name: "Archit Rathod", url: "https://archit-rathod.vercel.app/" }],
   creator: "DSAverse",
   publisher: "DSAverse",
   openGraph: {
@@ -58,17 +58,22 @@ export const metadata = {
     title: "DSAverse – Visualize Data Structures, Algorithms, CS Core, Math & AI",
     description:
       "Step-by-step interactive visualizations for DSA, CS core, math and AI: operating systems, networks, databases, probability, linear algebra, calculus, neural networks, transformers and language models. For students, developers and interview prep.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "DSAverse" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "DSAverse: interactive visualizers for DSA, CS Core, Mathematics and AI & ML" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "DSAverse – Interactive DSA, CS Core, Math & AI Visualizer",
-    description:
-      "Step-by-step interactive visualizations for DSA, CS core, math and AI topics.",
-    images: ["/og-image.png"],
-  },
+  // Title, description and image are left out on purpose: Next fills them in
+  // from each page's openGraph. Set here, they are inherited by every page and
+  // all of them share the homepage's text.
+  twitter: { card: "summary_large_image" },
   manifest: "/manifest.json",
-  icons: { icon: "/favicon.ico" },
+  // app/favicon.ico is linked by Next itself. All of these come from
+  // scripts/brand/build.mjs.
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   alternates: { canonical: BASE_URL },
   robots: {
     index: true,
@@ -79,16 +84,30 @@ export const metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "DSAverse",
-  url: BASE_URL,
-  description:
-    "Interactive visualizations of data structures and algorithms, CS core topics (operating systems, computer networks, databases), math (probability, linear algebra, calculus) and AI (machine learning, neural networks, transformers, language models, RAG) for students and developers.",
-  // No `potentialAction` here on purpose: the site has no search endpoint.
-  // It previously advertised a SearchAction pointing at /searching/{term},
-  // which is the searching-algorithms index, not a query handler — so the
-  // markup claimed a capability that does not exist. Restore it only if a
-  // real search route is added.
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${BASE_URL}/#organization`,
+      name: "DSAverse",
+      url: BASE_URL,
+      logo: { "@type": "ImageObject", url: `${BASE_URL}/icon-512.png`, width: 512, height: 512 },
+      founder: { "@type": "Person", name: "Archit Rathod", url: "https://archit-rathod.vercel.app/" },
+      sameAs: ["https://github.com/Archit1706/DSAverse"],
+    },
+    {
+      // No `potentialAction` here on purpose: the site has no search endpoint.
+      // Add a SearchAction only if a real search route is added.
+      "@type": "WebSite",
+      "@id": `${BASE_URL}/#website`,
+      name: "DSAverse",
+      url: BASE_URL,
+      inLanguage: "en",
+      isAccessibleForFree: true,
+      publisher: { "@id": `${BASE_URL}/#organization` },
+      description:
+        "Interactive visualizations of data structures and algorithms, CS core topics (operating systems, computer networks, databases), math (probability, linear algebra, calculus) and AI (machine learning, neural networks, transformers, language models, RAG) for students and developers.",
+    },
+  ],
 };
 
 export default function RootLayout({ children }) {
