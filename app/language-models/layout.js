@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-    title: { template: '%s – Language Models | DSAverse', default: 'Language Models | DSAverse' },
+    title: { template: '%s | DSAverse', default: 'Language Models | DSAverse' },
     description: 'How large language models work, computed live: train a BPE tokenizer, explore real GloVe word vectors, watch a small GPT predict, sample and generate text token by token, and see why the KV cache, the context window and hallucination behave the way they do.',
     keywords: ['language models', 'LLM', 'tokenization', 'BPE', 'word embeddings', 'next-token prediction', 'softmax temperature', 'top-p sampling', 'KV cache', 'context window', 'hallucination'],
     openGraph: {
