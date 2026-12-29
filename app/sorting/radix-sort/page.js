@@ -8,20 +8,20 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "Is Radix Sort a comparison-based sorting algorithm?",
-        options: ["Yes, it compares digits", "No, it distributes elements by digit value", "It depends on the implementation", "Yes, it compares full numbers"],
+        options: ["Yes, it compares the digits of two numbers", "No, it groups elements by digit value", "It depends on the implementation", "Yes, it compares full numbers in the last pass"],
         correct: 1,
         explanation: "Radix Sort is non-comparison based. Instead of comparing elements, it distributes them into buckets based on individual digit values, allowing it to break the O(n log n) barrier."
     },
     {
         question: "What does 'd' represent in Radix Sort's O(d×(n+k)) complexity?",
-        options: ["The depth of recursion", "The number of digits in the maximum value", "The number of distinct elements", "The data type size"],
-        correct: 1,
+        options: ["The depth of the recursion for n elements", "The number of distinct values in the array", "The data type size", "The number of digits in the largest value"],
+        correct: 3,
         explanation: "In Radix Sort, 'd' is the number of digits (passes needed), 'n' is the number of elements, and 'k' is the base (10 for decimal). Each pass processes one digit position."
     },
     {
         question: "In LSD (Least Significant Digit) Radix Sort, which digit is processed first?",
-        options: ["Most significant (leftmost)", "Least significant (rightmost)", "Middle digit", "Random digit"],
-        correct: 1,
+        options: ["Least significant (rightmost)", "Most significant (leftmost)", "Middle digit", "Random digit"],
+        correct: 0,
         explanation: "LSD Radix Sort starts from the rightmost (least significant) digit and works left. This ensures stability is preserved and the final pass produces a correctly sorted array."
     }
 ];
