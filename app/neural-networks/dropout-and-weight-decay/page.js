@@ -389,8 +389,8 @@ const quizQuestions = [
     {
         question: 'A network was trained with dropout p = 0.5, the inverted dropout PyTorch uses. At test time, what happens to a hidden unit\'s activation h?',
         options: [
-            'It is multiplied by 0.5',
-            'It passes through unchanged: no unit is dropped and nothing is rescaled',
+            'It is multiplied by 0.5, to match the training average',
+            'It passes through unchanged',
             'It is dropped with probability 0.5, as in training',
             'It is multiplied by 2',
         ],
