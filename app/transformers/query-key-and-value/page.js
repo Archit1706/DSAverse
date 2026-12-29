@@ -13,9 +13,9 @@ import ShapeTag from '@/components/ml/ShapeTag';
 import SourceChip from '@/components/ml/SourceChip';
 import InCode from '@/components/ml/InCode';
 import { usePredict, PredictPrompt } from '@/components/PredictStep';
-import TourPlayer, {
+import GuidedPlayer, {
     useStepPlayback, ExplanationBox, ModeTabs, Misconception, BreakNote, FormulaPanel, Card,
-} from '@/components/ml/TourKit';
+} from '@/components/ml/GuidedPlayer';
 
 /* ── the lookup ────────────────────────────────────────────
    Four hand-set keys and values in two dimensions, small enough to draw and
@@ -536,9 +536,9 @@ export default function QueryKeyValuePage() {
                         <Explore initialQ={exploreQ} />
                     ) : (
                         <>
-                            <TourPlayer acts={ACTS} steps={STEPS} play={play} predict={predict} accent="indigo" minHeight="min-h-[420px]">
+                            <GuidedPlayer acts={ACTS} steps={STEPS} play={play} predict={predict} accent="indigo" minHeight="min-h-[420px]">
                                 <VisualizationPanel step={step} />
-                            </TourPlayer>
+                            </GuidedPlayer>
                             {predict.prompt && <PredictPrompt predict={predict} accent="indigo" />}
                             <ExplanationBox text={step?.explanation} predict={predict} accent="indigo" />
                             {tex && <FormulaPanel><div className="overflow-x-auto"><Tex block>{tex}</Tex></div></FormulaPanel>}
