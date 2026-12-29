@@ -464,10 +464,10 @@ const QUIZ = [
     {
         question: 'A query has an index on the filtered column, yet the optimizer uses a full table scan. Why might that be correct?',
         options: [
-            'Indexes only work on integer columns',
-            'The filter matches a large fraction of rows, so scattered index lookups would cost more than one sequential scan',
+            'Indexes work only on integer columns, and the filter may use text',
+            'The filter matches a large share of the rows',
             'The index was disabled by the parser',
-            'Full scans are always faster than index scans',
+            'Full scans are always faster than index scans on modern disks',
         ],
         correct: 1,
         explanation: 'Cost-based optimizers weigh selectivity. If a predicate matches most of the table, doing thousands of random index lookups (and row fetches) costs more than a single sequential read. The optimizer correctly prefers the scan — having an index does not force its use.',
@@ -475,23 +475,23 @@ const QUIZ = [
     {
         question: 'What does the cost-based optimizer primarily use to estimate how many rows a filter will match?',
         options: [
-            'The order of columns in the SELECT clause',
-            'The length of the SQL string',
-            'Statistics about the data — row counts and value histograms',
-            'The number of indexes on the table',
+            'The order of the columns in the SELECT clause',
+            'Statistics about the data in the table',
+            'The number of rows the same query returned last time',
+            'The number of indexes that exist on the table',
         ],
-        correct: 2,
+        correct: 1,
         explanation: 'The optimizer relies on collected statistics — table row counts and per-column histograms — to estimate selectivity. Stale statistics lead to bad estimates and bad plans, which is why databases periodically run ANALYZE / update statistics.',
     },
     {
         question: 'Why does an index scan on a B+tree find matching rows in roughly O(log n) instead of O(n)?',
         options: [
-            'It loads the whole table into RAM first',
-            'The B+tree is sorted and shallow, so a few comparisons descend straight to the matching leaf',
+            'It loads the whole table into RAM first, where searching is cheap',
             'It skips the WHERE clause',
-            'Indexes store the answer to every possible query',
+            'The tree is sorted and shallow, so few comparisons are needed',
+            'The index stores the answer to every query that has been run before',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'A B+tree keeps keys sorted and is wide and shallow (even billions of keys are only a few levels deep). Each step down eliminates a large fraction of the tree, so locating a key takes a handful of page reads — O(log n) — instead of scanning every row.',
     },
 ];
