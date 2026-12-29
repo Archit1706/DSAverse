@@ -497,10 +497,10 @@ const QUIZ = [
     {
         question: 'A packet leaves your laptop for a server on the internet. What are the destination IP and destination MAC set to?',
         options: [
-            'Both are the server — MAC is resolved by ARP across the internet',
-            'Destination IP is the server; destination MAC is your default gateway, because MAC addresses only have meaning on the local link',
-            'Both are the gateway, and the router rewrites the IP later',
-            'The MAC is left empty until the packet reaches the ISP',
+            "Both are the server's: ARP finds its MAC across the internet",
+            "The IP is the server's; the MAC is your default gateway's",
+            "Both are the gateway's, and the router rewrites the IP later",
+            "The IP is the server's; the MAC stays empty until the ISP fills it in",
         ],
         correct: 1,
         explanation: 'Layer 2 addressing is hop-scoped and layer 3 is end-to-end. Your laptop ARPs for the gateway\'s MAC — ARP is a local broadcast and cannot reach across routers. Every hop rewrites both MAC addresses for its own link while the destination IP stays untouched the entire way.',
@@ -508,9 +508,9 @@ const QUIZ = [
     {
         question: 'A routing table contains 0.0.0.0/0, 93.0.0.0/8, 93.184.0.0/16 and 93.184.216.0/24. Which is used for 93.184.216.34?',
         options: [
-            'The default route, since it always matches',
+            '0.0.0.0/0, since the default route always matches',
             '93.0.0.0/8, because shorter prefixes are cheaper to look up',
-            '93.184.216.0/24 — all four match, and the longest (most specific) prefix wins',
+            '93.184.216.0/24, because the longest prefix wins',
             'Whichever appears first in the table',
         ],
         correct: 2,
@@ -519,12 +519,12 @@ const QUIZ = [
     {
         question: 'How does traceroute discover the routers along a path?',
         options: [
-            'It asks each router for its neighbour list',
-            'It reads the path recorded in the IP header',
-            'It sends packets with TTL=1, 2, 3… — each router that decrements TTL to zero discards the packet and returns an ICMP Time Exceeded message revealing its own address',
-            'It queries BGP for the full AS path',
+            'It asks each router for a list of its neighbours and follows them',
+            'It sends packets with TTL 1, 2, 3… and reads the errors',
+            'It reads the path that routers record in the IP header',
+            'It asks BGP for the full path between the two networks',
         ],
-        correct: 2,
+        correct: 1,
         explanation: 'The IP header records no path, and routers keep no such list for callers. Traceroute exploits TTL: a packet with TTL=1 dies at the first router, which reports back with ICMP Time Exceeded containing its own source address. Incrementing the TTL walks the path one hop at a time. Hops showing * * * are routers configured not to send ICMP.',
     },
 ];
