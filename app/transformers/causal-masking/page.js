@@ -204,23 +204,23 @@ const quizQuestions = [
     {
         question: 'What does the causal mask do to the attention scores?',
         options: [
-            'Sets every score above the diagonal to −∞, so token i can only attend to tokens 1 to i',
-            'Deletes the future tokens from the input',
+            'Deletes the future tokens from the input sequence',
             'Multiplies the scores below the diagonal by 0',
             'Halves every score',
+            'Sets every score above the diagonal to −∞',
         ],
-        correct: 0,
+        correct: 3,
         explanation: 'All T tokens stay in the input and every row is computed. The mask adds −∞ to the scores where j > i; softmax turns those into weights of exactly 0.',
     },
     {
         question: 'Why must the mask be on during training, not only when generating?',
         options: [
-            'It makes training faster',
-            'The training targets are the input shifted by one, so without it position i could read token i + 1 — its own answer',
+            'It makes training faster, because half of the scores are skipped',
             'Softmax cannot work without it',
-            'It stops the weights from growing too large',
+            'It stops the weights from growing too large to be trained',
+            'Without it, a position could read its own answer',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'Training predicts every position at once. Without the mask, the answer for position i sits in its own attention window; the model would learn to copy it, then fail at generation, where the next token does not exist yet.',
     },
     {
