@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-    title: 'Compare Algorithms Side by Side',
+    title: { template: '%s | DSAverse', default: 'Compare Algorithms Side by Side' },
     description: `Put any two or three algorithms side by side and compare their time complexity, space complexity, difficulty and approach. Covers all ${totalPages} visualizers on DSAverse, from sorting and graphs to hash tables and B-trees.`,
     keywords: ['compare algorithms', 'algorithm comparison', 'time complexity comparison', 'quick sort vs merge sort', 'BFS vs DFS', 'data structure comparison', 'big-O comparison'],
     openGraph: {
