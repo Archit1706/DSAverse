@@ -135,16 +135,16 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'A TCP Reno sender has cwnd = 20 segments when three duplicate ACKs arrive. What are ssthresh and cwnd afterwards (ignoring the temporary +3 inflation)?',
-        options: ['ssthresh 20, cwnd 1', 'ssthresh 10, cwnd 1', 'ssthresh 10, cwnd 10', 'ssthresh 19, cwnd 19'],
-        correct: 2,
+        options: ['ssthresh 20, cwnd 1', 'ssthresh 10, cwnd 1', 'ssthresh 19, cwnd 19', 'ssthresh 10, cwnd 10'],
+        correct: 3,
         explanation: 'Reno halves on a triple duplicate ACK: ssthresh = 20 / 2 = 10, and fast recovery lets cwnd continue from ssthresh in congestion avoidance. Tahoe — or any sender after a timeout — would drop cwnd to 1.',
     },
     {
         question: 'Why does Reno react more gently to three duplicate ACKs than to a timeout?',
         options: [
-            'Duplicate ACKs are cheaper to process',
-            'Duplicate ACKs prove later segments are still getting through, so the path is only mildly congested; a timeout means nothing is getting through',
-            'Timeouts only happen on wireless links',
+            'Duplicate ACKs are smaller than data segments and cheaper to process',
+            'Duplicate ACKs prove that later segments are still arriving',
+            'Timeouts happen only on wireless links, which need a stronger response',
             'Three duplicate ACKs mean the segment was not actually lost',
         ],
         correct: 1,
@@ -154,11 +154,11 @@ const quizQuestions = [
         question: 'In slow start, how does cwnd grow?',
         options: [
             'By one segment per round trip',
-            'It doubles every round trip, because every ACK adds one segment',
             'It is set to the receiver\'s advertised window immediately',
             'It grows by one segment per lost packet',
+            'It doubles every round trip, because every ACK adds one segment',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'Every ACK increases cwnd by one segment. A window of cwnd segments produces cwnd ACKs per round trip, so cwnd doubles each RTT — exponential growth, despite the name. Once cwnd reaches ssthresh, congestion avoidance adds just one segment per RTT.',
     },
 ];
