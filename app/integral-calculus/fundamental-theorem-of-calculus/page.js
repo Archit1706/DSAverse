@@ -131,8 +131,8 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'A(x) = ∫₀ˣ t² dt. What is A′(3)?',
-        options: ['9', '27', '6', '3'],
-        correct: 0,
+        options: ['27', '9', '6', '3'],
+        correct: 1,
         explanation: 'By the Fundamental Theorem, A′(x) = f(x) = x², so A′(3) = 9. (A(3) itself is 3³/3 = 9 too here — a coincidence; at x = 2, A′ = 4 but A = 8/3.)',
     },
     {
@@ -144,12 +144,12 @@ const quizQuestions = [
     {
         question: 'Why does ∫ₐᵇ f(x) dx = F(b) − F(a) work for ANY antiderivative F?',
         options: [
-            'Because all antiderivatives are equal',
-            'Because any two antiderivatives differ by a constant, which cancels in F(b) − F(a)',
-            'Because F(a) is always 0',
+            'All antiderivatives of a function are equal to one another',
+            'F(a) is always 0, so only the value of F(b) matters',
             'It only works for one special F',
+            'They differ only by a constant, which cancels',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'A(x) = ∫ₐˣ f is one antiderivative; any other is A + C. Then F(b) − F(a) = (A(b) + C) − (A(a) + C) = A(b) − A(a) = A(b), since A(a) = 0.',
     },
 ];
