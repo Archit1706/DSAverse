@@ -7,15 +7,42 @@ import {
 } from 'lucide-react';
 import { PredictToggle } from '@/components/PredictStep';
 
-/* The guided-tour chrome the Language Models and RAG pages share: act chips,
-   a progress bar, the step counter, the standard controls and the
-   explanation box. It is the same markup as the Self-Attention and
-   Backpropagation reference pages, lifted out so 22 pages do not each carry
-   a copy. Pages keep their own steps, scenes, predict rules and quiz.
+/* The guided-tour chrome the Deep Learning Architectures, Transformers,
+   Language Models and RAG pages share: act chips, a progress bar, the step
+   counter, the standard controls and the explanation box. It is the same
+   markup as the Self-Attention and Backpropagation reference pages, lifted
+   out so the pages do not each carry a copy. Pages keep their own steps,
+   scenes, predict rules and quiz.
 
    Tailwind only emits classes it can see as literals, so each accent is a
    table of complete class strings. */
 const TONES = {
+    yellow: {
+        chip: 'bg-yellow-500/20 text-yellow-100 border-yellow-400/50',
+        bar: 'from-yellow-500 to-amber-400',
+        play: 'bg-yellow-600 hover:bg-yellow-500',
+        range: 'accent-yellow-500',
+        box: 'bg-yellow-500/10 border-yellow-500/20',
+        icon: 'text-yellow-400',
+        text: 'text-yellow-200',
+        tab: 'bg-yellow-600 text-white',
+        hover: 'hover:border-yellow-500',
+        header: 'from-yellow-500 to-amber-600',
+        lede: 'text-yellow-50',
+    },
+    indigo: {
+        chip: 'bg-indigo-500/20 text-indigo-100 border-indigo-400/50',
+        bar: 'from-indigo-500 to-violet-400',
+        play: 'bg-indigo-600 hover:bg-indigo-500',
+        range: 'accent-indigo-500',
+        box: 'bg-indigo-500/10 border-indigo-500/20',
+        icon: 'text-indigo-400',
+        text: 'text-indigo-200',
+        tab: 'bg-indigo-600 text-white',
+        hover: 'hover:border-indigo-500',
+        header: 'from-indigo-500 to-violet-600',
+        lede: 'text-indigo-50',
+    },
     cyan: {
         chip: 'bg-cyan-500/20 text-cyan-100 border-cyan-400/50',
         bar: 'from-cyan-500 to-sky-400',
@@ -26,6 +53,8 @@ const TONES = {
         text: 'text-cyan-200',
         tab: 'bg-cyan-600 text-white',
         hover: 'hover:border-cyan-500',
+        header: 'from-cyan-500 to-sky-600',
+        lede: 'text-cyan-50',
     },
     pink: {
         chip: 'bg-pink-500/20 text-pink-100 border-pink-400/50',
@@ -37,6 +66,8 @@ const TONES = {
         text: 'text-pink-200',
         tab: 'bg-pink-600 text-white',
         hover: 'hover:border-pink-500',
+        header: 'from-pink-500 to-fuchsia-600',
+        lede: 'text-pink-50',
     },
 };
 const toneOf = (accent) => TONES[accent] ?? TONES.cyan;
@@ -171,6 +202,19 @@ export function ModeTabs({ modes, mode, setMode, accent = 'cyan' }) {
     );
 }
 
+/** A small segmented control for options inside a panel (layer, head, preset). */
+export function Segmented({ options, value, onChange, accent = 'cyan', ariaLabel }) {
+    const t = toneOf(accent);
+    return (
+        <div className="inline-flex flex-wrap rounded-lg border border-slate-700 p-0.5 bg-slate-900 text-xs" role="tablist" aria-label={ariaLabel}>
+            {options.map(([key, label]) => (
+                <button key={String(key)} role="tab" aria-selected={value === key} onClick={() => onChange(key)}
+                    className={`px-2.5 py-1 rounded-md ${value === key ? t.tab : 'text-slate-400 hover:text-slate-200'}`}>{label}</button>
+            ))}
+        </div>
+    );
+}
+
 /** The "A common misconception" card, refuted with measured numbers. */
 export function Misconception({ claim, children }) {
     return (
@@ -212,6 +256,25 @@ export function LoadError({ what, error, onRetry, accent = 'cyan' }) {
             <button onClick={onRetry} className={`flex items-center gap-2 text-sm px-4 py-2 rounded-lg text-white ${t.play}`}>
                 <RefreshCw className="h-4 w-4" />Try again
             </button>
+        </div>
+    );
+}
+
+/** The live formula panel under the explanation. */
+export function FormulaPanel({ children }) {
+    return (
+        <div className="bg-slate-900/70 rounded-xl border border-slate-700/50 p-4 sm:p-6 text-slate-100 text-sm sm:text-base">
+            {children}
+        </div>
+    );
+}
+
+/** A titled card in the sidebar or the main column. */
+export function Card({ title, icon: Icon, children, className = '' }) {
+    return (
+        <div className={`bg-slate-900/70 rounded-xl border border-slate-700/50 p-5 ${className}`}>
+            {title && <h2 className="flex items-center gap-2 text-sm font-semibold text-white mb-3">{Icon && <Icon className="h-4 w-4 text-slate-400" />}{title}</h2>}
+            {children}
         </div>
     );
 }
@@ -280,16 +343,15 @@ export function QuizCard({ questions, quizState, setQuizState, accent = 'cyan' }
 
 /** The page header: back link, title, lede and "Builds on" links. */
 export function PageHeader({ section, sectionHref, title, children, buildsOn = [], accent = 'cyan' }) {
-    const grad = accent === 'pink' ? 'from-pink-500 to-fuchsia-600' : 'from-cyan-500 to-sky-600';
-    const lede = accent === 'pink' ? 'text-pink-50' : 'text-cyan-50';
+    const t = toneOf(accent);
     return (
-        <div className={`bg-gradient-to-r ${grad} text-white`}>
+        <div className={`bg-gradient-to-r ${t.header} text-white`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
                 <Link href={sectionHref} className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-5 text-sm">
                     <ArrowLeft className="h-4 w-4" /> Back to {section}
                 </Link>
                 <h1 className="text-3xl sm:text-4xl font-bold mb-2">{title}</h1>
-                <p className={`${lede} max-w-3xl`}>{children}</p>
+                <p className={`${t.lede} max-w-3xl`}>{children}</p>
                 {buildsOn.length > 0 && (
                     <div className="flex flex-wrap items-center gap-2 mt-4 text-xs">
                         <span className="text-white/70">Builds on</span>
