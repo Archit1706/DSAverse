@@ -382,10 +382,10 @@ const QUIZ = [
     {
         question: 'What information does a JIT have that an ahead-of-time compiler fundamentally cannot?',
         options: [
-            'The CPU model it is running on',
-            'The actual types, branch outcomes and call targets the code produced on real input',
+            'Which variables the source declares as constant',
+            'The types and branches seen on real input',
             'The total size of the source file',
-            'Which functions the programmer marked as hot',
+            'Which functions the programmer has marked as hot',
         ],
         correct: 1,
         explanation: 'Because it compiles while the program runs, a JIT can observe what actually happened — this element access has been a small integer 40,000 times, this branch is never taken, this call always lands on the same function. An AOT compiler must emit code that handles everything it cannot rule out statically. That observed profile is what makes speculative optimization possible.',
@@ -393,23 +393,23 @@ const QUIZ = [
     {
         question: 'Why do engines use multiple compilation tiers instead of always producing the best code?',
         options: [
-            'Because the optimizing compiler cannot handle all bytecode',
-            'To reduce memory usage of the compiler',
-            'Because optimizing is expensive — spending milliseconds of CPU on a function that runs briefly is a net loss, so cheap code is used until a counter proves the function is worth more',
-            'Because the interpreter cannot collect type feedback at higher tiers',
+            'The optimizing compiler cannot handle every kind of bytecode',
+            "To keep the compiler's own memory use as low as possible",
+            'The interpreter must check the optimized code before it is used',
+            'Optimizing is worth its cost only for code that runs a lot',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'Optimization costs real CPU time, taken from the running program. Tiering is bet sizing: interpret first (free), compile generic baseline code once a function is warm (cheap), and only invoke the expensive optimizing compiler when the counter shows the function is genuinely hot enough to repay it.',
     },
     {
         question: 'A hot function that was monomorphic starts receiving a second argument type. What happens?',
         options: [
-            'The optimized code silently handles it, since machine code is type-agnostic',
-            'The program throws a type error',
-            'The guard fails, the engine deoptimizes back to the interpreter by reconstructing a frame, re-profiles, and may recompile with weaker assumptions',
-            'The engine permanently disables the JIT for the whole program',
+            'The optimized code handles it, since machine code has no types',
+            'The program throws a type error, because the type is now fixed',
+            'The engine turns the JIT off for the rest of the whole program',
+            'A guard fails, and execution falls back to the interpreter',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'The optimized code was compiled assuming a specific shape, protected by a cheap guard. When the guard fails the engine must rebuild the interpreter frame that would have existed at that bytecode offset — using recorded deoptimization metadata — and resume there. The function re-profiles and may be recompiled less aggressively. Repeated cycles of this are the "deopt loop" performance pathology.',
     },
 ];
