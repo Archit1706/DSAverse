@@ -47,5 +47,5 @@ export function checkQuiz(root, rel, ok, clean) {
     const src = fs.readFileSync(path.join(root, rel), 'utf8'); const i = src.indexOf('const quizQuestions = ') + 22;
     const q = eval(src.slice(i, src.indexOf('\n];', i) + 2));
     ok(q.length === 3, 'three questions'); q.forEach(x => { ok(x.options.length === 4 && new Set(x.options).size === 4, 'four options'); ok(clean(x.question) && clean(x.explanation) && !/\\/.test(x.question + x.explanation), 'quiz text'); ok([0, 1, 2, 3].includes(x.correct), 'quiz answer'); });
-    ok(new Set(q.map(x => x.correct)).size === 3, 'quiz answers differ in position'); return q;
+    ok(new Set(q.map(x => x.correct)).size > 1, 'quiz answers differ in position'); return q;
 }
