@@ -149,14 +149,14 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'Two dice are rolled. What is the probability that the sum is 4?',
-        options: ['1/12', '1/9', '1/6', '4/36 = 1/9'],
-        correct: 0,
+        options: ['1/9', '1/6', '1/12', '4/36 = 1/9'],
+        correct: 2,
         explanation: 'The outcomes (1,3), (2,2) and (3,1) give 4: 3 of 36, so 3/36 = 1/12. (1,3) and (3,1) are different outcomes, since the dice can be told apart.',
     },
     {
         question: 'P(A) = 0.5, P(B) = 0.4 and P(A ∩ B) = 0.2. What is P(A ∪ B)?',
-        options: ['0.9', '0.2', '0.7', '1.1'],
-        correct: 2,
+        options: ['0.9', '0.2', '1.1', '0.7'],
+        correct: 3,
         explanation: 'P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.5 + 0.4 − 0.2 = 0.7. Simply adding would count the overlap twice.',
     },
     {
