@@ -161,16 +161,16 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'v = (3, −4). What is its L1 (taxicab) norm?',
-        options: ['5', '7', '4', '1'],
-        correct: 1,
+        options: ['5', '4', '1', '7'],
+        correct: 3,
         explanation: 'L1 adds the sizes of the components: |3| + |−4| = 7. The straight-line L2 length is 5, and the largest component, L∞, is 4.',
     },
     {
         question: 'Why is the L∞ "unit circle" a square?',
         options: [
-            'Because squares tile the plane',
-            'Because it only counts the x-component',
-            'Because max(|x|, |y|) = 1 means one coordinate is ±1 and the other is anywhere between −1 and 1',
+            'Squares tile the plane, and a norm has to cover all of it',
+            'It counts only the x-component, so y has no effect',
+            'One coordinate is ±1 and the other is free up to ±1',
             'Because ∞ is not a real number',
         ],
         correct: 2,
@@ -178,8 +178,8 @@ const quizQuestions = [
     },
     {
         question: 'Normalise v = (0, −5) with the L2 norm. What do you get?',
-        options: ['(0, 1)', '(0, −5)', '(0, −0.2)', '(0, −1)'],
-        correct: 3,
+        options: ['(0, 1)', '(0, −5)', '(0, −1)', '(0, −0.2)'],
+        correct: 2,
         explanation: '‖v‖₂ = 5, and (0, −5) / 5 = (0, −1). Normalising keeps the direction — still pointing down — and only changes the length to 1. (0, −0.2) divides by 25, the squared length.',
     },
 ];
