@@ -316,30 +316,30 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'During one k-means iteration, what can happen to the objective J (the sum of squared distances to assigned centres)?',
-        options: ['It can rise or fall', 'It can only fall or stay the same', 'It always reaches the global minimum', 'It only changes in the update step'],
-        correct: 1,
+        options: ['It can only fall or stay the same', 'It can rise or fall', 'It always reaches the global minimum', 'It only changes in the update step'],
+        correct: 0,
         explanation: 'Re-assigning each point to its nearest centre cannot increase its distance, and moving a centre to the mean of its points minimises their summed squared distance. Both half-steps lower J or leave it — which is why k-means always stops.',
     },
     {
         question: 'Two runs of k-means on the same data end with different J. Why?',
         options: [
-            'One of them has a bug',
-            'k-means converges to a local minimum that depends on the starting centres',
-            'The data changed between runs',
-            'J is random',
+            'One of the runs stopped before it had converged',
+            'The order of the points changes the distances between them',
+            'The result depends on the starting centres',
+            'J includes random noise, added to break ties',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'Every start runs downhill to the nearest valley. A bad start (two centres in one blob) gets trapped. k-means++ starts and several restarts, keeping the lowest J, are the standard fix.',
     },
     {
         question: 'Why can you not choose k by picking the one with the lowest J?',
         options: [
-            'Because J is not defined for large k',
-            'Because J keeps falling as k grows — down to 0 with one centre per point',
-            'Because J rises with k',
-            'Because k must be even',
+            'J is not defined once k is larger than the number of features',
+            'J rises with k, so the lowest value is always at k = 1',
+            'J keeps falling as k grows, down to 0',
+            'k has to be even, so that the clusters come in pairs',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'More centres always fit at least as well. Look for the elbow where an extra centre stops buying much, or use a separate criterion.',
     },
 ];
