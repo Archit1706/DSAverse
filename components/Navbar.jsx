@@ -25,21 +25,13 @@ const DSAverseLogo = () => (
                 <stop offset="100%" stopColor="#EC4899" />
             </linearGradient>
         </defs>
-        <polygon points="16,2 27,8 27,24 16,30 5,24 5,8" fill="url(#logoGradient)" stroke="none" />
-        <g fill="white" opacity="0.9">
-            <circle cx="16" cy="10" r="1.5" />
-            <circle cx="12" cy="16" r="1.2" />
-            <circle cx="20" cy="16" r="1.2" />
-            <circle cx="10" cy="22" r="1"   />
-            <circle cx="14" cy="22" r="1"   />
-            <circle cx="18" cy="22" r="1"   />
-            <circle cx="22" cy="22" r="1"   />
-            <line x1="16" y1="11" x2="12" y2="15" stroke="white" strokeWidth="1" opacity="0.8" />
-            <line x1="16" y1="11" x2="20" y2="15" stroke="white" strokeWidth="1" opacity="0.8" />
-            <line x1="12" y1="17" x2="10" y2="21" stroke="white" strokeWidth="1" opacity="0.6" />
-            <line x1="12" y1="17" x2="14" y2="21" stroke="white" strokeWidth="1" opacity="0.6" />
-            <line x1="20" y1="17" x2="18" y2="21" stroke="white" strokeWidth="1" opacity="0.6" />
-            <line x1="20" y1="17" x2="22" y2="21" stroke="white" strokeWidth="1" opacity="0.6" />
+        {/* The mark is drawn in scripts/brand/build.mjs; keep the two the same. */}
+        <polygon points="16,3 27.3,9.5 27.3,22.5 16,29 4.7,22.5 4.7,9.5" fill="url(#logoGradient)" stroke="url(#logoGradient)" strokeWidth="3" strokeLinejoin="round" />
+        <path d="M10.6 20.6 16 10.8 21.4 20.6" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        <g fill="white">
+            <circle cx="16" cy="10.6" r="3.2" />
+            <circle cx="10.6" cy="20.8" r="3.2" />
+            <circle cx="21.4" cy="20.8" r="3.2" />
         </g>
     </svg>
 );
@@ -205,6 +197,7 @@ const VALID_CATS = algorithmCategories.filter(c => PAGES_EXIST.has(c.name));
    Keep the parenthetical in the label — it is informative — but the page
    directories deliberately leave it out. */
 const SLUG_OVERRIDES = {
+    'A* Search': 'a-star-search',
     'Single Number (XOR)': 'single-number',
     'Count Set Bits (Brian Kernighan)': 'count-set-bits',
     // toSlug leaves '+' alone, which would yield the unsafe slug 'b+-trees'.
