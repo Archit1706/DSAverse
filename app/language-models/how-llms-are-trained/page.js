@@ -366,25 +366,25 @@ function bigramSample(st, tok, seed = 3, n = 30) {
 const quizQuestions = [
     {
         question: 'A model\'s validation loss is 0.69 nats per token. What is its perplexity?',
-        options: ['0.69', 'About 1.6', 'About 2.0', 'About 4.9'],
-        correct: 2,
+        options: ['0.69', 'About 2.0', 'About 1.6', 'About 4.9'],
+        correct: 1,
         explanation: 'Perplexity is e to the loss: e^0.69 ≈ 2.0, as unsure as a fair choice between two tokens.',
     },
     {
         question: 'Why can the tiny GPT\'s loss on its stories never reach 0?',
         options: [
-            'It was not trained for long enough',
-            'The stories contain random choices, like which of 16 names comes first, that no model can predict',
-            'The learning rate was too low',
-            'Its context window is only 64 tokens',
+            'It was not trained for long enough; more steps would reach 0',
+            'The learning rate was too low to get out of a poor local minimum',
+            'Its context window of 64 tokens is too short to see the whole story',
+            'The stories contain random choices no model can predict',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'A fair 1-in-16 draw costs at least ln 16 ≈ 2.77 nats whatever the model. The tiny GPT pays 2.78 on first names — it is at the floor.',
     },
     {
         question: 'In supervised fine-tuning, which tokens usually count toward the loss?',
-        options: ['Only the prompt', 'Only the answer', 'Every token equally', 'Only the last token'],
-        correct: 1,
+        options: ['Only the prompt', 'Every token equally', 'Only the last token', 'Only the answer'],
+        correct: 3,
         explanation: 'The model should learn to produce answers, not questions, so the prompt tokens are masked out and only the answer\'s tokens are scored.',
     },
 ];
