@@ -297,12 +297,12 @@ const quizQuestions = [
     {
         question: 'With averaged GloVe vectors, which are not normalised, raw dot product put one page first for 23 of 28 questions. Why that page?',
         options: [
-            'It is the most relevant page on the site',
-            'It has the most words in its description',
+            'Its vector is the longest, which raises the dot product',
+            'It is the most relevant page on the site for most of the questions',
+            'It has the most words in its description, so it matches more',
             'It appears first in the corpus',
-            'Its vector is the longest, and the dot product grows with length',
         ],
-        correct: 3,
+        correct: 0,
         explanation: 'q · d = ‖q‖ ‖d‖ cos θ. When one vector is much longer than the rest, it can beat better-aligned documents. Cosine divides the length out.',
     },
     {
