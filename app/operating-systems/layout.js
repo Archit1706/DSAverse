@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-    title: { template: '%s – Operating Systems | DSAverse', default: 'Operating Systems | DSAverse' },
+    title: { template: '%s | DSAverse', default: 'Operating Systems | DSAverse' },
     description: 'Interactive visualizations of operating system algorithms — CPU scheduling, page replacement, memory allocation, deadlock avoidance and detection, disk scheduling, and the classic synchronization problems.',
     keywords: ['operating systems', 'CPU scheduling', 'round robin', 'page replacement', 'LRU', 'banker\'s algorithm', 'deadlock', 'disk scheduling', 'race condition', 'semaphore', 'producer consumer', 'dining philosophers', 'OS visualization'],
     openGraph: {
