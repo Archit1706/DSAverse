@@ -45,6 +45,16 @@ const graphAlgorithms = [
         available: true
     },
     {
+        name: "A* Search",
+        slug: "a-star-search",
+        icon: Navigation,
+        description: "Finds the cheapest route to one goal by adding an estimate of the distance left to the cost so far. Runs beside Dijkstra and greedy search on the same map.",
+        timeComplexity: "O(E log V)",
+        spaceComplexity: "O(V)",
+        category: "Shortest Path",
+        available: true
+    },
+    {
         name: "Connected Components",
         slug: "connected-components",
         icon: Share2,
