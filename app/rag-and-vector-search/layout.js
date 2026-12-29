@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-    title: { template: '%s – RAG and Vector Search | DSAverse', default: 'RAG and Vector Search | DSAverse' },
+    title: { template: '%s | DSAverse', default: 'RAG and Vector Search | DSAverse' },
     description: 'Retrieval-augmented generation, computed live: real MiniLM sentence embeddings, similarity metrics, chunking, exact and approximate nearest-neighbour search (IVF, HNSW, product quantization), BM25 and hybrid search, cross-encoder reranking, context assembly and retrieval metrics on graded queries.',
     keywords: ['RAG', 'retrieval-augmented generation', 'vector search', 'sentence embeddings', 'cosine similarity', 'chunking', 'HNSW', 'IVF', 'product quantization', 'BM25', 'hybrid search', 'reranking', 'nDCG'],
     openGraph: {
