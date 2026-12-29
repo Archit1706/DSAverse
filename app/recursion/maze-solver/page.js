@@ -12,23 +12,23 @@ const quizQuestions = [
     {
         question: "What does the maze solver do when it hits a dead end?",
         options: [
-            "It restarts from the beginning",
-            "It marks the cell as a wall and tries a different route",
-            "It unmarks the cell as visited and removes it from the path (backtrack)",
-            "It signals that the maze has no solution"
+            "It restarts from the beginning and avoids the cells it used before",
+            "It turns the cell into a wall and starts another route from the entrance",
+            "It signals that the maze has no solution",
+            "It takes the cell off the path and steps back to the previous one"
         ],
-        correct: 2,
+        correct: 3,
         explanation: "Backtracking sets visited[row][col] = false and pops the cell from path. This allows the algorithm to try different directions when revisiting the parent cell."
     },
     {
         question: "Why is a 'visited' array necessary in recursive maze solving?",
         options: [
-            "To count the total number of steps taken",
-            "To prevent infinite loops — without it we could revisit cells endlessly",
+            "To count how many steps have been taken since the start",
             "To store the final solution path",
-            "To mark walls in the maze"
+            "To remember which cells of the maze are walls and which are open",
+            "To avoid walking round the same cells for ever"
         ],
-        correct: 1,
+        correct: 3,
         explanation: "Without tracking visited cells, the recursive solver could bounce back and forth between adjacent cells forever. The visited array ensures each cell is explored at most once."
     },
     {
@@ -36,10 +36,10 @@ const quizQuestions = [
         options: [
             "Up, left, right, down",
             "Random order each time",
-            "Toward the goal first",
-            "Right, down, left, up"
+            "Right, down, left, up",
+            "Toward the goal first"
         ],
-        correct: 3,
+        correct: 2,
         explanation: "The implementation tries directions in order: right (0,+1), down (+1,0), left (0,-1), up (-1,0). This determines the specific path found, though any valid path exists if the maze is solvable."
     }
 ];
