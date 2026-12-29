@@ -162,14 +162,14 @@ const quizQuestions = [
     },
     {
         question: 'A sends some non-zero vector to 0. What follows?',
-        options: ['A has rank 3', 'det A = 0 and A has no inverse', 'A is the zero matrix', 'A must be a rotation'],
+        options: ['A has rank 3 and is invertible', 'det A = 0 and A has no inverse', 'A must be the zero matrix', 'A must be a rotation about that vector'],
         correct: 1,
         explanation: 'If Av = 0 with v ≠ 0, then v and 0 both land on 0, so A cannot be undone and space has been flattened: det A = 0 and the rank is less than 3. A need not be all zeros.',
     },
     {
         question: 'Everything A outputs lies on one line through the origin. What is A\'s rank?',
-        options: ['3', '2', '0', '1'],
-        correct: 3,
+        options: ['3', '2', '1', '0'],
+        correct: 2,
         explanation: 'The rank is the dimension of the column space — the set of all outputs. A line is one-dimensional, so the rank is 1 and the nullity is 2.',
     },
 ];
