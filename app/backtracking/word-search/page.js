@@ -60,28 +60,28 @@ const quizQuestions = [
         question: "What does backtracking do when a grid cell doesn't match the next character of the target word?",
         options: [
             "Marks the cell permanently as visited and skips it",
-            "Stops the entire search and returns not found",
             "Returns immediately without modifying any state",
+            "Stops the entire search and returns not found",
             "Tries all four directions before giving up"
         ],
-        correct: 2,
+        correct: 1,
         explanation: "When a cell doesn't match, the algorithm returns immediately without changing any state — no path extension, no marking. The outer loop moves on to the next direction or starting cell."
     },
     {
         question: "Why must cells in the current path be marked as visited?",
         options: [
-            "To speed up the search",
             "To prevent using the same cell twice in one path",
+            "To speed up the search",
             "To mark cells that have been fully explored",
             "Required by the grid data structure"
         ],
-        correct: 1,
+        correct: 0,
         explanation: "A word can't reuse the same cell. Marking cells on the current path prevents cycles — without this, the search could loop back and match the same cell multiple times."
     },
     {
         question: "What is the time complexity of Word Search on an m×n grid for a word of length L?",
-        options: ["O(m×n×L)", "O(m×n×4^L)", "O(m×n×log L)", "O(4^(m×n))"],
-        correct: 1,
+        options: ["O(m×n×L)", "O(m×n×log L)", "O(4^(m×n))", "O(m×n×4^L)"],
+        correct: 3,
         explanation: "From each starting cell (m×n options), DFS explores up to 4 directions at each of L steps, giving O(m×n×4^L). In practice, mismatches prune most branches early."
     }
 ];
