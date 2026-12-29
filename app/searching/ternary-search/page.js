@@ -11,25 +11,25 @@ const INITIAL_TARGET = 25;
 const quizQuestions = [
     {
         question: "Ternary search divides the search space into how many parts each iteration?",
-        options: ["2", "3", "4", "log n"],
-        correct: 1,
+        options: ["2", "4", "3", "log n"],
+        correct: 2,
         explanation: "Ternary search uses two midpoints (mid1 and mid2) to divide the range [left, right] into three equal thirds. Depending on the comparisons, one third is eliminated each iteration."
     },
     {
         question: "How many element comparisons does ternary search make per iteration?",
-        options: ["1", "2", "3", "log n"],
-        correct: 1,
+        options: ["1", "3", "log n", "2"],
+        correct: 3,
         explanation: "Ternary search compares the target against arr[mid1] AND arr[mid2] each iteration — 2 comparisons per step. Binary search makes only 1 comparison per step."
     },
     {
         question: "Despite dividing into 3 parts per step, ternary search is not faster than binary search. Why?",
         options: [
-            "Arrays must be much larger for it to matter",
-            "2 comparisons x log3(n) steps is approximately 1.26 x log2(n), worse than 1 x log2(n) for binary",
-            "Ternary search has more memory overhead",
-            "Ternary search cannot find elements at odd indices"
+            "It is faster, but only once the array holds millions of elements",
+            "It needs extra memory to store the third part of the array",
+            "Ternary search cannot find elements at odd indices",
+            "It makes fewer steps, but each one needs 2 comparisons"
         ],
-        correct: 1,
+        correct: 3,
         explanation: "Total comparisons: ternary = 2 x log3(n) = 2 x 0.631 x log2(n) = 1.26 x log2(n), binary = 1 x log2(n). Ternary search actually makes MORE total comparisons despite halving fewer times. Binary search wins in practice."
     }
 ];
