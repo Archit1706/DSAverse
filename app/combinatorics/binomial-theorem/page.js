@@ -111,25 +111,25 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'What is the coefficient of a²b³ in (a + b)⁵?',
-        options: ['5', '6', '15', '10'],
-        correct: 3,
+        options: ['5', '10', '6', '15'],
+        correct: 1,
         explanation: 'Choose which 3 of the 5 brackets supply a b: C(5, 3) = 10. The other 2 brackets supply a.',
     },
     {
         question: 'Why does (a + b)³ have 8 terms before like terms are collected?',
         options: [
-            'Because 3 × 3 = 9, minus one',
-            'Each of the 3 brackets contributes either a or b, giving 2 × 2 × 2 = 8 picks',
+            'The exponent 3 is multiplied by itself, and one term cancels',
+            'Each of the 3 brackets offers 2 choices, giving 2 × 2 × 2 picks',
             'Because the cube has 8 corners',
-            'Because 1 + 3 + 3 + 1 = 8 is a coincidence',
+            'The coefficients 1, 3, 3 and 1 are doubled before collecting terms',
         ],
         correct: 1,
         explanation: 'Multiplying out takes one term from every bracket. Two choices per bracket and three brackets give 2³ = 8 picks — the 8 blocks of the cube — which group into 1 + 3 + 3 + 1.',
     },
     {
         question: 'Expand (x + 1)⁴. What is the coefficient of x²?',
-        options: ['4', '6', '2', '1'],
-        correct: 1,
+        options: ['6', '4', '2', '1'],
+        correct: 0,
         explanation: 'With a = x and b = 1 the x² term is C(4, 2) x² · 1² = 6x². Setting b = 1 leaves the binomial coefficients as the coefficients of the polynomial.',
     },
 ];
