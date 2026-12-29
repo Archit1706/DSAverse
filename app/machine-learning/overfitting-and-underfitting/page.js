@@ -256,25 +256,25 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'As the polynomial degree rises from 0 to 11 on twelve training points, what happens to training error?',
-        options: ['It traces a U, like validation error', 'It never rises, reaching 0 at degree 11', 'It rises steadily', 'It stays the same'],
-        correct: 1,
+        options: ['It never rises, reaching 0 at degree 11', 'It traces a U, like validation error', 'It rises steadily', 'It stays the same'],
+        correct: 0,
         explanation: 'Each degree can imitate every lower degree (set the new coefficient to 0), so the least-squares training error can only fall. With 12 coefficients and 12 points it interpolates exactly: training error 0.',
     },
     {
         question: 'A model has very low training error and high validation error. What is it doing?',
-        options: ['Underfitting: it is too simple', 'Overfitting: it has learned the noise in the training set', 'It is perfectly fitted', 'The validation set must be broken'],
-        correct: 1,
+        options: ['Underfitting: it is too simple for the data', 'It is perfectly fitted', 'Nothing wrong: the validation set must be broken', 'Overfitting: it has learned the noise'],
+        correct: 3,
         explanation: 'The gap between training and validation error is the signature of overfitting (high variance). Underfitting shows high error on both.',
     },
     {
         question: 'An L2 penalty λ·Σc² is added to a degree-11 fit. What happens as λ grows from tiny to very large?',
         options: [
-            'Validation error only ever falls',
-            'Coefficients shrink; validation error first falls (less overfitting), then rises again (underfitting)',
+            'Validation error keeps falling, because smaller coefficients are better',
             'Training error falls to 0',
-            'Nothing — the penalty only matters for neural networks',
+            'Nothing changes: the penalty matters only for neural networks',
+            'Coefficients shrink; validation error falls, then rises again',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'A small λ tames the wild coefficients and improves validation error; a huge λ flattens the curve towards a constant and underfits. λ is a dial along the same bias–variance trade-off as the degree.',
     },
 ];
