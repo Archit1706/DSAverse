@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: "Distance Vector Routing – Bellman-Ford, Count-to-Infinity, Poison Reverse",
+    title: 'Distance Vector Routing – Bellman-Ford Visualizer',
     description: "Watch routers exchange distance vectors round by round until their tables converge, then fail a link and see bad news count to infinity — and how split horizon with poison reverse stops two-router loops but not longer ones.",
     keywords: ["distance vector routing", "Bellman-Ford", "RIP", "count to infinity", "split horizon", "poison reverse", "routing table", "routing loop", "convergence", "routing protocol"],
     openGraph: {
