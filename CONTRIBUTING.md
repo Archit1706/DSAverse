@@ -110,6 +110,7 @@ The scripts you will use:
 | `npm run build` | Regenerates the learning data in `data/`, then builds for production |
 | `npm start` | Serves the production build |
 | `npm run lint` | ESLint over the `.js` / `.mjs` files |
+| `npm test` | The property suites in `tests/`; add a filter, as in `npm test -- transformers` |
 
 Stop the dev server before running `npm run build` — the two share the `.next` directory, and building underneath a running dev server leaves pages that render but never respond to clicks. If that happens, delete `.next` and restart the dev server.
 
@@ -218,8 +219,9 @@ There is no unit-test runner in this project. Before opening a pull request:
 
 -   `npm run build` must succeed. Next.js is configured not to fail on lint or type errors, so the build is what catches broken JSX.
 -   `npm run lint` must report no errors.
+-   `npm test -- <section>` must pass for every section you changed that has suites.
 -   Step through every page you changed in the browser, to the end, with no console errors, at desktop and phone widths.
--   For a new algorithm, check the step generator against an independent implementation on a few hundred random inputs — for example, that a sort's final array is sorted, or that a shortest-path page agrees with a direct computation. A short Node script is enough; include what you checked in the pull request.
+-   For a new algorithm, check the step generator against an independent implementation on a few hundred random inputs — for example, that a sort's final array is sorted, or that a shortest-path page agrees with a direct computation. Put it in `tests/<section>/<slug>.test.mjs`, where `npm test` picks it up.
 
 ## Pull Request Process
 
