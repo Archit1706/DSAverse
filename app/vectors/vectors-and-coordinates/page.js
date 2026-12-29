@@ -174,8 +174,8 @@ const quizQuestions = [
     {
         question: 'Two arrows have the same length and point the same way, but start at different points. Are they the same vector?',
         options: [
-            'Yes — a vector records only a length and a direction',
-            'No — their tails are different',
+            'Yes: only length and direction matter',
+            'No: their tails are at different points',
             'Only if one of them starts at the origin',
             'Only if they overlap',
         ],
