@@ -9,29 +9,29 @@ const quizQuestions = [
     {
         question: "What makes skew heaps 'self-adjusting' and different from leftist heaps?",
         options: [
-            "Skew heaps maintain null path length at every node",
-            "Skew heaps unconditionally swap left and right children during every merge step",
-            "Skew heaps use a separate balance counter per node",
+            "They swap left and right children at every merge step",
+            "They store a null path length at every node and swap only when it is violated",
+            "They keep a balance counter per node and rotate when it reaches two",
             "Skew heaps only allow insertion, not extraction"
         ],
-        correct: 1,
+        correct: 0,
         explanation: "In skew heaps, after recursively merging the right subtree, the children are always unconditionally swapped — no condition checked, no npl stored. This simple rule provides amortized O(log n) performance without any bookkeeping."
     },
     {
         question: "What is the amortized time complexity of merging two skew heaps of sizes m and n?",
-        options: ["O(1)", "O(m + n)", "O(log(m + n))", "O(m × n)"],
-        correct: 2,
+        options: ["O(1)", "O(log(m + n))", "O(m + n)", "O(m × n)"],
+        correct: 1,
         explanation: "Merge runs in O(log(m+n)) amortized time. Individual operations can be O(n) worst case, but the unconditional swap self-balances the heap over a sequence of operations, giving the O(log n) amortized guarantee."
     },
     {
         question: "Skew heap differs from leftist heap in that skew heap:",
         options: [
-            "Stores npl but conditionally skips the swap",
-            "Requires no extra metadata per node and always swaps children",
-            "Uses a rank field instead of npl",
+            "Always swaps children and stores nothing extra",
+            "Stores npl but skips the swap when the subtrees are equal",
+            "Uses a rank field instead of npl to choose which side to merge",
             "Only works as a max-heap, not min-heap"
         ],
-        correct: 1,
+        correct: 0,
         explanation: "Skew heap stores no extra per-node metadata (no npl, no rank) and always swaps children after every merge step. Leftist heap stores npl and only swaps when npl(left) < npl(right). Skew is simpler to implement."
     }
 ];
