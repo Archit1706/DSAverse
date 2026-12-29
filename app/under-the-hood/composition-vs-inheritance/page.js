@@ -228,20 +228,20 @@ const QUIZ = [
     {
         question: 'Which relationship is composition designed to model?',
         options: [
-            '"is-a" — a subtype of another class',
-            '"has-a" — an object built from other objects it holds and delegates to',
-            '"calls" — one function invoking another',
+            '"has-a": an object that holds other objects',
+            '"is-a": an object that is a subtype of another class',
+            '"calls": one function that invokes another function',
             '"is-equal-to" — value equality',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'Composition models has-a: an object holds other objects as fields and reuses their behavior by delegating to them (Car has-a Engine). Inheritance models is-a — a subtype relationship. Choosing the honest relationship keeps designs clean.',
     },
     {
         question: 'What is the "fragile base class problem"?',
         options: [
-            'Base classes use too much memory',
-            'A change to a base class can silently break its subclasses that depend on its internals',
-            'You cannot create instances of a base class',
+            'Base classes use more memory with every subclass that is added',
+            'A change to a base class can silently break its subclasses',
+            'A base class cannot be instantiated once it has any subclasses',
             'Base classes run slower than subclasses',
         ],
         correct: 1,
@@ -250,12 +250,12 @@ const QUIZ = [
     {
         question: 'Why can composition swap a behavior at runtime when inheritance cannot?',
         options: [
-            'Composition disables type checking',
-            'A composed component is just a held object behind an interface, so it can be reassigned; a base class is fixed at compile time',
-            'Inheritance is slower',
+            'The component is a held object, so it can be replaced',
+            'Composition turns off type checking, so any object will be accepted',
+            'Inheritance is slower, so the change would not finish in time',
             'Composed objects live on the stack',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'A composed part is a field the object delegates to, so you can assign a different implementation of the same interface at runtime (the Strategy pattern). A class\'s base is welded in at definition time and cannot change while the program runs.',
     },
 ];
