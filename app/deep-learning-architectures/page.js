@@ -3,9 +3,13 @@ import { ArrowLeft, Layers, Grid3x3, Shrink, PenLine, Repeat, DoorOpen, ArrowRig
 import AiPathRibbon from '@/components/ml/AiPathRibbon';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the suffix.
-    title: 'Deep Learning Architectures',
+    title: 'Deep Learning Architectures – CNN, RNN and LSTM',
     description: 'The architectures that made deep learning work: convolution and pooling, a real CNN reading handwritten digits, recurrent networks, LSTM and GRU gates, sequence-to-sequence models, residual connections and autoencoders — every number computed in your browser.',
+    openGraph: {
+        title: 'Deep Learning Architectures – DSAverse',
+        description: 'The architectures that made deep learning work: convolution and pooling, a real CNN reading handwritten digits, recurrent networks, LSTM and GRU gates, sequence-to-sequence models, residual connections and autoencoders — every number computed in your browser.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* AI cards describe a page by its key formula and the page it builds on, in
