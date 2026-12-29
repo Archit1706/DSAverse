@@ -312,8 +312,8 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'A condition affects 1% of people. A test that says "no" to everyone has what accuracy?',
-        options: ['1%', '50%', '99%', 'It is undefined'],
-        correct: 2,
+        options: ['1%', '50%', 'It is undefined', '99%'],
+        correct: 3,
         explanation: 'It is right about the 99% who are healthy and wrong about the 1% who are not: 99% accurate, recall 0. With rare positives, accuracy rewards doing nothing.',
     },
     {
@@ -325,10 +325,10 @@ const quizQuestions = [
     {
         question: 'A classifier has an ROC AUC of 0.85. What does that mean?',
         options: [
-            'It is 85% accurate',
-            'A random positive scores higher than a random negative 85% of the time',
+            'It classifies 85% of new examples correctly at the best threshold',
+            'A random positive outscores a random negative 85% of the time',
             'Its precision is 0.85',
-            '85% of points score above 0.5',
+            '85% of the positive points have a score above 0.5',
         ],
         correct: 1,
         explanation: 'AUC measures ranking, not any one threshold: it equals the fraction of positive–negative pairs that the scores put in the right order.',
