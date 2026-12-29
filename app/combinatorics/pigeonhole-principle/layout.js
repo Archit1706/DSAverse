@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Pigeonhole Principle Visualizer – Forced Collisions and the Handshake Puzzle',
+    title: 'Pigeonhole Principle Visualizer – With Examples',
     description: 'Drop pigeons into holes as kindly as possible and watch a collision become unavoidable: n pigeons in m holes force a hole with at least ⌈n / m⌉. Then a surprise: in any group of people, two have shaken the same number of hands — try to build a counterexample.',
     keywords: ['pigeonhole principle', 'generalized pigeonhole principle', 'ceiling n over m', 'handshake problem', 'socks problem', 'existence proof', 'combinatorics'],
     openGraph: {
