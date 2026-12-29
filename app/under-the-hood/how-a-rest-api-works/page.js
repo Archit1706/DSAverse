@@ -624,9 +624,9 @@ const QUIZ = [
     {
         question: 'A request fails with 401 Unauthorized. Whose problem is it, and why?',
         options: [
-            'The server crashed — it is a server-side bug',
-            'The client — authentication failed (missing or invalid token)',
-            'The network dropped the connection',
+            "The server's: it crashed while handling the request",
+            "The client's: its token is missing or invalid",
+            "The network's: the connection dropped before the reply",
             'The resource was permanently moved',
         ],
         correct: 1,
@@ -635,12 +635,12 @@ const QUIZ = [
     {
         question: 'What does it mean that REST is "stateless"?',
         options: [
-            'The server never stores any data anywhere',
-            'Each request must carry everything the server needs; the server keeps no memory between requests',
-            'The client cannot send data, only receive it',
+            'Each request carries everything the server needs',
+            'The server never stores any data, not even in a database',
+            'The client cannot send data to the server, only receive it',
             'Responses are never cached',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'Stateless means the server holds no session memory between requests — each request is self-contained (e.g. it carries its own auth token). Data still lives in the database; it is the per-client conversation state that the server does not keep. This is what lets any server handle any request.',
     },
 ];
