@@ -5,9 +5,13 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the suffix.
-    title: 'Integral Calculus',
+    title: 'Integral Calculus Visualizer – Integrals and Area',
     description: 'Interactive integral calculus: Riemann sums, signed area, the Fundamental Theorem of Calculus, substitution, integration by parts, area between curves, volumes of revolution in 3D, and numerical integration.',
+    openGraph: {
+        title: 'Integral Calculus Visualizer – DSAverse',
+        description: 'Interactive integral calculus: Riemann sums, signed area, the Fundamental Theorem of Calculus, substitution, integration by parts, area between curves, volumes of revolution in 3D, and numerical integration.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* Math cards describe a page by its key formula and the page it builds on,
