@@ -137,8 +137,8 @@ function layoutTree(node, depth = 0, counter = { n: 0 }) {
 const quizQuestions = [
     {
         question: 'What is the time complexity of binary search?',
-        options: ['O(n)', 'O(n²)', 'O(log n)', 'O(n log n)'],
-        correct: 2,
+        options: ['O(n)', 'O(log n)', 'O(n²)', 'O(n log n)'],
+        correct: 1,
         explanation: 'Binary search halves the search space at each step. Starting from n, after k steps the space is n/2^k. When n/2^k = 1, k = log₂(n).',
     },
     {
@@ -149,8 +149,8 @@ const quizQuestions = [
     },
     {
         question: 'In the worst case, how many comparisons does binary search make on an array of 16 elements?',
-        options: ['4', '5', '8', '16'],
-        correct: 1,
+        options: ['4', '8', '5', '16'],
+        correct: 2,
         explanation: 'log₂(16) = 4 splits, but you need one final comparison to confirm found or not-found — so 5 comparisons in the worst case.',
     },
 ];
