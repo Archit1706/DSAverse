@@ -18,9 +18,9 @@ import SourceChip from '@/components/ml/SourceChip';
 import InCode from '@/components/ml/InCode';
 import Tex from '@/components/math/Tex';
 import { usePredict, PredictPrompt } from '@/components/PredictStep';
-import TourPlayer, {
+import GuidedPlayer, {
     useStepPlayback, ExplanationBox, ModeTabs, Misconception, BreakNote, LoadingCard, LoadError, FormulaPanel, Card, Segmented,
-} from '@/components/ml/TourKit';
+} from '@/components/ml/GuidedPlayer';
 
 /* ── what the mask is for ──────────────────────────────────
    A GPT is trained to predict token i + 1 at every position i, all in one
@@ -536,9 +536,9 @@ export default function CausalMaskingPage() {
                                         className={`text-xs px-2.5 py-1 rounded-lg border ${presetIndex === k ? 'border-indigo-400 bg-indigo-500/15 text-indigo-100' : 'border-slate-700 text-slate-400 hover:border-indigo-500'}`}>{pr.label}</button>
                                 ))}
                             </div>
-                            <TourPlayer acts={ACTS} steps={stepHistory} play={play} predict={predict} accent="indigo" minHeight="min-h-[300px]">
+                            <GuidedPlayer acts={ACTS} steps={stepHistory} play={play} predict={predict} accent="indigo" minHeight="min-h-[300px]">
                                 <VisualizationPanel step={step} model={model} />
-                            </TourPlayer>
+                            </GuidedPlayer>
                             {predict.prompt && <PredictPrompt predict={predict} accent="indigo" />}
                             <ExplanationBox text={step?.explanation} predict={predict} accent="indigo" />
                             {tex && <FormulaPanel><div className="overflow-x-auto"><Tex block>{tex}</Tex></div></FormulaPanel>}
