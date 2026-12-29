@@ -144,20 +144,20 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'On an interval, f′ > 0 and f″ < 0. What does the graph of f look like there?',
-        options: ['Falling, bending up', 'Rising, bending down', 'Rising, bending up', 'Flat'],
-        correct: 1,
+        options: ['Falling, bending up', 'Rising, bending up', 'Rising, bending down', 'Flat'],
+        correct: 2,
         explanation: 'f′ > 0 means f is increasing. f″ < 0 means f′ is decreasing — the slope is getting smaller — so the curve rises ever more gently, bending down like the top of a hill.',
     },
     {
         question: 'f′(2) = 0 and f″(2) = 5. What is at x = 2?',
-        options: ['A local maximum', 'A local minimum', 'An inflection point', 'Nothing can be said'],
-        correct: 1,
+        options: ['A local maximum', 'An inflection point', 'Nothing can be said', 'A local minimum'],
+        correct: 3,
         explanation: 'The tangent is flat, and the curve bends up (f″ > 0), so x = 2 sits at the bottom of a cup: a local minimum. This is the second-derivative test.',
     },
     {
         question: 'Where does f′ reach its own peak or valley?',
-        options: ['Where f has a maximum', 'Where f crosses zero', 'At an inflection point of f', 'Where f″ is largest'],
-        correct: 2,
+        options: ['Where f has a maximum or a minimum', 'Where f crosses zero from below', 'Where f″ has its largest value', 'At an inflection point of f'],
+        correct: 3,
         explanation: 'f′ turns around where its slope, f″, changes sign — and that is exactly an inflection point of f. The steepest point of an S-shaped curve is its inflection point.',
     },
 ];
