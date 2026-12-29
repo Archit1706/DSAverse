@@ -207,9 +207,9 @@ const quizQuestions = [
     {
         question: 'Why are the scores divided by √dₖ?',
         options: [
-            'To make the computation faster',
-            'The dot product of two d-dimensional vectors grows in spread like √d; dividing keeps scores near size 1 so softmax does not saturate',
-            'To turn the scores into probabilities',
+            'To make the computation faster by keeping the numbers small',
+            'To stop large dot products from saturating softmax',
+            'To turn the scores into probabilities that add up to 1',
             'To stop tokens from attending to the future',
         ],
         correct: 1,
@@ -217,14 +217,14 @@ const quizQuestions = [
     },
     {
         question: 'For T tokens and a head size of 16, what shape is QKᵀ?',
-        options: ['[T, 16]', '[16, 16]', '[T, T]', '[16, T]'],
-        correct: 2,
+        options: ['[T, 16]', '[T, T]', '[16, 16]', '[16, T]'],
+        correct: 1,
         explanation: 'Q is [T, 16] and Kᵀ is [16, T], so QKᵀ is [T, T]: one score for every query–key pair.',
     },
     {
         question: 'What are the attention weights above the diagonal after the causal mask and softmax?',
-        options: ['Small but positive', 'Exactly 0', 'Negative', 'Equal to the diagonal'],
-        correct: 1,
+        options: ['Small but positive', 'Negative', 'Equal to the diagonal', 'Exactly 0'],
+        correct: 3,
         explanation: 'The mask sets those scores to −∞, and e^(−∞) = 0, so after softmax those weights are exactly zero. The weight below and on the diagonal still sums to 1 in every row.',
     },
 ];
