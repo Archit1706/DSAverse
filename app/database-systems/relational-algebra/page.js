@@ -218,18 +218,18 @@ const quizQuestions = [
     {
         question: 'Why does π_eid(Employee) − π_mgr(Dept) need a rename first?',
         options: [
-            'Difference only works on numbers',
-            'Both sides must have the same schema, and eid and mgr are different attribute names',
-            'To remove duplicates',
-            'It does not need one',
+            'Both sides must have the same schema, and eid and mgr differ',
+            'Difference works only on numbers, so the ids must be converted first',
+            'Without a rename, the difference would keep duplicate employees',
+            'It does not need one: both columns already hold employee ids',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'Union, difference and intersection need union-compatible inputs: the same attributes. ρ renames mgr to eid so the two relations line up.',
     },
     {
         question: 'Which operator can make a relation larger than either of its inputs?',
-        options: ['σ selection', 'π projection', '⋈ join', '− difference'],
-        correct: 2,
+        options: ['σ selection', '⋈ join', 'π projection', '− difference'],
+        correct: 1,
         explanation: 'A join pairs tuples, so its output can be as large as the product of the inputs. Selection, projection and difference can only keep or drop what they are given.',
     },
 ];
