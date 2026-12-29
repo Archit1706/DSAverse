@@ -245,22 +245,22 @@ const quizQuestions = [
         question: 'After softmax, what is true of one row of attention weights?',
         options: [
             'Exactly one weight is 1 and the rest are 0',
-            'Some weights can be negative',
-            'They are positive and add up to 1, so the output is a weighted average of the value vectors',
-            'They add up to the number of tokens',
+            'They are positive and add up to 1',
+            'Some weights can be negative, if a score was negative',
+            'They add up to the number of tokens in the row',
         ],
-        correct: 2,
+        correct: 1,
         explanation: 'Softmax makes every weight positive and the row sum to 1. The output is a blend of value vectors — sometimes dominated by one token, as with “She” and “Mia”, often spread over several.',
     },
     {
         question: 'In a GPT-style model, why is the weight from a token to any later token exactly 0?',
         options: [
-            'Their scores are set to −∞ before softmax (the causal mask), so a token can never see the future',
             'Later tokens have zero vectors until they are generated',
             'The model learned during training that later words do not matter',
             'Softmax always gives the last positions a weight of 0',
+            'The causal mask sets their scores to −∞ before softmax',
         ],
-        correct: 0,
+        correct: 3,
         explanation: 'During training the model predicts every position at once, so position i must not see the token it is trying to predict. Setting those scores to −∞ makes e^score = 0, and the weights come out exactly 0.',
     },
 ];
