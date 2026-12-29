@@ -9,8 +9,8 @@ import { usePredict, PredictToggle, PredictPrompt } from '@/components/PredictSt
 const quizQuestions = [
     {
         question: 'All processes arrive at time 0. Which non-preemptive policy gives the lowest possible average waiting time?',
-        options: ['FCFS', 'SJF', 'Priority', 'They all give the same average'],
-        correct: 1,
+        options: ['FCFS', 'Priority', 'They all give the same average', 'SJF'],
+        correct: 3,
         explanation: 'Running the shortest job first moves a short wait in front of every long one, and an exchange argument shows no other order can do better. That is why SJF is provably optimal for average waiting time — the catch is that real burst lengths are not known in advance.',
     },
     {
@@ -21,8 +21,8 @@ const quizQuestions = [
     },
     {
         question: 'Under SJF or Priority scheduling, a long or low-priority job may wait forever if short or urgent jobs keep arriving. What is the standard fix?',
-        options: ['Make the time quantum smaller', 'Switch to FCFS whenever the queue is long', 'Aging — raise a process\'s priority the longer it waits', 'Run the longest job first'],
-        correct: 2,
+        options: ['Make the time quantum smaller, so that every job gets a turn', "Raise a process's priority the longer it waits", 'Switch to FCFS whenever the ready queue gets too long', 'Run the longest job first whenever two are waiting'],
+        correct: 1,
         explanation: 'Aging gradually increases the priority of a waiting process, so it eventually becomes the most urgent and runs. It bounds the wait without giving up the policy\'s preference for short or urgent work.',
     },
 ];
