@@ -8,20 +8,20 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What is the time complexity of accessing an element at index k in a linked list?",
-        options: ["O(1) — direct address calculation", "O(log k) — binary search", "O(k) — must traverse from head", "O(n²) — nested traversal"],
-        correct: 2,
+        options: ["O(k) — must traverse from head", "O(1) — direct address calculation", "O(log k) — binary search", "O(n²) — nested traversal"],
+        correct: 0,
         explanation: "Linked lists have no direct indexing. You must start at the head and follow k next pointers — O(k) which is O(n) worst case."
     },
     {
         question: "Why is inserting at the head of a linked list O(1)?",
-        options: ["It uses a cache for quick access", "No traversal needed — just create a node and update head", "The head is stored in a hash map", "Linked lists pre-allocate head space"],
-        correct: 1,
+        options: ["The list keeps a cache of free positions near its head", "The address of the head is stored in a hash map, so it is found at once", "It only creates a node and updates the head pointer", "Linked lists pre-allocate spare space before the first node"],
+        correct: 2,
         explanation: "Head insertion: create node, set node.next = head, set head = node. No traversal. This is O(1) regardless of list size."
     },
     {
         question: "Which scenario gives the linked list a clear advantage over an array?",
-        options: ["Frequent random access by index", "Frequent insertions and deletions at arbitrary positions", "Sorting large datasets quickly", "Storing data with predictable size"],
-        correct: 1,
+        options: ["Frequent random access to elements by their index", "Scanning a large dataset with as few cache misses as possible", "Frequent insertions and deletions at a known node", "Storing data with predictable size"],
+        correct: 2,
         explanation: "Linked lists excel at insert/delete at known positions — update 2 pointers, O(1). Arrays need to shift O(n) elements."
     }
 ];
