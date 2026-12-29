@@ -207,11 +207,11 @@ const quizQuestions = [
         question: 'In cross-attention, where do the queries, keys and values come from?',
         options: [
             'All three from the encoder',
-            'Queries from the decoder; keys and values from the encoder',
             'Queries from the encoder; keys and values from the decoder',
+            'Queries from the decoder; keys and values from the encoder',
             'All three from the decoder',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'The side that is writing asks (queries); the source it reads supplies keys to match and values to blend. So the output has one row per decoder position.',
     },
     {
@@ -219,21 +219,21 @@ const quizQuestions = [
         options: [
             'Decoder-only; each token sees only earlier tokens',
             'Encoder-decoder; cross-attention only',
-            'Encoder-only; every token sees every token, both directions',
             'Decoder-only; every token sees every token',
+            'Encoder-only; every token sees every token, both directions',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'BERT is an encoder with no mask, trained to fill in masked words from both sides. That makes it good at understanding text and unsuited to generating it left to right.',
     },
     {
         question: 'Why does cross-attention not need a causal mask?',
         options: [
-            'Because softmax already ignores future tokens',
-            'Because the whole source is known before decoding starts, so no source word is "the future"',
-            'Because the decoder has no future tokens',
+            'Softmax already gives every future token a weight of zero',
+            'The decoder produces all of its output tokens at the same time',
+            'The whole source is known before decoding starts',
             'It does need one; T5 masks it',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'Only the decoder\'s own future is unknown. The source sentence is complete, and reading ahead in it is often necessary: French puts most adjectives after the noun.',
     },
 ];
