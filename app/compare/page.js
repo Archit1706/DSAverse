@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { pageIndex } from '@/data/pageIndex';
 import { SUBJECTS } from '@/data/subjects';
+import { COMPARISONS } from '@/data/comparisons';
 
 const BY_ROUTE = Object.fromEntries(pageIndex.map(p => [p.route, p]));
 const MAX_COLUMNS = 3;
@@ -214,6 +215,13 @@ export default function ComparePage() {
                             <Shuffle className="w-3 h-3" />Surprise me
                         </button>
                     </div>
+                </div>
+
+                <div className="mb-6 text-sm text-slate-400 flex flex-wrap gap-x-4 gap-y-1.5">
+                    <span>Written guides:</span>
+                    {COMPARISONS.map(c => (
+                        <Link key={c.slug} href={`/compare/${c.slug}`} className="text-indigo-400 hover:text-indigo-300 underline underline-offset-2">{c.title}</Link>
+                    ))}
                 </div>
 
                 {/* Column heads */}
