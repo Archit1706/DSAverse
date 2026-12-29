@@ -2,8 +2,13 @@ import Link from 'next/link';
 import { ArrowLeft, Monitor, Globe, Zap, Code2, Cpu, Layers, Construction } from 'lucide-react';
 
 export const metadata = {
-    title: 'Under the Hood',
+    title: 'How Computers Work Under the Hood – Visualized',
     description: 'Visualize what really happens inside computers — DNS resolution, TCP/TLS handshakes, Python bytecode, CPU caches, garbage collection, and more.',
+    openGraph: {
+        title: 'How Computers Work Under the Hood – DSAverse',
+        description: 'Visualize what really happens inside computers — DNS resolution, TCP/TLS handshakes, Python bytecode, CPU caches, garbage collection, and more.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 const tracks = [
