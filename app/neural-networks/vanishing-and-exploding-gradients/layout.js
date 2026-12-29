@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Vanishing and Exploding Gradients – Following a Gradient Back Through 12 Layers',
+    title: 'Vanishing and Exploding Gradients Visualizer',
     description: 'Follow a gradient backwards through a 12-layer network and watch it multiply by one factor per layer: shrinking to 10⁻¹¹ with sigmoid, still vanishing with ReLU at PyTorch’s default weight scale, exploding when the weights are twice too big, and keeping its size with He initialisation. Every number computed in your browser.',
     keywords: ['vanishing gradients', 'exploding gradients', 'backpropagation', 'sigmoid', 'ReLU', 'He initialization', 'Xavier initialization', 'weight initialization', 'deep networks', 'neural networks'],
     openGraph: {
