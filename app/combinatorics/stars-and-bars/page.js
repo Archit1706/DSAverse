@@ -160,12 +160,12 @@ const quizQuestions = [
     {
         question: 'Why does a row of n stars and k − 1 bars count distributions of identical items into k bins?',
         options: [
-            'Because the stars are arranged in order',
-            'Each row decodes to exactly one distribution and each distribution to exactly one row, so the two counts are equal',
-            'Because bars are identical too, so we divide by k!',
+            'The stars can be put in order in exactly as many ways as the bins can',
+            'The bars are identical too, so the k! orderings of the bins cancel out',
+            'Each row matches exactly one distribution, and each distribution one row',
             'It only works when no bin is empty',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'The stars between consecutive bars are a bin\'s count. Matching the two sets one-to-one means counting either one counts the other — and rows are easy to count: choose the bar positions.',
     },
 ];
