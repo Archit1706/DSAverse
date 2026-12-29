@@ -264,23 +264,23 @@ const quizQuestions = [
     {
         question: 'In asymmetric distance computation (ADC), what gets quantized?',
         options: [
-            'Only the stored vectors; the query stays exact and is compared through a table of distances to the centroids',
-            'The query and the stored vectors alike, and their codes are compared',
-            'Only the query',
+            'The query and the stored vectors alike, so their codes can be compared',
+            'Only the query; the stored vectors stay exact',
+            'Only the stored vectors; the query stays exact',
             'Nothing: the table stores every exact distance',
         ],
-        correct: 0,
+        correct: 2,
         explanation: 'The query is compared with each slice\'s centroids directly, so only the stored side carries quantization error. Encoding the query too (symmetric distance) adds a second error: on MiniLM, with 48 slices of 16 centroids, recall@10 drops from 0.696 to 0.646.',
     },
     {
         question: 'Why does PQ search build a table for each query?',
         options: [
-            'To store the query in compressed form',
-            'So that every stored vector\'s distance becomes m lookups and m − 1 additions, with no multiplications',
-            'To sort the stored vectors by their codes',
+            "So that each stored vector's distance needs only m lookups",
+            'To store the query itself in the same compressed form as the vectors',
+            'To sort the stored vectors by how close their codes are to it',
             'To train the codebooks on the query',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'The table holds the squared distance from each query slice to each centroid. A stored vector is a list of centroid ids, so its distance is the sum of one table entry per slice — m lookups, however many dimensions the vectors have.',
     },
 ];
