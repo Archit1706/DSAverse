@@ -8,20 +8,20 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "When two characters match in the LCS DP table, what is dp[i][j]?",
-        options: ["max(dp[i-1][j], dp[i][j-1])", "dp[i-1][j-1] + 1", "dp[i][j-1] + 1", "dp[i-1][j] + dp[i][j-1]"],
-        correct: 1,
+        options: ["max(dp[i-1][j], dp[i][j-1])", "dp[i][j-1] + 1", "dp[i-1][j] + dp[i][j-1]", "dp[i-1][j-1] + 1"],
+        correct: 3,
         explanation: "When str1[i-1] == str2[j-1] we can extend the LCS found for the prefixes without those characters: dp[i][j] = dp[i-1][j-1] + 1."
     },
     {
         question: "What does 'subsequence' mean (compared to 'substring')?",
-        options: ["Consecutive characters only", "Characters maintain relative order but need not be consecutive", "Any rearrangement of characters", "Characters at the same positions"],
-        correct: 1,
+        options: ["The characters must be consecutive in the original string", "The characters may be rearranged in any order you like", "The characters keep their order but may have gaps", "The characters sit at the same positions in both strings"],
+        correct: 2,
         explanation: "A subsequence preserves the original order of characters but allows gaps — unlike a substring which requires consecutiveness."
     },
     {
         question: "Which real-world tool relies heavily on LCS?",
-        options: ["Hash tables", "Git diff / version control", "Binary search", "Graph shortest path"],
-        correct: 1,
+        options: ["Git diff and version control", "Hash tables, to resolve collisions", "Binary search in a sorted file", "Finding the shortest route on a map"],
+        correct: 0,
         explanation: "Git's diff algorithm uses LCS to identify which lines were added, removed, or unchanged between two file versions."
     }
 ];
