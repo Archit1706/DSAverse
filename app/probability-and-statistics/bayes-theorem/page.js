@@ -102,21 +102,21 @@ const quizQuestions = [
         options: [
             'Raising the sensitivity from 90% to 99%',
             'Testing more people at random',
-            'Lowering the false-positive rate',
             'Rounding the result',
+            'Lowering the false-positive rate',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'When most people are healthy, false positives dominate the positives. Cutting the false-positive rate shrinks that crowd directly; better sensitivity adds only a few true positives.',
     },
     {
         question: 'In Bayes\' theorem, what does P(E) in the denominator stand for in the test example?',
         options: [
-            'The chance of being sick',
-            'The test\'s sensitivity',
-            'The share of the population that tests positive, sick or not',
-            'The chance of a false positive',
+            'The share of the population that has the disease',
+            'The share of sick people who test positive',
+            'The share of healthy people who test positive by mistake',
+            'The share of everyone that tests positive',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'P(+) = P(+ | sick) P(sick) + P(+ | healthy) P(healthy): every positive test, true or false. Dividing by it is what turns the count of true positives into a share.',
     },
 ];
