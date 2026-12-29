@@ -12,34 +12,34 @@ const quizQuestions = [
     {
         question: "What does the first phase (exponential scan) of exponential search accomplish?",
         options: [
-            "It finds the target directly",
-            "It establishes a range [bound/2, bound] that contains the target",
-            "It sorts the array",
+            "It finds the target directly when the array is sorted",
+            "It sorts the part of the array that will be searched next",
+            "It finds a range that must contain the target",
             "It counts the elements"
         ],
-        correct: 1,
+        correct: 2,
         explanation: "The exponential phase doubles the bound (1, 2, 4, 8, 16...) until arr[bound] >= target. This identifies a range [bound/2, bound] where the target must be, without knowing the array size upfront."
     },
     {
         question: "After finding the range, exponential search applies which algorithm?",
         options: [
             "Linear search",
-            "Jump search",
             "Binary search",
+            "Jump search",
             "Interpolation search"
         ],
-        correct: 2,
+        correct: 1,
         explanation: "Binary search is applied on the identified range [bound/2, min(bound, n-1)]. This gives O(log n) total time since the exponential phase also takes O(log n) doublings."
     },
     {
         question: "Why is exponential search especially useful for unbounded or infinite arrays?",
         options: [
-            "It never accesses out-of-bounds indices",
-            "It finds a finite range before searching, so array size is not needed upfront",
+            "It reads the length of the array first, however long that takes",
             "It works without sorting",
-            "It uses O(n) extra space for bookkeeping"
+            "It finds a finite range before it searches",
+            "It uses O(n) extra space to remember what it has read"
         ],
-        correct: 1,
+        correct: 2,
         explanation: "Exponential search only needs to find a bound — it works even if you don't know how large the array is. Once the bound exceeds the target, binary search is applied within a known range."
     }
 ];
