@@ -27,12 +27,12 @@ const quizQuestions = [
     {
         question: 'Why would an OS prefer C-SCAN over SCAN?',
         options: [
-            'It always has a smaller total seek distance',
-            'It gives more uniform waiting times by treating the cylinders as a circular list',
+            'It gives more uniform waiting times',
+            'It always has a smaller total seek distance than SCAN',
             'It does not need to know the head position',
-            'It services requests in the order they arrive',
+            'It services requests in exactly the order in which they arrive',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'Right after SCAN reverses, the cylinders it just passed are served again soon while the far end waits longest. C-SCAN always sweeps the same way and jumps back, so every cylinder waits about one full sweep — often at the cost of extra head movement.',
     },
 ];
