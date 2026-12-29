@@ -202,14 +202,14 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'Which matrix has no inverse? (Each is written as its two rows.)',
-        options: ['(1, 0), (0, 2)', '(2, 4), (1, 2)', '(0, 1), (1, 0)', '(1, 1), (0, 1)'],
-        correct: 1,
+        options: ['(1, 0), (0, 2)', '(0, 1), (1, 0)', '(1, 1), (0, 1)', '(2, 4), (1, 2)'],
+        correct: 3,
         explanation: 'Its second row is half its first, so det = 2·2 − 4·1 = 0: it squashes the plane onto a line, and nothing can undo that. The others have determinants 2, −1 and 1.',
     },
     {
         question: 'A rotates the plane 90° counter-clockwise. What does A⁻¹ do?',
-        options: ['Rotates 90° counter-clockwise again', 'Rotates 90° clockwise', 'Reflects across the x-axis', 'Nothing'],
-        correct: 1,
+        options: ['Rotates 90° counter-clockwise again', 'Reflects across the x-axis', 'Nothing', 'Rotates 90° clockwise'],
+        correct: 3,
         explanation: 'A⁻¹ must undo A, so it turns everything back: 90° clockwise. Doing A then A⁻¹ leaves every vector where it started.',
     },
     {
