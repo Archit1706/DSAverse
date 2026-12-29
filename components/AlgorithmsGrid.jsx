@@ -6,7 +6,7 @@ import {
     GitBranch, Database, Brain, BarChart2, Cpu, Type, GitMerge, TreePine, Scissors, Share2, Monitor, Table,
     Columns3, MonitorCog, Network, DatabaseZap,
     Combine, Dice5, MoveUpRight, Grid3x3, TrendingUp, ChartArea,
-    BrainCircuit, Focus,
+    BrainCircuit, Focus, MessageSquareText, FileSearch,
 } from 'lucide-react';
 import { SUBJECTS, subjectOfSection } from '@/data/subjects';
 import { pagesBySection, pagesBySubject, totalPages, totalQuestions } from '@/data/learningStats';
@@ -368,6 +368,30 @@ const CATEGORIES = [
         hoverBorder: 'hover:border-indigo-400',
         glow:        'hover:shadow-indigo-500/20',
         badge:       'bg-indigo-500/10 text-indigo-300',
+    },
+    {
+        name:        'Language Models',
+        slug:        'language-models',
+        icon:        <MessageSquareText className="w-6 h-6" />,
+        description: 'From Tokens to Text',
+        algorithms:  ['Tokenization', 'Word Embeddings', 'Next-Token Prediction', 'Decoding Strategies', 'KV Cache', 'Why LLMs Hallucinate'],
+        gradient:    'from-cyan-500 to-sky-600',
+        border:      'border-cyan-500/30',
+        hoverBorder: 'hover:border-cyan-400',
+        glow:        'hover:shadow-cyan-500/20',
+        badge:       'bg-cyan-500/10 text-cyan-300',
+    },
+    {
+        name:        'RAG and Vector Search',
+        slug:        'rag-and-vector-search',
+        icon:        <FileSearch className="w-6 h-6" />,
+        description: 'Answers From Your Documents',
+        algorithms:  ['Sentence Embeddings', 'Chunking', 'HNSW', 'Product Quantization', 'Reranking', 'The RAG Pipeline'],
+        gradient:    'from-pink-500 to-fuchsia-600',
+        border:      'border-pink-500/30',
+        hoverBorder: 'hover:border-pink-400',
+        glow:        'hover:shadow-pink-500/20',
+        badge:       'bg-pink-500/10 text-pink-300',
     },
     // ── Tools ────────────────────────────────────────────────────────────────
     // Not sections: these sit below the subjects, and their badge names what
