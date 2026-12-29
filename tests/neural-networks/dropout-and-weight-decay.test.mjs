@@ -424,7 +424,7 @@ t.ok(m.wName({ l: 1, o: 2, i: 6 }) === 'W₂[3, 7]', 'weight names');
 // ── 9. quiz ───────────────────────────────────────────────────────────
 {
     const quiz = src.slice(src.indexOf('const quizQuestions'), src.indexOf('const codeExample'));
-    t.ok(!/\\[a-zA-Z{]/.test(quiz.replace(/\\'/g, '')) && (quiz.match(/question:/g) || []).length === 3 && (quiz.match(/correct: (\d)/g) || []).join() === 'correct: 1,correct: 0,correct: 2', 'quiz shape, no LaTeX');
+    t.ok(!/\\[a-zA-Z{]/.test(quiz.replace(/\\'/g, '')) && (quiz.match(/question:/g) || []).length === 3 && new Function(quiz.replace('const quizQuestions =', 'return'))().map(q => q.options[q.correct]).join('|') === "It passes through unchanged|It is multiplied by 1 − ηλ = 0.999|a higher training loss and a lower validation loss", 'quiz shape, no LaTeX');
     const opts = [...quiz.matchAll(/options: \[([\s\S]*?)\],/g)].map(mm => [...mm[1].matchAll(/'((?:[^'\\]|\\.)*)'/g)].map(x => x[1]));
     t.ok(opts.length === 3 && opts.every(o => o.length === 4 && new Set(o).size === 4), 'quiz options unique');
     t.ok(Math.abs((1 - 0.1 * 0.01) - 0.999) < 1e-15 && quiz.includes('1 − ηλ = 0.999'), 'quiz decay factor');
