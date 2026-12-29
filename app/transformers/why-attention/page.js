@@ -19,9 +19,9 @@ import InCode from '@/components/ml/InCode';
 import { sequential, inkOn } from '@/components/ml/colors';
 import Tex from '@/components/math/Tex';
 import { usePredict, PredictPrompt } from '@/components/PredictStep';
-import TourPlayer, {
+import GuidedPlayer, {
     useStepPlayback, ExplanationBox, ModeTabs, Misconception, BreakNote, LoadingCard, LoadError, FormulaPanel, Card,
-} from '@/components/ml/TourKit';
+} from '@/components/ml/GuidedPlayer';
 
 /* ── the models ────────────────────────────────────────────
    The two toy translators from Sequence-to-Sequence (public/models/recurrent/
@@ -637,9 +637,9 @@ export default function WhyAttentionPage() {
                                         className={`text-xs font-mono px-2.5 py-1 rounded-lg border ${presetIndex === k ? 'border-indigo-400 bg-indigo-500/15 text-indigo-100' : 'border-slate-700 text-slate-400 hover:border-indigo-500'}`}>{pr.label}</button>
                                 ))}
                             </div>
-                            <TourPlayer acts={ACTS} steps={stepHistory} play={play} predict={predict} accent="indigo" minHeight="min-h-[320px]">
+                            <GuidedPlayer acts={ACTS} steps={stepHistory} play={play} predict={predict} accent="indigo" minHeight="min-h-[320px]">
                                 <VisualizationPanel step={step} />
-                            </TourPlayer>
+                            </GuidedPlayer>
                             {predict.prompt && <PredictPrompt predict={predict} accent="indigo" />}
                             <ExplanationBox text={step?.explanation} predict={predict} accent="indigo" />
                             {tex && <FormulaPanel><div className="overflow-x-auto"><Tex block>{tex}</Tex></div></FormulaPanel>}
