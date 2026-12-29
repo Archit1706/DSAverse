@@ -8,19 +8,19 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "What is Quick Sort's average case time complexity?",
-        options: ["O(n)", "O(n²)", "O(n log n)", "O(log n)"],
-        correct: 2,
+        options: ["O(n)", "O(n²)", "O(log n)", "O(n log n)"],
+        correct: 3,
         explanation: "On average, Quick Sort's partitioning splits the array into two roughly equal halves each time, resulting in O(n log n) comparisons."
     },
     {
         question: "When does Quick Sort degrade to O(n²)?",
-        options: ["When data is uniformly distributed", "When the pivot is always the median", "When the pivot is always the smallest or largest element", "When the array has duplicates"],
-        correct: 2,
+        options: ["When the pivot is always the smallest or largest", "When the data is spread evenly over the whole range", "When the pivot is always the median of the subarray", "When the array has duplicates"],
+        correct: 0,
         explanation: "If the pivot is always the minimum or maximum element (e.g., already sorted array with last-element pivot), partitioning creates one subarray of size n-1 and one empty — leading to O(n²)."
     },
     {
         question: "Is Quick Sort a stable sorting algorithm?",
-        options: ["Yes, always", "No, equal elements can change relative order", "Only with random pivot selection", "Only in the average case"],
+        options: ["Yes, partitioning keeps equal elements in order", "No, equal elements can change order", "Only when the pivot is chosen at random", "Only in the average case"],
         correct: 1,
         explanation: "Quick Sort is not stable. During partitioning, equal elements can be moved past each other, changing their relative order."
     }
