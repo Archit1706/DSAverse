@@ -373,7 +373,8 @@ const BankersPage = () => {
     const [request, setRequest] = useState({ pid: REQUESTS[0].pid, vec: REQUESTS[0].vec });
     const [isPlaying, setIsPlaying] = useState(false);
     const [speed, setSpeed] = useState(1100);
-    const [stepHistory, setStepHistory] = useState([]);
+    // Built for the first render too, so the page is not blank before JavaScript runs.
+    const [stepHistory, setStepHistory] = useState(() => generateSteps(state, mode, request));
     const [currentStep, setCurrentStep] = useState(0);
     const [showCode, setShowCode] = useState(false);
     const [quizState, setQuizState] = useState({ current: 0, selected: null, answered: false, score: 0, complete: false });
