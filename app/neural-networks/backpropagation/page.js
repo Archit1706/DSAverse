@@ -277,12 +277,12 @@ const quizQuestions = [
     {
         question: 'During backpropagation a node receives ∂L/∂out from the node above it. What does it send back to each of its inputs?',
         options: [
-            '∂L/∂out multiplied by the node’s local derivative with respect to that input',
-            '∂L/∂out unchanged, to every input',
-            'Its own forward value',
-            '∂L/∂out divided by the number of inputs',
+            '∂L/∂out unchanged, copied to every one of its inputs',
+            'Its own forward value, so that the input can compare the two',
+            '∂L/∂out divided equally among the number of inputs',
+            '∂L/∂out times the local derivative for that input',
         ],
-        correct: 0,
+        correct: 3,
         explanation: 'That is the chain rule: ∂L/∂input = ∂L/∂out · ∂out/∂input. Each operation only needs to know its own local derivative — 1 for addition, the other input for a product, 1 − tanh² for tanh.',
     },
     {
@@ -299,12 +299,12 @@ const quizQuestions = [
     {
         question: 'A network has 1 million parameters. How much work does backpropagation need to get every gradient, compared with nudging each parameter in turn?',
         options: [
-            'The same: one pass per parameter either way',
-            'Backprop: about one forward and one backward pass in total; nudging: about 2 million forward passes',
-            'Backprop is slower, because it stores every intermediate value',
+            'The same: either way, each parameter needs one pass through the network',
+            'More, because backprop must also store every intermediate value',
             'Nudging is exact and backprop is only an approximation',
+            'About one forward and one backward pass, against about 2 million',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'The backward pass reuses the stored forward values and visits each operation once, so it costs about as much as a forward pass whatever the number of parameters. Finite differences need two passes per parameter — useful as a check, hopeless for training.',
     },
 ];
