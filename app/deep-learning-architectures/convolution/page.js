@@ -15,7 +15,7 @@ import Tex from '@/components/math/Tex';
 import MatrixInput from '@/components/math/MatrixInput';
 import ParamSlider from '@/components/math/ParamSlider';
 import { usePredict, PredictPrompt } from '@/components/PredictStep';
-import TourPlayer, { useStepPlayback, ExplanationBox, ModeTabs, Misconception, BreakNote, FormulaPanel, Card } from '@/components/ml/TourKit';
+import GuidedPlayer, { useStepPlayback, ExplanationBox, ModeTabs, Misconception, BreakNote, FormulaPanel, Card } from '@/components/ml/GuidedPlayer';
 
 /* ── the pictures and kernels ──────────────────────────────
    Small hand-made pictures (brightness 0–3) and the classic hand-written
@@ -641,9 +641,9 @@ export default function ConvolutionPage() {
                                         className={`text-xs px-2.5 py-1 rounded-lg border ${presetIndex === k ? 'border-yellow-400 bg-yellow-500/15 text-yellow-100' : 'border-slate-700 text-slate-400 hover:border-yellow-500'}`}>{p.label}</button>
                                 ))}
                             </div>
-                            <TourPlayer acts={ACTS} steps={stepHistory} play={play} predict={predict} accent="yellow" minHeight="min-h-[360px]">
+                            <GuidedPlayer acts={ACTS} steps={stepHistory} play={play} predict={predict} accent="yellow" minHeight="min-h-[360px]">
                                 <VisualizationPanel step={step} ghost={predict.pending ? stepHistory[play.current + 1]?.pos ?? null : null} />
-                            </TourPlayer>
+                            </GuidedPlayer>
                             {predict.prompt && <PredictPrompt predict={predict} accent="yellow" />}
                             <ExplanationBox text={step.explanation} predict={predict} accent="yellow" />
                             <FormulaPanel><Tex block>{formulaFor(step)}</Tex></FormulaPanel>
