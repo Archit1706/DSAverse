@@ -139,8 +139,8 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: 'Row 8 of Pascal\'s triangle begins 1, 8, 28, 56, 70, … What is C(8, 3)?',
-        options: ['28', '70', '56', '8'],
-        correct: 2,
+        options: ['56', '28', '70', '8'],
+        correct: 0,
         explanation: 'Counting positions from 0, the entries are C(8, 0) = 1, C(8, 1) = 8, C(8, 2) = 28 and C(8, 3) = 56.',
     },
     {
@@ -152,12 +152,12 @@ const quizQuestions = [
     {
         question: 'Why does every entry equal the sum of the two above it, as C(n, k) = C(n − 1, k − 1) + C(n − 1, k)?',
         options: [
-            'Because factorials add',
-            'Because the triangle is symmetric',
-            'A choice of k from n either includes a particular item (k − 1 more from the other n − 1) or leaves it out (k from the other n − 1)',
+            'Adding two neighbouring factorials always gives the next factorial',
+            'The triangle is symmetric, so each entry is the sum of its mirror images',
             'It only holds for the first few rows',
+            'A choice of k from n either includes one particular item or leaves it out',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'Split the choices by one item: those containing it and those that do not. The two groups do not overlap, so by the addition rule their counts add.',
     },
 ];
