@@ -157,8 +157,8 @@ function SegTreeSVG({ tree, highlight, queryPath, current, range }) {
 
 // ─── Quiz ─────────────────────────────────────────────────────────────────────
 const QUIZ = [
-    { question: 'What is the time complexity of a range-sum query on a segment tree?', options: ['O(1)', 'O(n)', 'O(log n)', 'O(n log n)'], correct: 2, explanation: 'At each level the query visits at most 2 nodes, and there are O(log n) levels → O(log n) total.' },
-    { question: 'How many nodes does a segment tree need for an n-element array?', options: ['n', '2n', 'Up to 4n', 'n²'], correct: 2, explanation: 'The tree needs at most 4n space in the array representation. A perfect binary tree with n leaves needs 2n-1 nodes, but segment trees need extra for safety.' },
+    { question: 'What is the time complexity of a range-sum query on a segment tree?', options: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'], correct: 1, explanation: 'At each level the query visits at most 2 nodes, and there are O(log n) levels → O(log n) total.' },
+    { question: 'How many nodes does a segment tree need for an n-element array?', options: ['Up to 4n', 'n', '2n', 'n²'], correct: 0, explanation: 'The tree needs at most 4n space in the array representation. A perfect binary tree with n leaves needs 2n-1 nodes, but segment trees need extra for safety.' },
     { question: 'What is the time complexity of a point update?', options: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'], correct: 1, explanation: 'A point update follows the path from leaf to root, updating O(log n) ancestors.' },
 ];
 
