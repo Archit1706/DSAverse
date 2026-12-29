@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-    title: { template: '%s – Database Systems | DSAverse', default: 'Database Systems | DSAverse' },
+    title: { template: '%s | DSAverse', default: 'Database Systems | DSAverse' },
     description: 'Interactive visualizations of how databases keep data correct and fast — isolation levels, serializability, two-phase locking, MVCC, write-ahead logging, normalization, join algorithms, relational algebra and LSM trees.',
     keywords: ['database systems', 'transaction isolation', 'serializability', 'two-phase locking', 'MVCC', 'write-ahead logging', 'normalization', 'join algorithms', 'relational algebra', 'LSM tree', 'DBMS visualization'],
     openGraph: {
