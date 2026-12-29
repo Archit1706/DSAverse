@@ -202,34 +202,34 @@ const QUIZ = [
     {
         question: 'Two threads each run counter++ 1 000 times. Without synchronization, what is the most likely final value?',
         options: [
-            'Somewhere between 1 000 and 2 000 — non-deterministic',
             'Exactly 2 000 — the result is always correct',
             'Always 1 000 — one thread\'s work is always lost',
+            'Somewhere between 1 000 and 2 000 — non-deterministic',
             'It depends on the programming language',
         ],
-        correct: 0,
+        correct: 2,
         explanation: 'counter++ is not atomic — it compiles to READ / ADD / WRITE. Context switches between these steps cause lost updates. The result is non-deterministic, typically between 1 000 and 2 000, varying every run.',
     },
     {
         question: 'Which of the four Coffman conditions must be broken to prevent deadlock?',
         options: [
             'Break circular wait — acquire all locks in a consistent global order',
+            'Any one of the four conditions is sufficient',
             'Break mutual exclusion — allow multiple threads per lock',
             'Break hold-and-wait — threads must acquire all locks at startup',
-            'Any one of the four conditions is sufficient',
         ],
-        correct: 3,
+        correct: 1,
         explanation: 'Breaking ANY one of the four conditions prevents deadlock. In practice: breaking circular wait (lock ordering) is simplest. Breaking hold-and-wait (acquire all at once) is sometimes used in databases. Breaking mutual exclusion is only possible for read-only resources.',
     },
     {
         question: 'Thread 1: lock(A) → lock(B). Thread 2: lock(B) → lock(A). What is the risk?',
         options: [
-            'Deadlock — if each thread acquires its first lock simultaneously',
             'Race condition — both threads can enter the critical section at once',
             'Starvation — Thread 2 will never get CPU time',
+            'Deadlock — if each thread acquires its first lock simultaneously',
             'No risk — mutexes prevent all concurrency bugs automatically',
         ],
-        correct: 0,
+        correct: 2,
         explanation: 'Different lock-acquisition orders create a circular dependency. If T1 holds A and T2 holds B simultaneously, each waits for the other\'s lock forever — textbook deadlock. Fix: both threads must acquire A before B.',
     },
 ];
