@@ -124,25 +124,25 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'You double n. Roughly what happens to the trapezoid-rule error on a smooth function?',
-        options: ['It halves', 'It falls to a quarter', 'It falls to a sixteenth', 'It does not change'],
-        correct: 1,
+        options: ['It halves', 'It falls to a sixteenth', 'It does not change', 'It falls to a quarter'],
+        correct: 3,
         explanation: 'The trapezoid error is proportional to Δx² ∝ 1/n². Doubling n divides it by 2² = 4.',
     },
     {
         question: 'Why is Simpson\'s rule so much more accurate than the trapezoid rule?',
         options: [
-            'It uses more points per piece',
-            'It fits a parabola through each pair of pieces, so it is exact for cubics and its error falls like 1/n⁴',
-            'It uses the exact antiderivative',
-            'It only works for polynomials',
+            'It evaluates the function at twice as many points in each piece',
+            'It uses the exact antiderivative wherever one can be found',
+            'It works only for polynomials, where it is always exact',
+            'It fits parabolas instead of straight lines',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'Each pair of pieces is replaced by the parabola through three points. By symmetry the rule is exact even for cubics, and the error term involves f⁗ and Δx⁴.',
     },
     {
         question: 'On a log-log plot of error against n, the midpoint rule gives a line of slope −2. What slope does Simpson\'s rule give?',
-        options: ['−1', '−2', '−3', '−4'],
-        correct: 3,
+        options: ['−4', '−1', '−2', '−3'],
+        correct: 0,
         explanation: 'Error ∝ n⁻ᵖ means log(error) = −p·log n + const: a straight line of slope −p. Simpson has p = 4.',
     },
 ];
