@@ -130,19 +130,19 @@ const predictFor = (step) => {
 const quizQuestions = [
     {
         question: '|A| = 20, |B| = 15 and |A ∩ B| = 6. What is |A ∪ B|?',
-        options: ['35', '41', '29', '9'],
-        correct: 2,
+        options: ['29', '35', '41', '9'],
+        correct: 0,
         explanation: 'The 6 elements in both were counted once in A and again in B, so subtract them once: 20 + 15 − 6 = 29.',
     },
     {
         question: 'For three sets, why is |A ∩ B ∩ C| added back at the end?',
         options: [
-            'Because it was never counted',
-            'Its elements were added 3 times with the single sets and subtracted 3 times with the pairs, so they are counted 0 times until it is added back',
-            'To make the formula symmetric',
+            'Its elements were never counted by the single sets or the pairs',
+            'Its elements were counted twice by the pairs, so half must be restored',
+            'By then its elements have been added 3 times and subtracted 3 times',
             'Because the triple overlap is always empty',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'An element in all three sets is in |A|, |B| and |C| (+3) and in all three pairwise intersections (−3). Adding |A ∩ B ∩ C| gives it its single count.',
     },
     {
