@@ -282,30 +282,30 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'A 3×3 kernel slides over a 28×28 image with stride 1 and no padding. How big is the output?',
-        options: ['28×28', '26×26', '25×25', '9×9'],
-        correct: 1,
+        options: ['26×26', '28×28', '25×25', '9×9'],
+        correct: 0,
         explanation: 'A 3-wide window fits in 28 − 3 + 1 = 26 places along each side: ⌊(n + 2p − k) / s⌋ + 1 = ⌊(28 + 0 − 3) / 1⌋ + 1 = 26.',
     },
     {
         question: 'Why does a convolutional layer need so few weights compared with a fully connected one?',
         options: [
-            'It only looks at the brightest pixels',
-            'It uses the same small kernel at every position, so the weights are shared',
-            'It rounds its weights to whole numbers',
-            'It skips the bias term',
+            'It uses the same small kernel at every position',
+            'It looks only at the brightest pixels and skips the rest of the image',
+            'It rounds its weights to whole numbers, so fewer are needed',
+            'It skips the bias term, which is most of a dense layer',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'One 3×3 kernel is 9 weights however large the image is. A dense layer gives every input–output pair its own weight, which for images runs into millions.',
     },
     {
         question: 'What does padding 1 do for a 3×3 kernel with stride 1?',
         options: [
-            'Makes the kernel 4×4',
-            'Doubles the output size',
-            'Adds a ring of zeros so the output keeps the input’s size and edge pixels get their own windows',
+            'Makes the kernel 4×4, so that each window covers one more row and column',
+            'Doubles the output size, so that small details survive',
             'Blurs the image before the convolution',
+            'Adds a ring of zeros, so the output keeps the input’s size',
         ],
-        correct: 2,
+        correct: 3,
         explanation: 'With a ring of zeros the window can be centred on every pixel, edges included: ⌊(n + 2 − 3) / 1⌋ + 1 = n. That is why most CNN layers use padding 1 with 3×3 kernels.',
     },
 ];
