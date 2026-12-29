@@ -19,18 +19,18 @@ const quizQuestions = [
     {
         question: "What are the two phases of block search?",
         options: [
-            "Sort phase, then search phase",
-            "Block endpoint scan, then linear search within the found block",
-            "Exponential scan, then binary search",
+            "Scan the block endpoints, then search one block",
+            "Sort the array into blocks, then search the blocks in order",
+            "Double the block size each time, then run a binary search",
             "Hashing phase, then collision resolution"
         ],
-        correct: 1,
+        correct: 0,
         explanation: "Phase 1: scan block endpoints (arr[sqrt(n)-1], arr[2*sqrt(n)-1], ...) to find which block contains the target. Phase 2: linear scan within that block to find the exact position."
     },
     {
         question: "What is another common name for block search?",
-        options: ["Binary search", "Jump search", "Heap search", "Interpolation search"],
-        correct: 1,
+        options: ["Jump search", "Binary search", "Heap search", "Interpolation search"],
+        correct: 0,
         explanation: "Block search is also called jump search because it 'jumps' ahead by block-sized steps. Both names refer to the same algorithm: fixed-size block endpoint scanning followed by linear search."
     }
 ];
