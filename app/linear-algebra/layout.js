@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-    title: { template: '%s – Linear Algebra | DSAverse', default: 'Linear Algebra | DSAverse' },
+    title: { template: '%s | DSAverse', default: 'Linear Algebra | DSAverse' },
     description: 'Interactive linear algebra: drag basis vectors and watch matrices transform the plane, see determinants as area and volume in 3D, and build intuition for span, elimination, eigenvectors and least squares.',
     keywords: ['linear algebra', 'matrix transformation', 'determinant', 'eigenvectors', 'gaussian elimination', 'span', 'change of basis', 'least squares', 'linear algebra visualization'],
     openGraph: {
