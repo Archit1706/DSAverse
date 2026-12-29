@@ -9,6 +9,7 @@ npm run dev      # Start dev server with Turbopack
 npm run build    # Production build (also validates all pages)
 npm start        # Run production build
 npm run lint     # ESLint check (must be run manually — build ignores lint errors)
+npm test         # Property suites in tests/ (see Tests); add a filter: npm test -- transformers
 ```
 
 `npm run build` first runs `prebuild`, which is `node scripts/build-learning-data.mjs`. That regenerates the four files in `data/` that the review, compare, palette and "See also" features read, so they can never drift from the pages. Run it on its own when you want the data refreshed without a full build.
@@ -80,6 +81,9 @@ lib/
 public/
   models/                        # Trained weights the AI pages fetch: tiny-gpt/, digit-cnn/
   data/ml/                       # GloVe vectors, RAG corpus and MiniLM embeddings
+tests/
+  run.mjs                        # Parallel test runner behind `npm test`
+  [section]/                     # One property suite per page, plus engine/ and dsa/
 scripts/
   build-learning-data.mjs        # Emits the four generated data files (runs on prebuild)
   ml/                            # Dev-only: builds the models and data above (never run by the build)
@@ -464,7 +468,7 @@ The **Math** subject (`math` in `data/subjects.js`) has six sections, 51 pages i
 - The canvas renders on demand (`frameloop="demand"`), so a still scene costs nothing.
 - KaTeX adds about 75 KB gzipped to a Math page. It runs on the client because the formulas update as you drag.
 
-**Testing.** Property-test the maths against independent identities, not against the page's own helpers: nCr against Pascal's triangle, Bayes against enumeration, determinants against the shoelace formula and cofactor expansion, `det(MN) = det(M)·det(N)`, `Av = λv` for every eigenpair, Riemann sums converging to the exact integral, derivatives against finite differences. Predict prompts follow the rules in Learning Features, including the best-fixed-button and best-fixed-label rates. The reference pages' suite is in `%TEMP%\dsaverse-math-tests\linear-algebra\reference-pages.test.mjs` — it slices the real pure code out of `page.js` (everything above `quizQuestions`, imports stripped) and runs 16,000+ checks.
+**Testing.** Property-test the maths against independent identities, not against the page's own helpers: nCr against Pascal's triangle, Bayes against enumeration, determinants against the shoelace formula and cofactor expansion, `det(MN) = det(M)·det(N)`, `Av = λv` for every eigenpair, Riemann sums converging to the exact integral, derivatives against finite differences. Predict prompts follow the rules in Learning Features, including the best-fixed-button and best-fixed-label rates. The reference pages' suite is `tests/linear-algebra/reference-pages.test.mjs` — it slices the real pure code out of `page.js` (everything above `quizQuestions`, imports stripped) and runs 16,000+ checks.
 
 ### AI Pattern (real models, live training, honest numbers)
 
@@ -573,7 +577,7 @@ node scripts/ml/train_recurrent.mjs translate   # seq2seq without and with atten
 
 **Predict prompts on model pages — the label leak.** A real model's behaviour is often predictable without reading the step, so check value and label strategies as well as fixed buttons. Self-Attention first asked "which token gets the most weight?": the button rotated perfectly, yet "always pick the name" scored 84% on generated stories, because Head 4 is a name-finding head. It now asks how much weight the top score takes, in four fixed buckets. That is decided only by the score gaps on screen (e^gap), is skipped within 0.04 of a bucket edge, and lands within ten points of chance on the shipped presets (best fixed answer 35.7%). Backprop's prompt picks among four candidate products, with distractors ordered so that every value strategy ("most negative", "largest magnitude", …) stays within ten points of chance.
 
-**Testing.** Suites live in `%TEMP%\dsaverse-ai-tests\<section>\` and run as `node <test> "$(pwd)"` from the repo root. Page suites slice the pure code from `page.js`, inject `lib/ml` imports and stub the Lucide icons the slice references. Ground truth is always independent of the page's helpers: autograd and the MLP against finite differences; the tiny GPT and digit CNN against the PyTorch fixtures; attention recomputed in float64 from the layer's Q/K/V; PCA against reconstruction `Σλvvᵀ`, `Sv = λv`, trace and a closed-form 2×2; IVF with `nprobe = nlist` equal to brute force; HNSW recall@10 ≥ 0.95. Every page in the six sections was shipped with its own suite, plus engine suites for `recurrent.js`, `seq2seq.js` and `gptVariants.js`, and `engine\loss-chart.test.mjs` for `LossChart` (ticks end on any range, labels are distinct and match their values, the legend keeps 3 significant figures; 306,383 checks), and all passed. `%TEMP%` is not durable: it was wiped in December 2026, and only the Language Models (105,496 checks) and RAG and Vector Search (476,291 checks) suites have been rebuilt. Keep a copy elsewhere. They range from about 170 checks (the shape prompts) to over a million (The Perceptron). Foundation counts: engine 30,161, tiny GPT parity 30,177, digit CNN 7,953, PCA 54,077.
+**Testing.** Suites live in `tests/<section>/`, with the shared engine in `tests/engine/`, and run with `npm test -- <section or page>` (see Tests). Page suites slice the pure code from `page.js`, inject `lib/ml` imports and stub the Lucide icons the slice references. Ground truth is always independent of the page's helpers: autograd and the MLP against finite differences; the tiny GPT and digit CNN against the PyTorch fixtures; attention recomputed in float64 from the layer's Q/K/V; PCA against reconstruction `Σλvvᵀ`, `Sv = λv`, trace and a closed-form 2×2; IVF with `nprobe = nlist` equal to brute force; HNSW recall@10 ≥ 0.95. Every page in the six sections was shipped with its own suite, plus engine suites for `recurrent.js`, `seq2seq.js` and `gptVariants.js`, and `tests/engine/loss-chart.test.mjs` for `LossChart` (ticks end on any range, labels are distinct and match their values, the legend keeps 3 significant figures; 306,383 checks), and all passed. They range from about 170 checks (the shape prompts) to over a million (The Perceptron). Foundation counts: engine 30,161, tiny GPT parity 30,177, digit CNN 7,953, PCA 54,077.
 
 **Known shared-file follow-ups.** `TourKit` and `GuidedPlayer` share an API, so they can be merged by joining their tone tables.
 
@@ -620,7 +624,8 @@ The single source of truth for nav structure. Algorithm names here must match th
 3. Add the algorithm name to `data/algorithmCategories.js` under the correct section
 4. If the section index has an `available` flag, flip it to `true` (or add the entry)
 5. Add the slug to its section's array in `app/sitemap.js`
-6. Run `npm run build` to confirm no errors — `prebuild` picks the new page's quiz and metadata up automatically, so `data/` needs no hand editing
+6. Add `tests/[section]/[slug].test.mjs` and run `npm test -- [slug]`
+7. Run `npm run build` to confirm no errors — `prebuild` picks the new page's quiz and metadata up automatically, so `data/` needs no hand editing
 
 The repo history commits a new page as **three separate commits**, in this order — keep it up:
 
@@ -639,6 +644,24 @@ This keeps the index flip — the commit that actually makes the page reachable 
 `app/sitemap.js` lists every route explicitly instead of deriving them from `data/algorithmCategories.js`. That file drives the nav menu, and several of its entry names do not round-trip through `toSlug()` to a real directory, so generating the sitemap from it would publish URLs that 404. Keep the two in sync by hand (step 5 above).
 
 `app/robots.js` allows everything and points at `/sitemap.xml`.
+
+### Tests
+
+`tests/` holds the property suites, one folder per section (`tests/transformers/multi-head-attention.test.mjs`), and `tests/run.mjs` runs them:
+
+```bash
+npm test                         # all 154 suites, about 4 minutes
+npm test -- transformers         # suites whose path contains the word
+npm test -- hnsw --verbose       # one suite, with its full output
+npm test -- --jobs 4             # fewer at once
+```
+
+12.4 million checks in all. Covered: every page in Math, AI & ML, Operating Systems, Computer Networks and Database Systems (143 pages), the `lib/ml` engine, and the predict prompts of five DSA pages (`tests/dsa/`). The other DSA pages and Under the Hood have no suites.
+
+- Suites read the real `page.js`; most slice out the code above `const quizQuestions`, so they break if pure code moves below that line.
+- Each suite runs in its own process with its own temp folder. A suite fails if it reports a failure, exits non-zero, crashes, times out, or **runs no checks**. Some suites export their result instead of setting an exit code, so run them through the runner, not with plain `node`.
+- 18 suites compare against Python (numpy, scikit-learn, PyTorch) and are listed as skipped where those packages are missing.
+- A new page gets `tests/<section>/<slug>.test.mjs`. **Never keep suites in `%TEMP%`**: they were wiped from there once.
 
 ### Generated Learning Data
 
