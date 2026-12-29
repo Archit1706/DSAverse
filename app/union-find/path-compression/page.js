@@ -185,12 +185,12 @@ const QS = [
     {
         question: 'What does path compression do to the parent pointers after find(x)?',
         options: [
-            'Deletes intermediate nodes',
-            'Makes all nodes on the path point directly to the root',
-            'Reverses the path direction',
+            'Deletes the nodes between x and the root',
+            'Reverses the path, so that the root points to x',
             'Copies the root node for every member',
+            'Points every node on the path at the root',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'Path compression re-points every node visited during find(x) directly to the root, flattening the tree for all future operations through those nodes.',
     },
     {
@@ -201,8 +201,8 @@ const QS = [
     },
     {
         question: 'After a find(x) with a path of length 5, how many additional steps does the same find(x) cost?',
-        options: ['5', '4', '1 (just returns parent[x])', '0 (already cached)'],
-        correct: 2,
+        options: ['1, straight to the root', '5, the same as before', '4, one step fewer', '0 (already cached)'],
+        correct: 0,
         explanation: "After compression, parent[x] = root directly. A second find(x) follows exactly one pointer — O(1) — regardless of the original chain length.",
     },
 ];
