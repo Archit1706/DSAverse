@@ -275,34 +275,34 @@ const quizQuestions = [
     {
         question: 'Why does a plain RNN struggle to hold one number while other inputs keep arriving?',
         options: [
-            'It has too few parameters',
-            'Every step adds U·x into the state, and it has no way to switch that input off',
+            'It has no way to switch off a new input',
+            'It has too few parameters to store a number that precisely',
             'tanh cannot represent negative numbers',
-            'It forgets the weights after each step',
+            'It forgets its weights after each step and must relearn them',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'h = tanh(W h₋ + U x + b) mixes in every new input with the same weights. Without a multiplicative gate there is nothing that can say "ignore this one".',
     },
     {
         question: 'In an LSTM, c = f ⊙ c₋ + i ⊙ g. Which gate values hold a stored value unchanged?',
         options: [
-            'f near 0, i near 1',
             'f near 1, i near 0',
+            'f near 0, i near 1',
             'f near 0, i near 0',
             'o near 1',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'f near 1 keeps the old cell; i near 0 writes almost none of the new candidate. The output gate only decides how much of c is shown as h.',
     },
     {
         question: 'A GRU update is h = (1 − z) ⊙ n + z ⊙ h₋. What does z near 1 do?',
         options: [
             'Replaces h with the new candidate',
-            'Keeps the old state h₋',
             'Resets h to zero',
             'Doubles the input',
+            'Keeps the old state h₋',
         ],
-        correct: 1,
+        correct: 3,
         explanation: 'With z = 1 the new state is exactly h₋. The single update gate plays the role of both the LSTM forget gate (keep) and input gate (write, when z is near 0).',
     },
 ];
