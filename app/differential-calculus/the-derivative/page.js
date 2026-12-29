@@ -151,14 +151,14 @@ const quizQuestions = [
     },
     {
         question: 'f′(2) = 0. What does that tell you about the graph of f?',
-        options: ['f(2) = 0', 'The tangent line at x = 2 is horizontal', 'f is undefined at x = 2', 'The graph crosses the x-axis at x = 2'],
-        correct: 1,
+        options: ['f(2) = 0', 'f is undefined at x = 2', 'The graph crosses the x-axis at x = 2', 'The tangent line at x = 2 is horizontal'],
+        correct: 3,
         explanation: 'f′(2) is the slope of the tangent at x = 2, so a slope of 0 means the tangent is flat there — often a peak, a valley or a pause. It says nothing about the height f(2).',
     },
     {
         question: 'You slide P along y = sin x and plot each tangent\'s slope. Which curve do the dots trace?',
-        options: ['sin x', '−sin x', 'cos x', 'tan x'],
-        correct: 2,
+        options: ['sin x', '−sin x', 'tan x', 'cos x'],
+        correct: 3,
         explanation: 'The slope of sin x is 1 at x = 0, 0 at the top of the hump (x = π/2) and −1 at x = π — exactly the values of cos x. The derivative of sin x is cos x.',
     },
 ];
