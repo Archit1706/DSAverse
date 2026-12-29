@@ -204,29 +204,29 @@ const quizQuestions = [
     {
         question: 'A model with a 64-token window is given a 100-token prompt and truncates it the usual way. What does it read?',
         options: [
-            'The first 64 tokens',
             'The last 64 tokens; the first 36 are dropped',
+            'The first 64 tokens',
             'All 100, with the oldest ones blurred',
             'A summary of the 100 tokens',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'Truncation keeps the end, because that is where the next token is predicted. The first 36 tokens are not read at all.',
     },
     {
         question: 'A context grows from 1,000 to 4,000 tokens. How many more attention scores does each head compute?',
-        options: ['4 times as many', '8 times as many', '16 times as many', 'The same number'],
-        correct: 2,
+        options: ['4 times as many', '8 times as many', 'The same number', '16 times as many'],
+        correct: 3,
         explanation: 'Each head scores every pair of tokens, so the count grows as T². Four times the tokens is 4² = 16 times the scores.',
     },
     {
         question: 'Two 100-token prompts differ only in their first 30 tokens. A 64-token model reads both. What happens?',
         options: [
             'Its predictions differ slightly, since the early tokens leave a trace',
-            'Its predictions are identical',
             'It refuses the longer prompt',
+            'Its predictions are identical',
             'It predicts from the first 64 tokens of each',
         ],
-        correct: 1,
+        correct: 2,
         explanation: 'Both are cut to their last 64 tokens, which are the same. Text outside the window has no effect at all.',
     },
 ];
