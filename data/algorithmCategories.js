@@ -504,5 +504,45 @@ export const algorithmCategories = [
             "Encoder-Decoder and Cross-Attention",
             "Inside a Tiny GPT"
         ]
+    },
+    {
+        name: "Language Models",
+        color: "bg-cyan-500",
+        lightColor: "bg-cyan-50",
+        borderColor: "border-cyan-200",
+        textColor: "text-cyan-700",
+        algorithms: [
+            "Tokenization",
+            "Word Embeddings",
+            "Embedding Arithmetic",
+            "Next-Token Prediction",
+            "Logits, Softmax and Temperature",
+            "Decoding Strategies",
+            "Autoregressive Generation",
+            "The Context Window",
+            "KV Cache",
+            "How LLMs Are Trained",
+            "Why LLMs Hallucinate"
+        ]
+    },
+    {
+        name: "RAG and Vector Search",
+        color: "bg-pink-500",
+        lightColor: "bg-pink-50",
+        borderColor: "border-pink-200",
+        textColor: "text-pink-700",
+        algorithms: [
+            "Sentence Embeddings",
+            "Similarity Metrics",
+            "Chunking",
+            "Nearest-Neighbor Search",
+            "HNSW",
+            "Product Quantization",
+            "Keyword vs Semantic Search",
+            "Reranking",
+            "Context Assembly",
+            "The RAG Pipeline",
+            "Evaluating Retrieval"
+        ]
     }
 ];
