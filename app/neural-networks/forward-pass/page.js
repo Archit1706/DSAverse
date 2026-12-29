@@ -294,14 +294,14 @@ const quizQuestions = [
     },
     {
         question: 'A hidden unit has weights (0.5, −1) and bias 0.2. The input is x = (2, 1.5). What does the ReLU unit output?',
-        options: ['0', '−0.3', '0.3', '1.2'],
-        correct: 0,
+        options: ['−0.3', '0', '0.3', '1.2'],
+        correct: 1,
         explanation: 'z = (0.5)(2) + (−1)(1.5) + 0.2 = 1 − 1.5 + 0.2 = −0.3. ReLU outputs max(0, z), and z is negative, so the unit outputs 0.',
     },
     {
         question: 'You add 100 to both output scores before softmax. What happens to the probabilities?',
-        options: ['Nothing: they are unchanged', 'Both rise', 'The larger one moves toward 1', 'They overflow, so softmax fails'],
-        correct: 0,
+        options: ['Both rise', 'The larger one moves toward 1', 'Nothing: they are unchanged', 'They overflow, so softmax fails'],
+        correct: 2,
         explanation: 'Softmax depends only on the differences between scores: e^(z + 100) = e^100 · e^z, and the e^100 cancels top and bottom. That is why subtracting the largest score first is safe — and e^100 ≈ 2.7 × 10⁴³ is still far below float64’s limit.',
     },
 ];
