@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-    title: { template: '%s – Deep Learning Architectures | DSAverse', default: 'Deep Learning Architectures | DSAverse' },
+    title: { template: '%s | DSAverse', default: 'Deep Learning Architectures | DSAverse' },
     description: 'Interactive deep learning architectures: slide a convolution kernel, watch a real CNN read your handwriting, unroll recurrent networks and LSTM gates, squeeze a sentence through a seq2seq encoder, train deep nets with and without residual connections, and drag a point through an autoencoder\'s latent space.',
     keywords: ['deep learning', 'convolutional neural network', 'CNN', 'convolution', 'pooling', 'recurrent neural network', 'RNN', 'LSTM', 'GRU', 'sequence to sequence', 'residual connection', 'ResNet', 'autoencoder', 'deep learning visualization'],
     openGraph: {
