@@ -133,12 +133,12 @@ const quizQuestions = [
     {
         question: 'Why does the binomial formula contain C(n, k)?',
         options: [
-            'It is a normalising constant with no meaning',
-            'Because the trials are dependent',
-            'It counts the different orders in which the k successes can occur, each with the same probability',
-            'Because the outcome is a combination of n and p',
+            'It counts the orders in which the k successes can occur',
+            'It is a normalising constant that makes the total equal 1',
+            'The trials are dependent, so their order has to be tracked',
+            'The successes are chosen without replacement from the n trials',
         ],
-        correct: 2,
+        correct: 0,
         explanation: 'Every sequence with k successes has probability pᵏ (1 − p)ⁿ⁻ᵏ, and there are C(n, k) such sequences — the paths into bin k.',
     },
 ];
