@@ -36,14 +36,14 @@ const quizQuestions = [
     },
     {
         question: "How does binary search reduce the search space on each step?",
-        options: ["It eliminates one element at a time", "It eliminates all elements smaller than the target", "It eliminates roughly half the remaining elements", "It sorts the remaining elements before the next step"],
-        correct: 2,
+        options: ["It eliminates one element at a time", "It eliminates all elements smaller than the target", "It sorts the remaining elements before the next step", "It eliminates roughly half the remaining elements"],
+        correct: 3,
         explanation: "Each comparison with the midpoint eliminates either the left half or the right half of the current search range. After k steps, at most n / 2^k elements remain — this is why the time complexity is O(log n)."
     },
     {
         question: "What is the time complexity of binary search?",
-        options: ["O(n)", "O(n log n)", "O(log n)", "O(1)"],
-        correct: 2,
+        options: ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
+        correct: 1,
         explanation: "Binary search halves the search space each step. Starting with n elements, after log₂n halvings only 1 remains. Total comparisons: O(log n). It's O(1) best case (target is the first midpoint checked)."
     }
 ];
