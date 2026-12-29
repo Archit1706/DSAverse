@@ -45,13 +45,13 @@ app/
   page.js                        # Homepage
   [section]/
     layout.js                    # Section layout: Navbar + Footer + section metadata
-    loading.js                   # Section-specific loading animation (dark theme)
     page.js                      # Section index page (server component, no "use client")
     [algorithm]/
       layout.js                  # Per-page metadata only (exports metadata + passthrough Layout)
       page.js                    # Algorithm visualizer ("use client")
   cheatsheet/                    # Searchable Big-O complexity reference table ("use client")
-  compare/                       # Side-by-side algorithm comparison ("use client")
+  compare/                       # Side-by-side algorithm comparison ("use client"); [slug]/ = written "X vs Y" pages
+  llms.txt/, llms-full.txt/, md/ # The site as plain text for AI agents (see SEO)
   review/                        # Spaced-repetition practice over every quiz ("use client")
   contact/                       # Contact / GitHub page ("use client")
   under-the-hood/                # CS-internals explainers — own track-based index + stage-model pages
@@ -63,6 +63,7 @@ components/
   BTreeCanvas.jsx                # Width-aware n-ary SVG layout for B-trees and B+ trees
   CommandPalette.jsx             # Cmd/Ctrl-K search over every page (lazily loads pageIndex)
   RelatedPages.jsx               # "See also" block, mounted from each algorithm layout
+  StepPage.jsx                   # Ready-made frame for a new step-based page: controls, code, quiz
   PredictStep.jsx                # Optional "what happens next?" prompts for step-based pages
   math/                          # Tex, Plane2D, Scene3D (+ canvas and primitives), MatrixInput, ParamSlider
   ml/                            # Heatmap, TokenStrip, ShapeTag, ProbBars, NetworkDiagram, ComputeGraph, … (AI Pattern)
@@ -71,12 +72,16 @@ docs/                            # Full Math and AI page guides (math-pattern.md
 data/
   subjects.js                    # Subjects → sections: the top level of the site (plain data)
   algorithmCategories.js         # Single source of truth for nav categories and algorithm names
+  comparisons.js                 # Text of the "X vs Y" pages
   quizBank.js                    # GENERATED — every quiz question on the site
   pageIndex.js                   # GENERATED — every page's metadata
   related.js                     # GENERATED — sibling links per route
   learningStats.js               # GENERATED — headline counts
 lib/
   progress.js                    # localStorage: visited pages + spaced-repetition schedule
+  pageData.js, pageMarkdown.js   # Server-only: page summaries, structured data, Markdown versions
+  comparisonRuns.js              # Measurements shown on the comparison pages
+  visualizers/                   # Step generators of the StepPage visualizers
   random.js                      # Seeded RNG (mulberry32) for reproducible simulations
   ml/                            # Tensors, autograd, MLP, BPE, tiny GPT, digit CNN, vector indexes (AI Pattern)
 public/
@@ -196,7 +201,7 @@ Section index pages (`app/[section]/page.js`) are **server components** (no `"us
 >
 > **`data/algorithmCategories.js` lists only the 9 pages built inside the section**, not the 4 cross-linked ones — those already appear under Searching and Trees, and listing them here would point the nav at `/indexing/…` routes that do not exist. The Navbar links every entry of a `PAGES_EXIST` category without checking, so only add a name here once its page is in place.
 
-> **CS Core sections** (Operating Systems, Computer Networks, Database Systems — 10 pages each) use the same cross-link pattern for topics that already live elsewhere: Operating Systems links seven Under the Hood explainers (Processes vs Threads, Virtual Memory and Paging, …), Computer Networks five, and Database Systems links How a Database Query Executes plus B Trees and B+ Trees in Indexing. Where Big-O does not describe a topic, the index card's `time` / `space` hold a short descriptor instead ("1.5 RTT to open", "Per-level read rules"), as Under the Hood does. Two Networks names need `SLUG_OVERRIDES` entries because `toSlug()` keeps `/` and `.`: `OSI and TCP/IP Layers` and `HTTP/1.1 vs HTTP/2 vs HTTP/3`.
+> **CS Core sections** (Operating Systems, Computer Networks, Database Systems — 10 to 11 pages each) use the same cross-link pattern for topics that already live elsewhere: Operating Systems links seven Under the Hood explainers (Processes vs Threads, Virtual Memory and Paging, …), Computer Networks five, and Database Systems links How a Database Query Executes plus B Trees and B+ Trees in Indexing. Where Big-O does not describe a topic, the index card's `time` / `space` hold a short descriptor instead ("1.5 RTT to open", "Per-level read rules"), as Under the Hood does. Two Networks names need `SLUG_OVERRIDES` entries because `toSlug()` keeps `/` and `.`: `OSI and TCP/IP Layers` and `HTTP/1.1 vs HTTP/2 vs HTTP/3`.
 
 ### Algorithm Visualizer Pattern
 
@@ -260,6 +265,8 @@ useEffect(() => {
     </div>
 </div>
 ```
+
+**New pages can use `components/StepPage.jsx`**, which supplies the header, controls, code and quiz; the page passes `steps`, a `stage(step)` renderer and its `quizQuestions`. Put the step generator in `lib/visualizers/` so tests can import it directly. Memoise `steps`: a new array restarts the run. Reference: `app/graph-algorithms/a-star-search/`.
 
 ### Active Recall Quiz Pattern
 
@@ -516,18 +523,32 @@ This keeps the index flip — the commit that actually makes the page reachable 
 
 `app/robots.js` allows everything and points at `/sitemap.xml`.
 
+**No `loading.js` anywhere.** It wraps the page in a Suspense boundary, and React moves any boundary over about 12 KB into a hidden block that only JavaScript reveals. Readers without JavaScript (most AI crawlers) then saw only "Initializing Sorting Algorithms…". For the same reason a page must not return an empty element until an effect has built its steps: start `stepHistory` with `useState(() => generateSteps(…))`.
+
+**Titles and share text.** Keep a page's `title` to 70 characters: the section template only adds "| DSAverse". Every layout needs its own `openGraph`. Never write a `twitter` block: children inherit it, so whole sections once shared one title. The root sets only the card type and Next fills in the rest from `openGraph`.
+
+**`components/RelatedPages.jsx` is a server component** that gives every page its readable text: an "in short" summary, the quiz as folded questions and answers, "See also", and JSON-LD (`LearningResource`, `BreadcrumbList`, `Quiz`). It reads `lib/pageData.js`, which pulls in the whole quiz bank, so never import that file from a client component. The visit is recorded by `components/MarkVisited.jsx`.
+
+**For AI agents:** `/llms.txt` is a map of the site, `/llms-full.txt` is every page in one file, and adding `.md` to any page or comparison gives it as Markdown (`lib/pageMarkdown.js`, served by `app/md/[section]/[slug]/route.js` through a rewrite in `next.config.mjs`). All are built from the generated data and the pages' own code samples, so a new page needs nothing extra. The Markdown copies are `noindex`, so they cannot compete with the real pages. Google Search does not use these files.
+
+**Comparison pages** (`/compare/<slug>`) come from `data/comparisons.js`; the tables of results are measured at build time by `lib/comparisonRuns.js`. Add one only when there is something real to say: Google treats mass-produced pages as spam.
+
+**Brand images** (favicon, app icons, `og-image.png`) are drawn by `node scripts/brand/build.mjs`, which needs Chrome or Edge for the share image. The Navbar logo repeats the same shapes by hand.
+
+`tests/engine/seo.test.mjs` checks these rules on every page.
+
 ### Tests
 
 `tests/` holds the property suites, one folder per section (`tests/transformers/multi-head-attention.test.mjs`), and `tests/run.mjs` runs them:
 
 ```bash
-npm test                         # all 155 suites, about 4 minutes
+npm test                         # all 161 suites, about 4 minutes
 npm test -- transformers         # suites whose path contains the word
 npm test -- hnsw --verbose       # one suite, with its full output
 npm test -- --jobs 4             # fewer at once
 ```
 
-12.4 million checks in all. Covered: every page in Math, AI & ML, Operating Systems, Computer Networks and Database Systems (143 pages), the `lib/ml` engine, and the predict prompts of five DSA pages (`tests/dsa/`). The other DSA pages and Under the Hood have no suites of their own; `tests/engine/quiz-balance.test.mjs` checks the quizzes on all 264 pages.
+12.6 million checks in all. Covered: every page in Math, AI & ML, Operating Systems, Computer Networks and Database Systems (144 pages), Big-O Notation, LRU Cache and A* Search, the comparison pages, search metadata, the `lib/ml` engine, and the predict prompts of five DSA pages (`tests/dsa/`). The other DSA pages and Under the Hood have no suites of their own; `tests/engine/quiz-balance.test.mjs` checks the quizzes on all 268 pages.
 
 - Suites read the real `page.js`; most slice out the code above `const quizQuestions`, so they break if pure code moves below that line.
 - Each suite runs in its own process with its own temp folder. A suite fails if it reports a failure, exits non-zero, crashes, times out, or **runs no checks**. Some suites export their result instead of setting an exit code, so run them through the runner, not with plain `node`.
@@ -542,7 +563,7 @@ It emits four files into `data/`, each headed with a do-not-edit warning:
 
 | File | Size | Contents |
 |---|---|---|
-| `quizBank.js` | ~510 KB | All 792 quiz questions, tagged with route, section and subject |
+| `quizBank.js` | ~510 KB | All 804 quiz questions, tagged with route, section and subject |
 | `pageIndex.js` | ~126 KB | Every page's name, description, difficulty, pattern, time and space (or formula and prereq) |
 | `related.js` | ~34 KB | Up to 4 sibling pages per route |
 | `learningStats.js` | <1 KB | `totalQuestions`, `totalPages`, `pagesBySection`, `pagesBySubject` |
@@ -583,7 +604,7 @@ The `route` prop is always the layout's own `alternates.canonical`. It also call
 
 **`components/CommandPalette.jsx`** — ⌘K / Ctrl+K search over every page, mounted in the Navbar. It imports `pageIndex` dynamically on first open, because the Navbar is on every route and the index is ~126 KB.
 
-**`components/PredictStep.jsx`** — optional "what happens next?" prompts, on 148 pages: the eight below, all ten in Operating Systems and Database Systems, nine of the ten in Computer Networks (OSI and TCP/IP Layers has none — every step there is forced), all 51 Math pages, and 60 of the 62 AI pages. Sequence-to-Sequence has none, because every prompt design tried there leaked its answer, as its `page.js` explains; Embedding Arithmetic has none by design. The original eight:
+**`components/PredictStep.jsx`** — optional "what happens next?" prompts, on 148 pages: the eight below, all ten in Operating Systems, ten of the eleven in Database Systems (not SQL Joins), nine of the ten in Computer Networks (OSI and TCP/IP Layers has none — every step there is forced), all 51 Math pages, and 60 of the 62 AI pages. Sequence-to-Sequence has none, because every prompt design tried there leaked its answer, as its `page.js` explains; Embedding Arithmetic has none by design. The original eight:
 
 | Page | The question | Decided by |
 |---|---|---|
@@ -626,14 +647,14 @@ Pages deliberately left without prompts, because the next step is not determined
 
 ### Build Status
 
-300 routes in total: 264 visualizer and explainer pages, 31 section indexes, the homepage, and `/cheatsheet`, `/contact`, `/review` and `/compare`. Four subjects:
+312 routes in total: 268 visualizer and explainer pages, 31 section indexes, 8 comparison pages, the homepage, and `/cheatsheet`, `/contact`, `/review` and `/compare`. Four subjects:
 
-- DSA: 95 pages in 15 sections.
-- CS Core: 56 pages in 4 sections — Operating Systems, Computer Networks and Database Systems with 10 each, Under the Hood with 26.
+- DSA: 98 pages in 15 sections.
+- CS Core: 57 pages in 4 sections — Operating Systems and Computer Networks with 10 each, Database Systems with 11, Under the Hood with 26.
 - Math: 51 pages in 6 sections — Combinatorics 8, Probability and Statistics 9, Vectors 7, Linear Algebra 10, Differential Calculus 9, Integral Calculus 8.
 - AI & ML: 62 pages in 6 sections — Machine Learning 11, Neural Networks 11, Deep Learning Architectures 8, Transformers 10, Language Models 11, RAG and Vector Search 11.
 
-Every one of the 264 pages carries a 3-question active-recall quiz, 792 questions in all.
+Every one of the 268 pages carries a 3-question active-recall quiz, 804 questions in all.
 
 **There are no `available: false` entries left anywhere** — every section index advertises only pages that exist. The flag and its Coming Soon rendering are still supported, so a newly planned topic can use them.
 
