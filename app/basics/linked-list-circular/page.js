@@ -8,20 +8,20 @@ import CodeBlock from '@/components/CodeBlock';
 const quizQuestions = [
     {
         question: "In a circular linked list, how do you detect that a traversal has visited all nodes?",
-        options: ["Check for NULL — the last node's next is NULL", "Stop when next == head — you've looped around", "Count nodes and stop at size", "The traversal never needs to stop"],
-        correct: 1,
+        options: ["Check for NULL — the last node's next is NULL", "Count nodes and stop at size", "Stop when next == head — you've looped around", "The traversal never needs to stop"],
+        correct: 2,
         explanation: "Circular lists have no NULL — the last node's next points back to head. Traversal ends when you detect next == head (or the current node == head on the second visit)."
     },
     {
         question: "What data structure models a circular singly linked list well in practice?",
-        options: ["A hash table for fast lookup", "A round-robin CPU scheduler or circular buffer", "A binary heap for priority", "A stack for LIFO access"],
-        correct: 1,
+        options: ["A hash table that needs fast lookup by key", "A priority queue that returns the smallest item", "A call stack with last-in, first-out access", "A round-robin CPU scheduler"],
+        correct: 3,
         explanation: "Round-robin schedulers cycle through processes indefinitely — the circular structure means after the last process, you naturally return to the first, no special case needed."
     },
     {
         question: "How many pointer updates are needed when inserting a node at the tail of a circular singly linked list?",
-        options: ["1 — just set old tail.next = new node", "2 — old tail.next = new, new.next = head", "3 — update head, tail, and new node", "4 — both directions like doubly"],
-        correct: 1,
+        options: ["2 — old tail.next = new, new.next = head", "1 — just set old tail.next = new node", "3 — update head, tail, and new node", "4 — both directions like doubly"],
+        correct: 0,
         explanation: "New tail insertion: old_tail.next = new_node, new_node.next = head. Two pointer updates maintain the circular invariant."
     }
 ];
