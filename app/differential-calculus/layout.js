@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-    title: { template: '%s – Differential Calculus | DSAverse', default: 'Differential Calculus | DSAverse' },
+    title: { template: '%s | DSAverse', default: 'Differential Calculus | DSAverse' },
     description: 'Interactive differential calculus: approach a limit from both sides, shrink a secant into a tangent, read f′ and f″ off a graph, optimise an open box, watch Newton\'s method and Taylor polynomials converge, and walk gradient descent down a 3D loss surface.',
     keywords: ['differential calculus', 'limits', 'derivative', 'derivative rules', 'chain rule', 'optimization', 'newtons method', 'taylor series', 'partial derivatives', 'gradient', 'gradient descent', 'calculus visualization'],
     openGraph: {
