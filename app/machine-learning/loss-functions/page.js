@@ -336,23 +336,23 @@ function formulaFor(step) {
 const quizQuestions = [
     {
         question: 'One data point is a wild outlier. Which loss’s best-fit line moves the most towards it?',
-        options: ['Absolute loss (MAE)', 'Squared loss (MSE)', 'Huber loss with a small δ', 'They all move the same amount'],
-        correct: 1,
+        options: ['Absolute loss (MAE)', 'Huber loss with a small δ', 'They all move the same amount', 'Squared loss (MSE)'],
+        correct: 3,
         explanation: 'Squared loss charges r², so the outlier’s cost grows with the square of its distance and the fit bends to shrink it. Absolute loss charges |r| and barely moves; Huber with a small δ behaves like absolute loss.',
     },
     {
         question: 'A model must predict one constant c for every example. Which c minimises the mean absolute error?',
-        options: ['The mean of y', 'The median of y', 'The mode of y', 'Halfway between the smallest and largest y'],
-        correct: 1,
+        options: ['The median of y', 'The mean of y', 'The mode of y', 'Halfway between the smallest and largest y'],
+        correct: 0,
         explanation: 'Moving c past a point changes the absolute loss at the same rate whichever point it is, so the optimum balances equal numbers of points on each side: the median. Squared loss gives the mean instead.',
     },
     {
         question: 'A classifier gives the true class probability p = 0.01. Why do classifiers use cross-entropy −ln p rather than (1 − p)²?',
         options: [
-            'Cross-entropy is always smaller, so training is faster',
-            'Cross-entropy charges about 4.6 and keeps growing as p → 0, so a confident wrong answer is punished hard; (1 − p)² can never exceed 1',
+            'Cross-entropy is always the smaller of the two, so training is faster',
+            'It grows without limit as p → 0, while (1 − p)² never exceeds 1',
             'Squared error cannot be computed for probabilities',
-            'They give identical gradients, cross-entropy is just a convention',
+            'They give identical gradients, so cross-entropy is just a convention',
         ],
         correct: 1,
         explanation: '−ln 0.01 ≈ 4.61 and the cost is unbounded; (1 − 0.01)² ≈ 0.98 and can never pass 1. Cross-entropy’s gradient −1/p is also largest exactly when the model is confidently wrong.',
