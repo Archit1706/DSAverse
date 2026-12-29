@@ -155,25 +155,25 @@ const predictFor = (step, next) => {
 const quizQuestions = [
     {
         question: 'Newton\'s method on f(x) = x² − 2 from x₀ = 2. What is x₁?',
-        options: ['1', '1.5', '1.4142', '3'],
-        correct: 1,
+        options: ['1.5', '1', '1.4142', '3'],
+        correct: 0,
         explanation: 'f(2) = 2 and f′(2) = 4, so x₁ = 2 − 2/4 = 1.5. The next step gives 1.4167, then 1.414216 — digits doubling each time.',
     },
     {
         question: 'Near a simple root, the error of Newton\'s method behaves how from one step to the next?',
-        options: ['It halves', 'It shrinks by a constant factor', 'It is roughly squared', 'It stays the same'],
-        correct: 2,
+        options: ['It halves', 'It shrinks by a constant factor', 'It stays the same', 'It is roughly squared'],
+        correct: 3,
         explanation: 'eₙ₊₁ ≈ C·eₙ² with C = |f″/(2f′)| at the root. An error of 0.01 becomes about 0.0001, then 0.00000001 — the number of correct digits doubles. That is quadratic convergence.',
     },
     {
         question: 'Which starting point is most likely to make Newton\'s method fail?',
         options: [
-            'One very close to the root',
-            'One where f′(x₀) is close to 0, so the tangent is nearly flat',
-            'One where f(x₀) is large',
-            'One to the right of the root',
+            'One where the tangent is nearly flat',
+            'One very close to the root, where steps become tiny',
+            'One where f(x₀) is large, so the first step is long',
+            'One that lies to the right of the root',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'The step is f(x)/f′(x). A nearly flat tangent (f′ ≈ 0) makes that step huge, throwing the next guess far away — as with arctan far from 0, or the cycle on x³ − 2x + 2.',
     },
 ];
