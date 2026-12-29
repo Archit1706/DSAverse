@@ -55,6 +55,8 @@ const COLUMNS = [
             { href: '/neural-networks', label: 'Neural Networks' },
             { href: '/deep-learning-architectures', label: 'Deep Learning Architectures' },
             { href: '/transformers', label: 'Transformers' },
+            { href: '/language-models', label: 'Language Models' },
+            { href: '/rag-and-vector-search', label: 'RAG and Vector Search' },
         ],
     },
 ];
