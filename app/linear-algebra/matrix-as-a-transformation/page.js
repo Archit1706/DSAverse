@@ -137,17 +137,17 @@ const quizQuestions = [
     },
     {
         question: 'A matrix has columns (0, 1) and (−1, 0). What does it do to the plane?',
-        options: ['Reflects it across the line y = x', 'Rotates it 90° clockwise', 'Rotates it 90° counter-clockwise', 'Shears it sideways'],
-        correct: 2,
+        options: ['Rotates it 90° counter-clockwise', 'Reflects it across the line y = x', 'Rotates it 90° clockwise', 'Shears it sideways'],
+        correct: 0,
         explanation: 'î = (1, 0) goes to (0, 1) — straight up — and ĵ = (0, 1) goes to (−1, 0) — left. Both turned a quarter turn counter-clockwise, and the grid turns with them.',
     },
     {
         question: 'Why can no matrix undo "squash onto a line"?',
         options: [
-            'Many different points land on the same spot, so nothing can tell where each one came from',
-            'Because one of its entries is zero',
-            'Because its determinant is negative',
-            'It can: the transpose undoes it',
+            'Many different points land on the same spot',
+            'One of its entries is zero, so it cannot be divided by',
+            'Its determinant is negative, so the inverse flips the plane',
+            'It can be undone: the transpose of the matrix does it',
         ],
         correct: 0,
         explanation: 'Once the whole plane is flattened onto a line, information is gone: (2, 0) and (0, 1) both land on (2, 1). A matrix is a function, and it cannot send one output back to two inputs. That is what determinant 0 means.',
