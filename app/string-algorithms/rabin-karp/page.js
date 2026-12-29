@@ -21,9 +21,9 @@ const quizQuestions = [
     {
         question: "What is the purpose of the 'rolling hash' in Rabin-Karp?",
         options: [
-            "To sort the text before searching",
-            "To update the hash of a sliding window in O(1) by removing the old character and adding the new one",
-            "To compute all possible substrings and store them",
+            "To sort the substrings of the text by hash, so that lookups are fast",
+            "To update the hash in O(1) as the window slides",
+            "To compute all possible substrings in advance and store them",
             "To encrypt the text for security",
         ],
         correct: 1,
@@ -32,12 +32,12 @@ const quizQuestions = [
     {
         question: "What is a hash collision in Rabin-Karp, and how is it handled?",
         options: [
-            "When the pattern hash equals the window hash — always means a match",
-            "When the hash overflows a 32-bit integer",
-            "When two different strings produce the same hash value — triggers a character-by-character verification",
+            "The window hash equals the pattern hash, which always means a match",
+            "Two different strings share a hash; the characters are then compared",
+            "The hash overflows a 32-bit integer; the remainder is dropped",
             "When the pattern length exceeds the text length",
         ],
-        correct: 2,
+        correct: 1,
         explanation: "A hash function may map different strings to the same value. When the window hash equals the pattern hash, Rabin-Karp verifies character by character to confirm or reject the match. This is called a 'spurious hit'. With a good hash, collisions are rare and the average complexity stays O(n+m).",
     },
     {
