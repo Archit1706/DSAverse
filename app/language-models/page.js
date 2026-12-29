@@ -6,9 +6,13 @@ import {
 import AiPathRibbon from '@/components/ml/AiPathRibbon';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the suffix.
-    title: 'Language Models',
+    title: 'How Large Language Models Work – Visualized',
     description: 'How large language models work, with every number computed: BPE tokenization trained live, real GloVe word vectors, a small GPT predicting, sampling and generating text, temperature and top-p, the context window, the KV cache, training curves and why models hallucinate.',
+    openGraph: {
+        title: 'How Large Language Models Work – DSAverse',
+        description: 'How large language models work, with every number computed: BPE tokenization trained live, real GloVe word vectors, a small GPT predicting, sampling and generating text, temperature and top-p, the context window, the KV cache, training curves and why models hallucinate.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* AI cards describe a page by its key formula and the page it builds on, in
