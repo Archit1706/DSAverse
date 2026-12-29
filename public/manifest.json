@@ -1,12 +1,25 @@
 {
-    "name": "DSAverse",
+    "name": "DSAverse – Visual Computer Science",
     "short_name": "DSAverse",
     "description": "Learn DSA, CS core, math and AI with interactive visualizations",
     "icons": [
         {
-            "src": "/favicon.ico",
-            "sizes": "16x16 32x32 48x48",
-            "type": "image/x-icon"
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
         },
         {
             "src": "/icon.svg",
@@ -25,7 +38,6 @@
     "display": "standalone",
     "theme_color": "#020617",
     "background_color": "#020617",
-    "orientation": "portrait",
     "scope": "/",
     "lang": "en-US",
     "categories": [
@@ -41,7 +53,10 @@
         {
             "src": "/og-image.png",
             "sizes": "1200x630",
-            "type": "image/png"
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "DSAverse covers DSA, CS Core, Mathematics and AI & ML"
         }
-    ]
+    ],
+    "id": "/"
 }
