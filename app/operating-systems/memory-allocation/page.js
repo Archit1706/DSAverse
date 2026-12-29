@@ -16,20 +16,20 @@ const quizQuestions = [
     {
         question: 'What does best fit tend to leave behind?',
         options: [
-            'One very large hole at the end of memory',
             'Many tiny leftover holes that are too small to use',
+            'One very large hole at the end of memory',
             'No holes at all, so it never needs compaction',
             'Holes only at the start of memory',
         ],
-        correct: 1,
+        correct: 0,
         explanation: 'Best fit picks the tightest hole, so the leftover is as small as possible — often a sliver nobody can ever use. Worst fit tries to avoid that by leaving the biggest leftover, but it eats the large holes that big requests need.',
     },
     {
         question: 'What must be true for the OS to compact memory?',
         options: [
-            'Processes must be stopped forever',
-            'Addresses must be bound at compile time',
-            'Processes must be relocatable at run time, because their blocks move',
+            'Processes must be stopped and restarted from the beginning',
+            'Addresses must be fixed at compile time, so they stay valid',
+            'Processes must be relocatable at run time',
             'Every hole must be the same size',
         ],
         correct: 2,
