@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Computational Graphs – How Autograd Records Each Operation and Replays the Tape Backwards',
+    title: 'Computational Graphs – How Autograd Works',
     description: 'Run L = (wx + b − y)² through a real autograd engine: each operation records its value and its local derivatives on a tape, the tape replays newest first, and a value used twice sums the gradients from both uses.',
     keywords: ['computational graph', 'autograd', 'automatic differentiation', 'reverse mode', 'chain rule', 'gradient tape', 'local derivative', 'gradient accumulation', 'neural networks'],
     openGraph: {
