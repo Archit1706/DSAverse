@@ -437,10 +437,10 @@ t.ok(m.tidy('1 + −2 − −3') === '1 − 2 + 3' && m.tex('a + −1') === 'a -
 // ── 9. quiz ───────────────────────────────────────────────────────────
 {
     const quiz = src.slice(src.indexOf('const quizQuestions'), src.indexOf('const codeExample'));
-    t.ok(!/\\[a-zA-Z{]/.test(quiz.replace(/\\'/g, '')) && (quiz.match(/question:/g) || []).length === 3 && (quiz.match(/correct: (\d)/g) || []).join() === 'correct: 1,correct: 0,correct: 2', 'quiz shape, no LaTeX');
+    t.ok(!/\\[a-zA-Z{]/.test(quiz.replace(/\\'/g, '')) && (quiz.match(/question:/g) || []).length === 3 && new Function(quiz.replace('const quizQuestions =', 'return'))().map(q => q.options[q.correct]).join('|') === "A soft step across one straight line|Eight copies of one edge: same start, same gradient, same step|105", 'quiz shape, no LaTeX');
     const opts = [...quiz.matchAll(/options: \[([\s\S]*?)\],/g)].map(mm => [...mm[1].matchAll(/'((?:[^'\\]|\\.)*)'/g)].map(x => x[1]));
     t.ok(opts.length === 3 && opts.every(o => o.length === 4 && new Set(o).size === 4), 'quiz options unique');
-    t.ok(opts[2].join() === '96,88,105,81' && 2 * 8 + 8 * 8 + 8 === 88 && 24 + 72 === 96 && quiz.includes('2·8 + 8 = 24, 8·8 + 8 = 72 and 8·1 + 1 = 9, so 105'), 'quiz 3 arithmetic and distractors');
+    t.ok([...opts[2]].sort().join() === '105,81,88,96' && 2 * 8 + 8 * 8 + 8 === 88 && 24 + 72 === 96 && quiz.includes('2·8 + 8 = 24, 8·8 + 8 = 72 and 8·1 + 1 = 9, so 105'), 'quiz 3 arithmetic and distractors');
     const S = m.SAME_STUDY;
     t.ok(!quiz.includes('${') && quiz.includes(`over ${S.n} seeds, every layer is still one unit copied in all ${S.same.copies} runs, and the median training accuracy is ${m.pct(S.same.acc)} against ${m.pct(S.random.acc)} from a random start`), 'quiz 2 quotes the study, as plain text the generator can read');
 }
