@@ -9,23 +9,23 @@ const quizQuestions = [
     {
         question: "What decision does Kadane's algorithm make at each element?",
         options: [
-            "Whether to sort the element into place",
-            "Whether to extend the current subarray or restart from this element",
-            "Whether to skip the element entirely",
-            "Whether to swap it with the running maximum"
+            "Whether to swap the element with its neighbour to keep the array in order",
+            "Whether to skip this element and join the two parts around it",
+            "Whether to swap it with the running maximum",
+            "Whether to extend the current subarray or restart here"
         ],
-        correct: 1,
+        correct: 3,
         explanation: "At index i the running sum becomes max(nums[i], currentSum + nums[i]). If the sum carried in is negative it can only hurt, so the algorithm drops it and restarts the subarray at i."
     },
     {
         question: "Why must maxSum start at nums[0] rather than 0?",
         options: [
-            "To save one loop iteration",
-            "Because 0 is not a valid array index",
-            "So an all-negative array returns its largest element instead of 0",
+            "So an all-negative array gives its largest element",
+            "So the loop can start at index 1 and save one iteration",
+            "Because 0 may not be a valid index into the array",
             "Because the array is always sorted"
         ],
-        correct: 2,
+        correct: 0,
         explanation: "Starting maxSum at 0 would return 0 for an all-negative array, implying an empty subarray. Seeding it with nums[0] guarantees the answer is a real, non-empty subarray."
     },
     {
@@ -33,10 +33,10 @@ const quizQuestions = [
         options: [
             "O(n²) time, O(1) space",
             "O(n log n) time, O(n) space",
-            "O(n) time, O(n) space",
-            "O(n) time, O(1) space"
+            "O(n) time, O(1) space",
+            "O(n) time, O(n) space"
         ],
-        correct: 3,
+        correct: 2,
         explanation: "One pass over the array gives O(n) time, and only two numbers need to be carried — the running sum and the best sum — so space is O(1)."
     }
 ];
