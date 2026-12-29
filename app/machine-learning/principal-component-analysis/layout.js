@@ -1,7 +1,7 @@
 import RelatedPages from '@/components/RelatedPages';
 
 export const metadata = {
-    title: 'Principal Component Analysis – Directions of Spread, Eigenvectors and Flattening',
+    title: 'Principal Component Analysis (PCA) Visualizer',
     description: 'Hunt for the direction a cloud of points spreads most, see that it is an eigenvector of the covariance matrix, flatten 2D and 3D data onto the top components, and watch a change of units swing the answer. Every number computed live.',
     keywords: ['principal component analysis', 'PCA', 'covariance matrix', 'eigenvectors', 'explained variance', 'dimensionality reduction', 'standardisation', 'machine learning'],
     openGraph: {
