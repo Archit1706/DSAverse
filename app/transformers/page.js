@@ -3,9 +3,13 @@ import { ArrowLeft, Focus, Eye, KeyRound, Divide, EyeOff, LayoutGrid, Waves, Box
 import AiPathRibbon from '@/components/ml/AiPathRibbon';
 
 export const metadata = {
-    // Just the name: the root layout's "%s | DSAverse" template adds the suffix.
-    title: 'Transformers',
+    title: 'Transformers Explained Visually – Attention to GPT',
     description: 'How a transformer works, one piece at a time: why attention replaced the seq2seq bottleneck, queries, keys and values, scaled dot-product attention, the causal mask, multi-head attention, positional encoding, the transformer block, cross-attention and a full forward pass through a real tiny GPT.',
+    openGraph: {
+        title: 'Transformers Explained Visually – DSAverse',
+        description: 'How a transformer works, one piece at a time: why attention replaced the seq2seq bottleneck, queries, keys and values, scaled dot-product attention, the causal mask, multi-head attention, positional encoding, the transformer block, cross-attention and a full forward pass through a real tiny GPT.',
+        images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
 };
 
 /* AI cards describe a page by its key formula and the page it builds on, in
